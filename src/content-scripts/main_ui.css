@@ -1,4 +1,4 @@
-.web-chatgpt-toolbar {
+.chat-bio-toolbar {
     margin: 0.5em 0em;
     display: flex;
     align-items: end;
@@ -9,13 +9,13 @@
     box-sizing: border-box;
 }
 
-.web-chatgpt-toggle {
+.chat-bio-toggle {
     cursor: pointer;
     display: inline-block;
     padding: 0.5em 0;
 }
 
-.web-chatgpt-toggle-switch {
+.chat-bio-toggle-switch {
     display: inline-block;
     background: #ccc;
     border-radius: 8px;
@@ -26,12 +26,12 @@
     transition: background 0.25s;
 }
 
-.web-chatgpt-toggle-switch:before,
-.web-chatgpt-toggle-switch:after {
+.chat-bio-toggle-switch:before,
+.chat-bio-toggle-switch:after {
     content: "";
 }
 
-.web-chatgpt-toggle-switch:before {
+.chat-bio-toggle-switch:before {
     display: block;
     background: linear-gradient(to bottom, #fff 0%, #eee 100%);
     border-radius: 50%;
@@ -44,25 +44,25 @@
     transition: left 0.25s;
 }
 
-.web-chatgpt-toggle:hover .web-chatgpt-toggle-switch:before {
+.chat-bio-toggle:hover .chat-bio-toggle-switch:before {
     background: linear-gradient(to bottom, #fff 0%, #fff 100%);
     box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5);
 }
 
-.web-chatgpt-toggle-checkbox:checked+.web-chatgpt-toggle-switch {
+.chat-bio-toggle-checkbox:checked+.chat-bio-toggle-switch {
     background: #10A37F;
 }
 
-.web-chatgpt-toggle-checkbox:checked+.web-chatgpt-toggle-switch:before {
+.chat-bio-toggle-checkbox:checked+.chat-bio-toggle-switch:before {
     left: 15px;
 }
 
-.web-chatgpt-toggle-checkbox {
+.chat-bio-toggle-checkbox {
     position: absolute;
     visibility: hidden;
 }
 
-.web-chatgpt-toggle-label {
+.chat-bio-toggle-label {
     margin-left: 5px;
     position: relative;
     top: 2px;

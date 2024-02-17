@@ -4,7 +4,7 @@ import Browser from 'webextension-polyfill'
 import { Config } from 'src/tools/configManager'
 //import puppeteer from 'puppeteer-core'; // Import puppeteer-core instead of puppeteer
 import axios from 'axios';
-import { Response } from 'node-fetch'; // for retry function Import Response type if you are using fetch for HTTP requests
+//import { Response } from 'node-fetch'; // for retry function Import Response type if you are using fetch for HTTP requests
 
 // the url site for ncbi gene inquery 
 const BASE_URL = 'https://www.ncbi.nlm.nih.gov/nuccore/';
@@ -18,8 +18,6 @@ export interface SearchRequest {
     query: string | undefined
     userConfig: Config
 }
-
-
 
 export interface SearchResponse {
     status: number
@@ -40,7 +38,6 @@ export interface PubMedSearchResult {
     url: string
 }
 
-
 export interface LitVarSearchResult {
     title: string
     body: string
@@ -53,6 +50,7 @@ export interface SearchResult {
     nt_length: string
     url: string
 }
+
 //  a function take the query (usually gene name) and inquery the gene seqeunces from ncbi nuccore, which will return whole html document
 // AccessionSearchRequest feed the getHtml
 
@@ -95,8 +93,10 @@ export async function getHtmlPubMedSearch({ query, userConfig }: SearchRequest):
     console.log("in getHtmlPubMedSearch status is"+response.status.toString())
     return { status: response.status, html: await response.text(), url: response.url }
 }
+
 //  a function take the query (usually gene name) and inquery the gene seqeunces from ncbi nuccore, which will return whole html document
 // SearchRequest feed the getHtml
+
 export async function getHtmlPubMedVarSearch({ query, userConfig }: SearchRequest): Promise<SearchResponse> {
     
     let pubmed_literature_link = "https://pubmed.ncbi.nlm.nih.gov/"+query;
@@ -113,12 +113,12 @@ export async function getHtmlPubMedVarSearch({ query, userConfig }: SearchReques
 //%%%%%Back ground Call ABOVE %%%%%%
 // a function take the query (usually gene name) and inquery the gene seqeunces from ncbi nuccore, which will return whole html document
 // SearchRequest feed the getHtml
+
 function htmlTo_AccessionNumber_SearchResults(html: string, userConfig: Config): AccessionSearchResult[] {
     const $ = cheerio.load(html);
     const results: AccessionSearchResult[] = [];
     let numResults = userConfig.accessionnumResults
     let sequenceLengthUp = userConfig.sequenceLengthUp
-    // Counter to keep track of the number of results added
     let resultsAdded = 0;
     
     // Iterate through each ".rprt" element
@@ -183,9 +183,13 @@ export async function getHtmlVariantSearch({ query, userConfig }: SearchRequest)
 export async function getHtmlPMCSearch({ query, userConfig }: SearchRequest): Promise<SearchResponse> {
    
     const params = new URLSearchParams();
+
+
     if(query)  params.append('query', query);
-    
-    const response = await fetch("https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/litvar@rs113488022%23%23/publications");
+
+    //const response = await fetch(`${LitVar_PMC_URL}?${params.toString()}`)
+    // "https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/litvar@rs113488022%23%23/publications"
+    const response = await fetch("https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/"+query+"/publications");
 
     if (!response.ok) {
         throw new Error(`Failed to fetch: ${response.status} ${response.statusText}`)
@@ -415,7 +419,6 @@ export async function LitPMCSearch(search: SearchRequest, userConfig: Config): P
             const pmcidKey = keys[0] as keyof typeof VarObjs; // Explicitly specify the type
             pmcids = VarObjs[pmcidKey];
             console.log("LitPMCSearch pmcid Key" + pmcids);
-
         }
         console.log("LitPMCSearch end " + VarObjs);
     } else {
@@ -588,7 +591,6 @@ export async function submitPrimerBLAST_data_return(input_accession: string ) {
     } catch (error) {
         console.log('submitPrimerBLAST_primer_result :-', error);
     }
-
     return submitPrimerBLAST_primer_result 
 }
 
@@ -753,7 +755,6 @@ export async function submitPrimerBLAST_link_return(input_accession: string) {
     {
         alert('in submitPrimerBLAST_link_return function-Error:');
     }
-
     return submitPrimerBLAST_primer_result 
 }
 

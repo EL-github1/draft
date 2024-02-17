@@ -1,13 +1,14 @@
 // importing the elements and styles for the web document
 //npm run build-prod
+import '../style/base.css'
 import { h, render } from 'preact'
-import {  getTextArea, getRootElement, getSubmitButton, getChatbioGPTControlbar } from '../tools/elementFinder'
-import Controlbar from 'src/components/controlbar'
+import {  getTextArea, getRootElement, getSubmitButton, getChatbioControlbar } from '../tools/elementFinder'
+import Controlbar from '../components/controlbar'
 //import ErrorMessage from 'src/components/errorMessage'
-import { getConfig, Config } from 'src/tools/configManager'
+import { getConfig, Config } from '../tools/configManager'
 import { SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
-import createInsertionRoot from 'src/tools/createInsertionRoot'
-//import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer } from 'src/tools/promptOrganizer'
+import createInsertionRoot from '../tools/createInsertionRoot'
+import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer } from '../tools/promptOrganizer'
 
 
 let isProcessing = false
@@ -25,40 +26,92 @@ let controlbar: HTMLElement | null
 
 // a"listening function" when a mouse is clicked or keyboard enter is pressed-> it will trigger handleSubmit function
   
-// export async function onDesigner_Declare() {
+export async function onDesigner_Declare() {
 
-//   const userConfig = await getConfig();
-//   var query = (await compilePrompt_primer_designer()).toString()
+  const userConfig = await getConfig();
+  var query = (await compilePrompt_primer_designer()).toString()
 
-//   textArea = getTextArea()
-//   submitButton = getSubmitButton()
+  textArea = getTextArea()
+  submitButton = getSubmitButton()
   
-//   //await handleSubmit(query)
+  //await handleSubmit(query)
 
-//   if (textArea && submitButton) {
+  if (textArea && submitButton) {
 
-//       textArea.value = query;
-//       const inputEvent = new Event("input", { bubbles: true });
-//       textArea.dispatchEvent(inputEvent);
+      textArea.value = query;
+      const inputEvent = new Event("input", { bubbles: true });
+      textArea.dispatchEvent(inputEvent);
 
-//           submitButton.disabled = false;
-//           submitButton.click();
-//   } 
-//  }
+          submitButton.disabled = false;
+          submitButton.click();
+  } 
+ }
 
+//  function renderJiabutton() {
 
+//   let div = document.querySelector('div.test')
+//   if (div) div.remove()
+
+//   div = document.createElement('div')
+//   div.className = "test"
+//   const textareaParentParent = textArea?.parentElement?.parentElement?.parentElement.parentElement
+ 
+//   textareaParentParent?.insertBefore(div, textareaParentParent.firstChild)
+//   render(<PcrTestComponent />, div)
+// }
 //@@@@@@@@@@@@@@@@@@@@ control bar session below @@@@@@@@@@@@@@@@@@@@@@@
+// function renderJiabutton() {
+
+//     let div = document.querySelector('div.test')
+//     if (div) div.remove()
+
+//     div = document.createElement('div')
+//     div.className = "test"
+//     const textareaParentParent = textArea?.parentElement?.parentElement?.parentElement.parentElement
+   
+//     textareaParentParent?.insertBefore(div, textareaParentParent.firstChild)
+//     render(<PcrTestComponent />, div)
+// }
+// function PcrTestComponent() {
+//   return (
+//     <div>
+//       <h6>Please Consult </h6>
+//       <h6> The Great Instructor:</h6>
+//       <button  id="Jiajia" onClick={onDesigner_Declare}>Jia</button>
+//       <button  id="Duo" onClick={onDesigner_Declare}>Duo</button>
+//       <div class="progress-container">
+//          <div class="progress-bar" id="progress-bar"></div>
+//       </div>
+
+//     </div>
+//   );
+// }
+
+// async function renderControlbar() {
+//   try {
+//       const textareaParentParent = textArea?.parentElement?.parentElement?.parentElement
+//       const { insertionRootDiv, insertionRoot } = await createInsertionRoot('content-scripts/mainUI.css')
+//       insertionRootDiv.classList.add('-toolbar')
+//       textareaParentParent?.appendChild(insertionRootDiv)
+//       render(<PcrTestComponent textarea={textArea} />, insertionRoot)
+//       console.log("renderControlbar() is just triggered")
+//   } catch (e) 
+//   {
+//       if (e instanceof Error) 
+//       {
+//           //showErrorMessage(Error(`Error loading ChatbioGPT Controlbar: ${e.message}. Please reload the page (F5).`))
+//       }
+//   }
+// }
 
 async function renderControlbar() {
-
   try {
       const textareaParentParent = textArea?.parentElement?.parentElement?.parentElement
       const { insertionRootDiv, insertionRoot } = await createInsertionRoot('content-scripts/mainUI.css')
-      insertionRootDiv.classList.add('wcg-toolbar')
+      insertionRootDiv.classList.add('cb-toolbar')
       textareaParentParent?.appendChild(insertionRootDiv)
       render(<Controlbar textarea={textArea} />, insertionRoot)
       console.log("renderControlbar() is just triggered")
-
   } catch (e) 
   {
       if (e instanceof Error) 
@@ -130,18 +183,27 @@ async function upDateInterface() {
         updatingInterface = true
 
         textArea = getTextArea()
+
         submitButton = getSubmitButton()
 
             //@@@@@ medline search @@@@@@@@@
-            controlbar = getChatbioGPTControlbar()
+            controlbar = getChatbioControlbar()
             if (!textArea) {
                 controlbar?.remove()
                 return
             }
-      
+            if (textArea) 
+            {
+              alert("text area");
+            }
+            else
+            {
+              alert("no text area");
+            }
     if (controlbar) return
     
     await renderControlbar()
+    //await renderJiabutton()
     
     submitButton?.addEventListener("click", onSubmit)
 
@@ -178,49 +240,49 @@ function observeMutations(targetNode: HTMLElement)
               alert("hit" );
             }
             var primer_design_link =null
-            // if ( Array.from(targetElement.classList).join("_").toString()=="markdown_prose_w-full_break-words_dark:prose-invert_light"){
-            //   console.log("parse string with Mutation Observer "+parsedString);
+            if ( Array.from(targetElement.classList).join("_").toString()=="markdown_prose_w-full_break-words_dark:prose-invert_light"){
+              console.log("parse string with Mutation Observer "+parsedString);
               
-            //   try {
-            //     const userConfig = await getConfig();
-            //     primer_design_link = await processQuery_primer(parsedString, userConfig);
+              try {
+                const userConfig = await getConfig();
+                primer_design_link = await processQuery_primer(parsedString, userConfig);
 
-            //     //alert(primer_design_link)
-            //     console.log("primer_design_link in Mutation Observer "+primer_design_link)
-            //     let compiledPrompt = ""
-            //     //"result-streaming markdown prose w-full break-words dark:prose-invert light"
-            //     if(primer_design_link == null)
-            //     {
-            //        console.log("primer_design_link is null when used at observeMutations")
-            //     }
-            //     else
-            //     {
-            //       if (primer_design_link !== undefined) {
-            //       compiledPrompt = await compilePrompt_primer_design_link(primer_design_link);
-            //       }
+                //alert(primer_design_link)
+                console.log("primer_design_link in Mutation Observer "+primer_design_link)
+                let compiledPrompt = ""
+                //"result-streaming markdown prose w-full break-words dark:prose-invert light"
+                if(primer_design_link == null)
+                {
+                   console.log("primer_design_link is null when used at observeMutations")
+                }
+                else
+                {
+                  if (primer_design_link !== undefined) {
+                  compiledPrompt = await compilePrompt_primer_design_link(primer_design_link);
+                  }
 
-            //     }
+                }
                 
-            //     //textArea.value = compiledPrompt;
-            //     targetElement.textContent="";
-            //     var link = document.createElement('a');
+                //textArea.value = compiledPrompt;
+                targetElement.textContent="";
+                var link = document.createElement('a');
 
-            //     if (primer_design_link !== undefined) {
-            //           link.href=primer_design_link;
-            //           link.textContent = compiledPrompt;
-            //           targetElement.appendChild(link);
-            //     } else {
-            //        // Handle the case where primer_design_link is undefined
-            //        targetElement.textContent="Sorry, I could not find any qualified PCR primers design with the criteria that you provided at this time";
-            //         console.error("The primer_design_link is undefined.");
-            //     }
+                if (primer_design_link !== undefined) {
+                      link.href=primer_design_link;
+                      link.textContent = compiledPrompt;
+                      targetElement.appendChild(link);
+                } else {
+                   // Handle the case where primer_design_link is undefined
+                   targetElement.textContent="Sorry, I could not find any qualified PCR primers design with the criteria that you provided at this time";
+                    console.error("The primer_design_link is undefined.");
+                }
 
-            //   } catch (error) {
-            //     if (error instanceof Error) {
-            //       //showErrorMessage(error);
-            //     }
-            //   }
-            // }
+              } catch (error) {
+                if (error instanceof Error) {
+                  //showErrorMessage(error);
+                }
+              }
+            }
           }
 
           if (targetElement.nodeName.toString() === "DIV" && targetElement.hasAttribute("data-message-author-role")) {
@@ -296,8 +358,6 @@ async function processQuery_litvar(query: string|undefined, userConfig: Config) 
 //       // 2  abstract pages (pmcids) are used for per  var id
   results_for_pubmed= await processPmcids(pmcids.slice(0,2), userConfig);
   
-
-  
   console.log("in processQuery_litvar end,  %%%%%%%%%%%%%%%%%"+results_for_pubmed[0]['url']);
 
   return results_for_pubmed
@@ -367,7 +427,7 @@ async function onSubmit(event: MouseEvent | KeyboardEvent) {
 
       textArea.innerHTML=''
       textArea.readOnly=true
-  //    await handleSubmit(query)
+      await handleSubmit(query)
       textArea.readOnly=false
       textArea.style.background = "#FF5733"
       isProcessing = false
@@ -376,66 +436,66 @@ async function onSubmit(event: MouseEvent | KeyboardEvent) {
 
 
 
-// async function handleSubmit(query: string) {
+async function handleSubmit(query: string) {
 
-//   if (!textArea) return
+  if (!textArea) return
 
-//   const userConfig = await getConfig()
+  const userConfig = await getConfig()
 
-//   if (userConfig.webAccess == 2) {
+  if (userConfig.webAccess == 2) {
 
-//       textArea.value = query
-//       pressEnter()
-//       console.log("in handleSubmit: userConfig.webAccess:"+userConfig.webAccess +"and the query is: "+query)
-//       alert("in handleSubmit, in pcr designer model")
-//       return
-//   }
-//   else{
+      textArea.value = query
+      pressEnter()
+      console.log("in handleSubmit: userConfig.webAccess:"+userConfig.webAccess +"and the query is: "+query)
+      alert("in handleSubmit, in pcr designer model")
+      return
+  }
+  else{
     
-//     try {
-//       alert("in handleSubmit "+userConfig.education)
+    try {
+      alert("in handleSubmit "+userConfig.education)
 
-//         textArea.style.background = "#4CFF33"
+        textArea.style.background = "#4CFF33"
   
-//         let results: PubMedSearchResult[] | undefined
-//         let compiledPrompt: string = ""
-//         if(userConfig.webAccess == 3)
-//         {
-//            results = await processQuery_litvar(query, userConfig)
-//            for (const result of results) {
-//             // Access properties of each result
-//             console.log("Title:", result.title);
-//             ///console.log("Body:", result.body);
-//             console.log("URL:", result.url);
-//             console.log("--------");
-//           }
-//            compiledPrompt = await varCompilePrompt(results,query, userConfig.education)
-//         }
-//          if(userConfig.webAccess == 1)
-//         {
-//            //results = await processQuery_medline(query, userConfig)
-//            //compiledPrompt = await pubMedCompilePrompt(results,query,, userConfig.education)
-//         }
+        let results: PubMedSearchResult[] | undefined
+        let compiledPrompt: string = ""
+        if(userConfig.webAccess == 3)
+        {
+           results = await processQuery_litvar(query, userConfig)
+           for (const result of results) {
+            // Access properties of each result
+            console.log("Title:", result.title);
+            ///console.log("Body:", result.body);
+            console.log("URL:", result.url);
+            console.log("--------");
+          }
+           compiledPrompt = await varCompilePrompt(results,query, userConfig.education)
+        }
+         if(userConfig.webAccess == 1)
+        {
+           results = await processQuery_medline(query, userConfig)
+           compiledPrompt = await pubMedCompilePrompt(results,query, userConfig.education)
+        }
   
-//         console.log("in handleSubmit, "+results?.toString())
+        console.log("in handleSubmit, "+results?.toString())
         
-//         textArea.value = compiledPrompt
+        textArea.value = compiledPrompt
         
-//         console.log("in handleSubmit, prior to pressEnter")
+        console.log("in handleSubmit, prior to pressEnter")
   
-//         pressEnter()
+        pressEnter()
       
 
-//   } catch (error) {
-//       if (error instanceof Error) {
+  } catch (error) {
+      if (error instanceof Error) {
 
-//           //showErrorMessage(error)
+          //showErrorMessage(error)
 
-//       }
-//   }
+      }
+  }
 
-//   }
-// }
+  }
+}
 
 function pressEnter() {
 

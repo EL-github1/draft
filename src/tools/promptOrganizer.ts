@@ -1,5 +1,5 @@
-import Browser from "webextension-polyfill"
-import { v4 as uuidv4 } from 'uuid'
+// import Browser from "webextension-polyfill"
+// import { v4 as uuidv4 } from 'uuid'
 import { getCurrentLanguageName, getLocaleLanguage, getTranslation, localizationKeys } from "./regionspecific"
 import {  PubMedSearchResult, SearchResult } from "src/content-scripts/triggerSearch"
 
@@ -120,9 +120,6 @@ export const getDefaulPCRDesignerPrompt = () => {
         text: getTranslation(localizationKeys.default_pcr_designer_prompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         uuid: 'defaultpcr'
     }
-}
-const getDefaultEnglishPrompt = () => {
-    return { name: 'Default English', text: getTranslation(localizationKeys.defaultPrompt, 'en'), uuid: 'default_en' }
 }
 
 export const getCurrentPrompt = async () => {

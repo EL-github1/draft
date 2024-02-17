@@ -1,9 +1,7 @@
 import Browser from 'webextension-polyfill'
 import { getHtmlAccessionNumberSearch, getHtmlPubMedSearch,getHtmlVariantSearch,getHtmlPMCSearch,getHtmlPubMedVarSearch } from 'src/content-scripts/triggerSearch'
 
-
 const manifest_version = Browser.runtime.getManifest().manifest_version
-
 
 Browser.runtime.onInstalled.addListener(async () => launchChatGPTWebpage())
 
@@ -38,7 +36,6 @@ Browser.runtime.onMessage.addListener((message) => {
     }
     if (message.type === "getHtmlPMCSearch") {
         return getHtmlPMCSearch(message.search)
-
     }
     if (message.type ==="getHtmlPubMedVarSearch") {
         return getHtmlPubMedVarSearch(message.search)

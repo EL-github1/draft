@@ -2,13 +2,12 @@ import { h } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import { icons } from 'src/tools/icons'
 import { Config, getConfig, updateConfig,getSavedConfigs, getDefaultConfigs } from 'src/tools/configManager'
-import timePeriodOptions from 'src/tools/timePeriodOptions.json'
 import regionOptions from 'src/tools/regionOptions.json'
 import Browser from 'webextension-polyfill'
 import Dropdown from './dropdown'
 import { getTranslation, localizationKeys, setLocaleLanguage } from 'src/tools/regionspecific'
 import Footer from './footer'
-//import {onDesigner_Declare} from 'src/content-scripts/mainUI'
+import {onDesigner_Declare} from 'src/content-scripts/mainUI'
 
 type DropdownItem = {
     target: {
@@ -75,11 +74,6 @@ const Controlbar = ({ textarea }: ControlProps) => {
         })
     }
 
-    const handleWebAccessToggle = () => {
-
-        //onDesigner_Declare();
-
-    }
     const handleWebAccessChange = (e: DropdownItem) => {
         //Browser.runtime.sendMessage("change-web-access")
         //alert("handleWebAccessChange in control bar "+e.target.value)
@@ -99,10 +93,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
     //     updateConfig({ numWebResults: value })
     // }
 
-    // const handleTimePeriodChange = (e: DropdownItem) => {
-    //     setTimePeriod(e.target.value)
-    //     updateConfig({ timePeriod: e.target.value })
-    // }
+
 
     const handleRegionChange = (e: DropdownItem) => {
         setRegion(e.target.value)
@@ -143,14 +134,14 @@ const webAccessMenu =
 
 
     return (
-        <div className="wcg-flex wcg-flex-col wcg-gap-0">
-            <div className="wcg-toolbar wcg-flex wcg-items-center wcg-gap-2 wcg-rounded-md wcg-px-1">
-                <div className="wcg-btn-xs wcg-btn focus:wcg-ring-2 focus:wcg-ring-white"
+        <div className="cb-flex cb-flex-col cb-gap-0">
+            <div className="cb-toolbar cb-flex cb-items-center cb-gap-2 cb-rounded-md cb-px-1">
+                {/* <div className="cb-btn-xs cb-btn focus:cb-ring-2 focus:cb-ring-white"
                     tabIndex={0}
                     onClick={() => Browser.runtime.sendMessage("show_options")}
                 >
                     {icons.tune}
-                </div>
+                </div> */}
 
                 <div class="wcg-scrollbar-hidden wcg-flex wcg-items-center wcg-justify-between wcg-gap-2 wcg-overflow-x-scroll wcg-px-1 lg:wcg-overflow-x-hidden">
                 {webAccessMenu}
@@ -165,8 +156,8 @@ const webAccessMenu =
                         value={region}
                         onChange={handleRegionChange}
                         options={regionOptions} />
-                    <label> Configuration</label>
-                    <Dropdown
+                    {/*<label> Configuration</label>*/}
+                    {/* <Dropdown
                         value={uuid}
                         onChange={handleConfigChange}
                         options={
@@ -174,7 +165,7 @@ const webAccessMenu =
                                 .concat({ value: 'wcg-new-config', label: `+ ${getTranslation(localizationKeys.buttons.newConfig)}` })
                         }
                         onClick={handleConfigClick}
-                    />
+                    /> */}
                 </div>
             </div>
             <Footer />

@@ -59,29 +59,16 @@ export const localizationKeys = {
     UI: {
         language: 'language',
         options: 'options',
-        trimLongText: 'trim_long_text',
-        supportThisProject: 'support_this_project',
-        supportMe: 'support_me',
+        // trimLongText: 'trim_long_text',
+        // supportThisProject: 'support_this_project',
+        // supportMe: 'support_me',
         chooseLanguage: 'choose_language',
-        textareaPlaceholder: 'textarea_placeholder',
+        // textareaPlaceholder: 'textarea_placeholder',
     },
     buttons: {
         save: 'save',
         newPrompt: 'new_prompt',
         newConfig: 'new_config'
-    },
-        placeholders: {
-        namePlaceholder: 'name_placeholder',
-    },
-    placeHolderTips: {
-        currentDate: 'current_date_placeholder_tip',
-        webResults: 'web_results_placeholder_tip',
-        query: 'query_placeholder_tip',
-    },
-    socialButtonTips: {
-        twitter: 'twitter_button_tip',
-        github: 'github_button_tip',
-        discord: 'discord_button_tip',
     },
     configEntries: {
         uuid: 'uuid',
