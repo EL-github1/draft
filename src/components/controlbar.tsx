@@ -66,7 +66,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
 
     }, [])
 
-    const handleConfigClick = () => updateConfigs()
+    //const handleConfigClick = () => updateConfigs()
 
     const updateConfigs = () => {
         getSavedConfigs().then((savedConfigs) => {
@@ -83,7 +83,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
         updateConfig({ webAccess: value })
         if(value ==2)
         {
-            //onDesigner_Declare();  
+            onDesigner_Declare();  
         }
         
     }
@@ -93,8 +93,6 @@ const Controlbar = ({ textarea }: ControlProps) => {
     //     updateConfig({ numWebResults: value })
     // }
 
-
-
     const handleRegionChange = (e: DropdownItem) => {
         setRegion(e.target.value)
         updateConfig({ region: e.target.value })
@@ -103,26 +101,26 @@ const Controlbar = ({ textarea }: ControlProps) => {
         setEducation(e.target.value)
         updateConfig({ education: e.target.value })
     }
-    const handleConfigChange = (e: DropdownItem) => {
+    // const handleConfigChange = (e: DropdownItem) => {
 
-        const uuid = e.target.value
+    //     const uuid = e.target.value
  
-        if (uuid === 'wcg-new-config') {
-            Browser.runtime.sendMessage("show_options")
-            e.target.value = uuid
-            return
-        }
+    //     if (uuid === 'cba-new-config') {
+    //         Browser.runtime.sendMessage("show_options")
+    //         e.target.value = uuid
+    //         return
+    //     }
 
-        setUUID(uuid)
+    //     setUUID(uuid)
         
-        updateConfig({ uuid: uuid })
-    }
+    //     updateConfig({ uuid: uuid })
+    // }
 
 
 const webAccessMenu =
-<div class="wcg-group wcg-relative wcg-flex">
+<div class="cba-group cba-relative cba-flex">
 <label> Role</label>
-  <label class="wcg-relative wcg-inline-flex wcg-cursor-pointer wcg-items-center">
+  <label class="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
   <Dropdown
            value={webAccess}
            onChange={handleWebAccessChange}
@@ -134,23 +132,24 @@ const webAccessMenu =
 
 
     return (
-        <div className="cb-flex cb-flex-col cb-gap-0">
-            <div className="cb-toolbar cb-flex cb-items-center cb-gap-2 cb-rounded-md cb-px-1">
-                {/* <div className="cb-btn-xs cb-btn focus:cb-ring-2 focus:cb-ring-white"
+        <div className="cba-flex cba-flex-col cba-gap-0 cba-bg-blue-200 w-[1px]">
+            <div className="cba-toolbar cba-flex cba-items-center cba-gap-2 cba-rounded-md cba-px-1 ">
+                {/* <div className="cba-btn-xs cba-btn focus:cba-ring-2 focus:cba-ring-white"
                     tabIndex={0}
                     onClick={() => Browser.runtime.sendMessage("show_options")}
                 >
                     {icons.tune}
                 </div> */}
-
-                <div class="wcg-scrollbar-hidden wcg-flex wcg-items-center wcg-justify-between wcg-gap-2 wcg-overflow-x-scroll wcg-px-1 lg:wcg-overflow-x-hidden">
+                <div class="cba-bg-blue-300">
+                <h5>ChatBio By Duo</h5>
+                </div>
+                <div class="cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between cba-gap-2 cba-overflow-x-scroll cba-px-1 lg:cba-overflow-x-hidden ">
                 {webAccessMenu}
                     <label> Easy Level</label>
                     <Dropdown
                         value={education}
                         onChange={handleEducationChange}
                         options={educationOptions} />
-                    <label> Configuration</label>
                     <label> Location</label>
                     <Dropdown
                         value={region}
@@ -162,7 +161,7 @@ const webAccessMenu =
                         onChange={handleConfigChange}
                         options={
                             configs.map((config) => ({ value: config.uuid ?? 'undefined', label: config.name || 'DefaultLabel' }))
-                                .concat({ value: 'wcg-new-config', label: `+ ${getTranslation(localizationKeys.buttons.newConfig)}` })
+                                .concat({ value: 'cba-new-config', label: `+ ${getTranslation(localizationKeys.buttons.newConfig)}` })
                         }
                         onClick={handleConfigClick}
                     /> */}

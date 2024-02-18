@@ -11,5 +11,5 @@ module.exports = {
   daisyui: {
     themes: ["dark"],
   },
-  prefix: "wcg-",
+  prefix: "cba-",
 }
