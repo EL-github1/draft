@@ -7,6 +7,7 @@ import { defaults } from 'lodash-es'
 
 export async function getConfig(): Promise<Config> {
     const config = await Browser.storage.sync.get(getDefaultConfig())
+
     return defaults(config, getDefaultConfig())
 }
 

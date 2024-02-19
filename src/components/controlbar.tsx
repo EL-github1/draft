@@ -1,13 +1,13 @@
 import { h } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
-import { icons } from 'src/tools/icons'
-import { Config, getConfig, updateConfig,getSavedConfigs, getDefaultConfigs } from 'src/tools/configManager'
-import regionOptions from 'src/tools/regionOptions.json'
+import { icons } from '../tools/icons'
+import { Config, getConfig, updateConfig,getSavedConfigs, getDefaultConfigs } from '../tools/configManager'
+import regionOptions from '../tools/regionOptions.json'
 import Browser from 'webextension-polyfill'
 import Dropdown from './dropdown'
-import { getTranslation, localizationKeys, setLocaleLanguage } from 'src/tools/regionspecific'
+import { getTranslation, localizationKeys, setLocaleLanguage } from '../tools/regionspecific'
 import Footer from './footer'
-import {onDesigner_Declare} from 'src/content-scripts/mainUI'
+import {onDesigner_Declare} from '../content-scripts/mainUI'
 
 type DropdownItem = {
     target: {
@@ -39,6 +39,26 @@ const educationOptions=[
     { "value": 'gradaute school', "label": "Gradaute school" }
 ]
 
+const languageOptions=[
+
+    { "value": 'auto',"label": "Auto"},
+    { "value": 'en',"label": "English"},
+    { "value": 'de',"label": "Deutsch"},
+    { "value": 'es',"label": "Español"},
+    { "value": 'fa',"label": "Persian (فارسی)"},
+    { "value": 'fr',"label": "Français"},
+    { "value": 'in',"label": "Indonesia"},
+    { "value": 'it',"label": "Italiano"},
+    { "value": 'ja',"label": "日本語"},
+    { "value": 'ko',"label": "한국어"},
+    { "value": 'pl',"label": "Polski"},
+    { "value": 'pt',"label": "Português"},
+    { "value": 'ru',"label": "Русский"},
+    { "value": 'zh',"label": "中文"},
+    { "value": "zh-TW","label":"中文（臺灣）"},
+    { "value": 'he',"label": "עברית"},
+    { "value": 'bg',"label":"Български" }
+]
 interface ControlProps {
     textarea: HTMLTextAreaElement | null
 }
@@ -49,6 +69,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
     const [numResults, setNumResults] = useState(3)
     const [timePeriod, setTimePeriod] = useState('')
     const [region, setRegion] = useState('wt-wt')
+    const [language, setLanguage] = useState('en')
     const [education, setEducation] = useState('high school')
     const [uuid, setUUID] = useState<string>('default_uuid')
     const [configs, setConfigs] = useState(getDefaultConfigs())
@@ -59,6 +80,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
             setNumResults(userConfig.numWebResults)
             setTimePeriod(userConfig.timePeriod)
             setRegion(userConfig.region)
+            setLanguage(userConfig.language)
             setEducation(userConfig.education)
             setUUID(userConfig.uuid)
             setLocaleLanguage(userConfig.language)
@@ -66,17 +88,8 @@ const Controlbar = ({ textarea }: ControlProps) => {
 
     }, [])
 
-    //const handleConfigClick = () => updateConfigs()
-
-    const updateConfigs = () => {
-        getSavedConfigs().then((savedConfigs) => {
-            setConfigs(savedConfigs)
-        })
-    }
 
     const handleWebAccessChange = (e: DropdownItem) => {
-        //Browser.runtime.sendMessage("change-web-access")
-        //alert("handleWebAccessChange in control bar "+e.target.value)
 
         const value = parseInt(e.target.value, 4) // then value needs to be larger than the length of list
         setWebAccess(value)
@@ -97,24 +110,14 @@ const Controlbar = ({ textarea }: ControlProps) => {
         setRegion(e.target.value)
         updateConfig({ region: e.target.value })
     }
+    const handleLanguageChange = (e: DropdownItem) => {
+        setLanguage(e.target.value)
+        updateConfig({ language: e.target.value })
+    }
     const handleEducationChange = (e: DropdownItem) => {
         setEducation(e.target.value)
         updateConfig({ education: e.target.value })
     }
-    // const handleConfigChange = (e: DropdownItem) => {
-
-    //     const uuid = e.target.value
- 
-    //     if (uuid === 'cba-new-config') {
-    //         Browser.runtime.sendMessage("show_options")
-    //         e.target.value = uuid
-    //         return
-    //     }
-
-    //     setUUID(uuid)
-        
-    //     updateConfig({ uuid: uuid })
-    // }
 
 
 const webAccessMenu =
@@ -132,15 +135,9 @@ const webAccessMenu =
 
 
     return (
-        <div className="cba-flex cba-flex-col cba-gap-0 cba-bg-blue-200 w-[1px]">
+        <div className="cba-flex cba-flex-col cba-gap-0 cba-bg-green-200 w-[1px]">
             <div className="cba-toolbar cba-flex cba-items-center cba-gap-2 cba-rounded-md cba-px-1 ">
-                {/* <div className="cba-btn-xs cba-btn focus:cba-ring-2 focus:cba-ring-white"
-                    tabIndex={0}
-                    onClick={() => Browser.runtime.sendMessage("show_options")}
-                >
-                    {icons.tune}
-                </div> */}
-                <div class="cba-bg-blue-300">
+                <div class="cba-bg-green-300">
                 <h5>ChatBio By Duo</h5>
                 </div>
                 <div class="cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between cba-gap-2 cba-overflow-x-scroll cba-px-1 lg:cba-overflow-x-hidden ">
@@ -150,21 +147,11 @@ const webAccessMenu =
                         value={education}
                         onChange={handleEducationChange}
                         options={educationOptions} />
-                    <label> Location</label>
+                    <label> Language</label>
                     <Dropdown
-                        value={region}
-                        onChange={handleRegionChange}
-                        options={regionOptions} />
-                    {/*<label> Configuration</label>*/}
-                    {/* <Dropdown
-                        value={uuid}
-                        onChange={handleConfigChange}
-                        options={
-                            configs.map((config) => ({ value: config.uuid ?? 'undefined', label: config.name || 'DefaultLabel' }))
-                                .concat({ value: 'cba-new-config', label: `+ ${getTranslation(localizationKeys.buttons.newConfig)}` })
-                        }
-                        onClick={handleConfigClick}
-                    /> */}
+                        value={language}
+                        onChange={handleLanguageChange}
+                        options={languageOptions} />
                 </div>
             </div>
             <Footer />

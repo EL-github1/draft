@@ -6,7 +6,7 @@ import {  getTextArea, getRootElement, getSubmitButton, getChatbioControlbar } f
 import Controlbar from '../components/controlbar'
 //import ErrorMessage from 'src/components/errorMessage'
 import { getConfig, Config } from '../tools/configManager'
-import { SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
+import {htmlTo_AccessionNumber_SearchResults, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
 import createInsertionRoot from '../tools/createInsertionRoot'
 import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer } from '../tools/promptOrganizer'
 
@@ -21,8 +21,6 @@ const rootEl = getRootElement()
 let submitButton: HTMLButtonElement | null | undefined
 let textArea: HTMLTextAreaElement | null
 let controlbar: HTMLElement | null
-
-
 
 // a"listening function" when a mouse is clicked or keyboard enter is pressed-> it will trigger handleSubmit function
   
@@ -125,11 +123,11 @@ async function renderControlbar() {
 
 async function processQuery_primer(query: string | undefined, userConfig: Config) {
 
-
+   console.log("in processQuery_primer, query "+query)
 
     let accession_search_results: SearchResult[]
     let primer_design_link : string | undefined;
-    
+    primer_design_link="Non";
     const searchRequest: SearchRequest = 
     {
             query:query ||"",
@@ -137,12 +135,14 @@ async function processQuery_primer(query: string | undefined, userConfig: Config
     }
 
     accession_search_results = await accessionSearch(searchRequest, userConfig);
-    console.log("accessionSearch result in processQuery_primer, number of results :"+accession_search_results.length)
+    console.log("accessionSearch result in processQuery_primer, number of results :"+accession_search_results[0].url)
     if(accession_search_results.length > 0 || accession_search_results[0].url!="")
     {
+            alert("accession_search_results.length "+accession_search_results.length)
+            alert("accession_search_results body   "+accession_search_results[0].body)
             primer_design_link = await submitPrimerBLAST_link_return(accession_search_results[0].body);
             console.log("in processQuery_primer, primer_design_link :"+primer_design_link);
-            if(primer_design_link == null)
+            if(primer_design_link == "Non")
             {
               alert("primer design link is null")
             }
@@ -192,14 +192,7 @@ async function upDateInterface() {
                 controlbar?.remove()
                 return
             }
-            if (textArea) 
-            {
-              alert("text area");
-            }
-            else
-            {
-              alert("no text area");
-            }
+
     if (controlbar) return
     
     await renderControlbar()
@@ -230,24 +223,38 @@ function observeMutations(targetNode: HTMLElement)
             //Array.from(targetElement.classList)[0] === "min-h-[20px]"
           ) {
             const text = targetElement.textContent;
-            const match = text?.match(/@([^@]+)@/);
-            const parsedString = match ? match[1] : undefined;
-            
+            const match1 = text?.match(/@([^@]+)@/);
+            const parsedGene = match1 ? match1[1] : undefined;
+            const match2 = text?.match(/&([^&]+)&/);
+            const parsedOrg = match2 ? match2[1] : undefined;
             if ( Array.from(targetElement.classList).join("_").toString()=="flex_flex-grow_flex-col_max-w-full"){
-              targetElement.textContent="you just asked a smart question1";
-              targetElement.innerText="you just asked a smart question2";
-              targetElement.innerHTML="you just asked a smart question3";
-              alert("hit" );
+
+
+              // const searchString = "#$%";
+              // const regexPattern = new RegExp(searchString);
+              // const containsString = regexPattern.test(targetElement.textContent);
+              // if(containsString)
+              // {
+              //   alert("hit pcr query" );
+              //   targetElement.textContent="you just asked a smart question1";
+              //   targetElement.innerText="you just asked a smart question2";
+              //   targetElement.innerHTML="you just asked a smart question3";
+              // }
+
             }
-            var primer_design_link =null
+             var primer_design_link = null
             if ( Array.from(targetElement.classList).join("_").toString()=="markdown_prose_w-full_break-words_dark:prose-invert_light"){
-              console.log("parse string with Mutation Observer "+parsedString);
+              console.log("parse string with Mutation Observer "+parsedOrg+" "+parsedGene);
               
               try {
                 const userConfig = await getConfig();
-                primer_design_link = await processQuery_primer(parsedString, userConfig);
+                for (const [key, value] of Object.entries(userConfig)) {
+                  console.log(`Key: ${key}, Value: ${value}`);
+              }
+              
+                primer_design_link = await processQuery_primer(parsedOrg+" "+parsedGene, userConfig);
 
-                //alert(primer_design_link)
+                alert(" no primer_design_link: "+ primer_design_link)
                 console.log("primer_design_link in Mutation Observer "+primer_design_link)
                 let compiledPrompt = ""
                 //"result-streaming markdown prose w-full break-words dark:prose-invert light"
@@ -257,8 +264,12 @@ function observeMutations(targetNode: HTMLElement)
                 }
                 else
                 {
-                  if (primer_design_link !== undefined) {
+                  if (primer_design_link !== "Non") {
+                    alert("ncbi link,"+primer_design_link+",")
                   compiledPrompt = await compilePrompt_primer_design_link(primer_design_link);
+                  }
+                  else{
+                    alert("sorry primer_design_link is an empty string")
                   }
 
                 }
@@ -442,19 +453,29 @@ async function handleSubmit(query: string) {
 
   const userConfig = await getConfig()
 
+
+
   if (userConfig.webAccess == 2) {
 
       textArea.value = query
       pressEnter()
-      console.log("in handleSubmit: userConfig.webAccess:"+userConfig.webAccess +"and the query is: "+query)
-      alert("in handleSubmit, in pcr designer model")
+      console.log("in handleSubmit: userConfig.webAccess: "+userConfig.webAccess +" and the query is: "+query)
+      // alert("in handleSubmit, in pcr designer model")
+      // {
+      //   query="homosapien  TP53"
+      //   const response=await getHtmlAccessionNumberSearch({ query, userConfig })
+      //   alert((await response.url))
+      //   //const results = htmlTo_AccessionNumber_SearchResults(response.html, userConfig)
+      //   //console.log("testing")
+       
+      // }
       return
   }
   else{
     
     try {
       alert("in handleSubmit "+userConfig.education)
-
+      alert("in handleSubmit "+userConfig.language)
         textArea.style.background = "#4CFF33"
   
         let results: PubMedSearchResult[] | undefined
@@ -469,12 +490,13 @@ async function handleSubmit(query: string) {
             console.log("URL:", result.url);
             console.log("--------");
           }
-           compiledPrompt = await varCompilePrompt(results,query, userConfig.education)
+           compiledPrompt = await varCompilePrompt(results,query, userConfig.education, userConfig.language)
         }
          if(userConfig.webAccess == 1)
         {
            results = await processQuery_medline(query, userConfig)
-           compiledPrompt = await pubMedCompilePrompt(results,query, userConfig.education)
+           alert(" number of public medline search results "+results.length)
+           compiledPrompt = await pubMedCompilePrompt(results,query, userConfig.education, userConfig.language)
         }
   
         console.log("in handleSubmit, "+results?.toString())

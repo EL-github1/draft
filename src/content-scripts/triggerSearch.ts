@@ -1,7 +1,7 @@
 // loading javascript library  
 import cheerio from 'cheerio'
 import Browser from 'webextension-polyfill'
-import { Config } from 'src/tools/configManager'
+import { Config } from '../tools/configManager'
 //import puppeteer from 'puppeteer-core'; // Import puppeteer-core instead of puppeteer
 import axios from 'axios';
 //import { Response } from 'node-fetch'; // for retry function Import Response type if you are using fetch for HTTP requests
@@ -65,7 +65,7 @@ export async function getHtmlAccessionNumberSearch({ query, userConfig }: Search
     params.set('slen', `${sequenceLengthLow}:${sequenceLengthUp}`);
     params.set('EntrezSystem2.PEntrez.Nuccore.Sequence_ResultsPanel.Sequence_DisplayBar.PageSize', numberGene.toString());
     params.set('EntrezSystem2.PEntrez.Nuccore.Sequence_ResultsPanel.Sequence_DisplayBar.sSort', 'SLEN');
-
+    console.log(`${BASE_URL}?${params.toString()}`)
     const response = await fetch(`${BASE_URL}?${params.toString()}`);
 
     if (!response.ok) {
@@ -114,7 +114,7 @@ export async function getHtmlPubMedVarSearch({ query, userConfig }: SearchReques
 // a function take the query (usually gene name) and inquery the gene seqeunces from ncbi nuccore, which will return whole html document
 // SearchRequest feed the getHtml
 
-function htmlTo_AccessionNumber_SearchResults(html: string, userConfig: Config): AccessionSearchResult[] {
+export function htmlTo_AccessionNumber_SearchResults(html: string, userConfig: Config): AccessionSearchResult[] {
     const $ = cheerio.load(html);
     const results: AccessionSearchResult[] = [];
     let numResults = userConfig.accessionnumResults
@@ -201,7 +201,7 @@ export async function getHtmlPMCSearch({ query, userConfig }: SearchRequest): Pr
 function htmlTo_PubMed_SearchResults(html: string, userConfig: Config ): PubMedSearchResult[] {
     const $ = cheerio.load(html);
     const results: PubMedSearchResult[] = [];
-    let numResults = userConfig.accessionnumResults
+    let numResults = userConfig.numberPubMedResults
     // Counter to keep track of the number of results added
     let resultsAdded = 0;
     
@@ -272,6 +272,7 @@ export async function accessionSearch(search: SearchRequest, userConfig: Config 
     console.log(response.url.toString())
     if (response.url.startsWith(BASE_URL)) 
     {
+
         results = htmlTo_AccessionNumber_SearchResults(response.html, userConfig)
         console.log("in webSearch, number of result found: "+results.length);
         if(results.length==0)
@@ -479,7 +480,8 @@ export async function submitPrimerBLAST_data_return(input_accession: string ) {
 
     const url = 'https://www.ncbi.nlm.nih.gov/tools/primer-blast/primertool.cgi';
     const formData = new URLSearchParams();
-    formData.append('INPUT_SEQUENCE', input_accession);//
+    formData.append('INPUT_SEQUENCE', 'GAATTCCCCCAACAGAGCCAAGCTCTCCATCTAGTGGACAGGGAAGCTAGCAGCAAACCTTCCCTTCACTACAAAACTTCATTGCTTGGCCAAAAAGAGAGTTAATTCAATGTAGACATCTATGTAGGCAATTAAAAACCTATTGATGTATAAAACAGTTTGCATTCATGGAGGGCAACTAAATACATTCTAGGACTTTATAAAAGATCACTTTTTATTTATGCACAGGGTGGAACAAGATGGATTATCAAGTGTCAAGTCCAATCTATGACATCAATTATTATACATCGGAGCCCTGCCAAAAAATCAATGTGAAGCAAATCGCAGCCCGCCTCCTGCCTCCGCTCTACTCACTGGTGTTCATCTTTGGTTTTGTGGGCAACATGCTGGTCATCCTCATCCTGATAAACTGCAAAAGGCTGAAGAGCATGACTGACATCTACCTGCTCAACCTGGCCATCTCTGACCTGTTTTTCCTTCTTACTGTCCCCTTCTGGGCTCACTATGCTGCCGCCCAGTGGGACTTTGGAAATACAATGTGTCAACTCTTGACAGGGCTCTATTTTATAGGCTTCTTCTCTGGAATCTTCTTCATCATCCTCCTGACAATCGATAGGTACCTGGCTGTCGTCCATGCTGTGTTTGCTTTAAAAGCCAGGACGGTCACCTTTGGGGTGGTGACAAGTGTGATCACTTGGGTGGTGGCTGTGTTTGCGTCTCTCCCAGGAATCATCTTTACCAGATCTCAAAAAGAAGGTCTTCATTACACCTGCAGCTCTCATTTTCCATACA');//
+    //formData.append('INPUT_SEQUENCE', input_accession);//
     formData.append('SEQFILE', '');
     formData.append('PRIMER5_START', '');
     formData.append('PRIMER5_END', '');
@@ -621,6 +623,7 @@ export async function submitPrimerBLAST_link_return(input_accession: string) {
     
     const url = 'https://www.ncbi.nlm.nih.gov/tools/primer-blast/primertool.cgi';
     const formData = new URLSearchParams();
+    formData.append('INPUT_SEQUENCE', 'GAATTCCCCCAACAGAGCCAAGCTCTCCATCTAGTGGACAGGGAAGCTAGCAGCAAACCTTCCCTTCACTACAAAACTTCATTGCTTGGCCAAAAAGAGAGTTAATTCAATGTAGACATCTATGTAGGCAATTAAAAACCTATTGATGTATAAAACAGTTTGCATTCATGGAGGGCAACTAAATACATTCTAGGACTTTATAAAAGATCACTTTTTATTTATGCACAGGGTGGAACAAGATGGATTATCAAGTGTCAAGTCCAATCTATGACATCAATTATTATACATCGGAGCCCTGCCAAAAAATCAATGTGAAGCAAATCGCAGCCCGCCTCCTGCCTCCGCTCTACTCACTGGTGTTCATCTTTGGTTTTGTGGGCAACATGCTGGTCATCCTCATCCTGATAAACTGCAAAAGGCTGAAGAGCATGACTGACATCTACCTGCTCAACCTGGCCATCTCTGACCTGTTTTTCCTTCTTACTGTCCCCTTCTGGGCTCACTATGCTGCCGCCCAGTGGGACTTTGGAAATACAATGTGTCAACTCTTGACAGGGCTCTATTTTATAGGCTTCTTCTCTGGAATCTTCTTCATCATCCTCCTGACAATCGATAGGTACCTGGCTGTCGTCCATGCTGTGTTTGCTTTAAAAGCCAGGACGGTCACCTTTGGGGTGGTGACAAGTGTGATCACTTGGGTGGTGGCTGTGTTTGCGTCTCTCCCAGGAATCATCTTTACCAGATCTCAAAAAGAAGGTCTTCATTACACCTGCAGCTCTCATTTTCCATACA');//
     formData.append('SEQFILE', '');
     formData.append('PRIMER5_START', '');
     formData.append('PRIMER5_END', '');

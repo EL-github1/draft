@@ -11,7 +11,7 @@ export function getRootElement(): HTMLDivElement {
 }
 
 export function getChatbioControlbar(): HTMLElement {
-    return document.querySelector("div[class*='wcg-toolbar']")
+    return document.querySelector("div[class*='cb-toolbar']")
 }
 
 export function getSubmitButton(): HTMLButtonElement {
@@ -66,15 +66,9 @@ export function getJiaButton(): HTMLButtonElement {
     return  document.getElementById("Jiajia");
 }
 
-export function getAnswer(): HTMLElement { 
-    return  document.querySelector(".markdown.prose.w-full.break-words.dark\\:prose-invert.light");
 
-}
 
-export function getBlockImage(): HTMLElement { 
-    return  document.getElementById("blockimage");
 
-}
 //    flex, flex-col, text-sm, dark:bg-gray-800
 // flex, flex-grow, flex-col, gap-3, max-w-full
 // relative, flex, w-[calc(100%-50px)], flex-col, gap-1, md:gap-3, lg:w-[calc(100%-115px)]
