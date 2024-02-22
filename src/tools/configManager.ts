@@ -75,8 +75,8 @@ export const getDefaultConfig = () => {
         trimLongText: true,
         text: getTranslation(localizationKeys.defaultPrompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         numberGene: 3000,
-        sequenceLengthUp: 2000,
-        sequenceLengthLow: 40000,
+        sequenceLengthUp: 50000,
+        sequenceLengthLow: 1000,
         accessionnumResults: 1,
         numberPubMedResults: 3,
         INPUT_SEQUENCE: '',//

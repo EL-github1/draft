@@ -273,7 +273,7 @@ export async function accessionSearch(search: SearchRequest, userConfig: Config 
     {
 
         results = htmlTo_AccessionNumber_SearchResults(response.html, userConfig)
-        console.log("in webSearch, number of result found: "+results.length);
+        console.log("in accessionSearch, number of result found: "+results.length);
         if(results.length==0)
         {
             return [{
