@@ -6,7 +6,7 @@ import {  getTextArea, getRootElement, getSubmitButton, getChatbioControlbar } f
 import Controlbar from '../components/controlbar'
 //import ErrorMessage from 'src/components/errorMessage'
 import { getConfig, Config } from '../tools/configManager'
-import {htmlTo_AccessionNumber_SearchResults, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
+import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
 import createInsertionRoot from '../tools/createInsertionRoot'
 import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer } from '../tools/promptOrganizer'
 
@@ -127,7 +127,7 @@ async function processQuery_primer(query: string | undefined, userConfig: Config
 
     let accession_search_results: SearchResult[]
     let primer_design_link : string | undefined;
-    primer_design_link="Non";
+    primer_design_link="None";
     const searchRequest: SearchRequest = 
     {
             query:query ||"",
@@ -138,17 +138,19 @@ async function processQuery_primer(query: string | undefined, userConfig: Config
     console.log("accessionSearch result in processQuery_primer, number of results :"+accession_search_results[0].url)
     if(accession_search_results.length > 0 || accession_search_results[0].url!="")
     {
-            alert("accession_search_results.length "+accession_search_results.length)
-            alert("accession_search_results body   "+accession_search_results[0].body)
+            console.log("accession_search_results.length "+accession_search_results.length)
+            console.log("accession_search_results body   "+accession_search_results[0].body)
             primer_design_link = await submitPrimerBLAST_link_return(accession_search_results[0].body);
             console.log("in processQuery_primer, primer_design_link :"+primer_design_link);
-            if(primer_design_link == "Non")
+            if(primer_design_link == "None")
             {
               alert("primer design link is null")
             }
     }
     else
     {
+      alert("Zero accession number")
+      primer_design_link="Zero_accessionSearch"
       console.log("accessionSearch returns no result as indicated on carring out processQuery_primer function")
     }
     
@@ -254,7 +256,7 @@ function observeMutations(targetNode: HTMLElement)
               
                 primer_design_link = await processQuery_primer(parsedOrg+" "+parsedGene, userConfig);
 
-                alert(" no primer_design_link: "+ primer_design_link)
+
                 console.log("primer_design_link in Mutation Observer "+primer_design_link)
                 let compiledPrompt = ""
                 //"result-streaming markdown prose w-full break-words dark:prose-invert light"
@@ -262,9 +264,13 @@ function observeMutations(targetNode: HTMLElement)
                 {
                    console.log("primer_design_link is null when used at observeMutations")
                 }
+                else if(primer_design_link =="Zero_accessionSearch"){
+                  alert("accession Search return no accession: "+ primer_design_link)
+                  compiledPrompt =" Sorry, given the gene and organism, within a reasonable range of DNA template can not be found! "
+                }
                 else
                 {
-                  if (primer_design_link !== "Non") {
+                  if (primer_design_link != "Zero_accessionSearch") {
                     alert("ncbi link,"+primer_design_link+",")
                   compiledPrompt = await compilePrompt_primer_design_link(primer_design_link);
                   }
@@ -462,14 +468,18 @@ async function handleSubmit(query: string) {
       console.log("in handleSubmit: userConfig.webAccess: "+userConfig.webAccess +" and the query is: "+query)
       // alert("in handleSubmit, in pcr designer model")
       // {
-      //   query="homosapien  TP53"
+      //query="homosapien  TP53"
       //   const response=await getHtmlAccessionNumberSearch({ query, userConfig })
-      //   alert((await response.url))
+      //  alert((await response.url))
       //   //const results = htmlTo_AccessionNumber_SearchResults(response.html, userConfig)
       //   //console.log("testing")
-       
       // }
-      return
+      
+      
+      /////const short=await submitPrimerBLAST_link_return("JAFBMS010000052.1")
+      //const response = await getHtmlPMCSearch({ query, userConfig })
+      ////alert(short)
+      //return
   }
   else{
     
