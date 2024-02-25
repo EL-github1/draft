@@ -1,6 +1,6 @@
 import Browser from "webextension-polyfill"
 import { v4 as uuidv4 } from 'uuid'
-import { getCurrentLanguageName, getLocaleLanguage, getTranslation, localizationKeys, getSystemLanguage  } from "./regionspecific"
+import { getCurrentLanguageName, getLocaleLanguage, getTranslation, regionKeys, getSystemLanguage  } from "./regionspecific"
 export const SAVED_CONFIGS_KEY = 'saved_configs'
 export const SAVED_CONFIGS_MOVED_KEY = 'saved_configs_moved_to_local'
 import { defaults } from 'lodash-es'
@@ -73,7 +73,7 @@ export const getDefaultConfig = () => {
         timePeriod: '',
         promptUUID: 'uuid',
         trimLongText: true,
-        text: getTranslation(localizationKeys.defaultPrompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+        text: getTranslation('defaultPrompt', 'en'), //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         numberGene: 3000,
         sequenceLengthUp: 50000,
         sequenceLengthLow: 1000,

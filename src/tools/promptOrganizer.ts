@@ -1,6 +1,6 @@
 // import Browser from "webextension-polyfill"
 // import { v4 as uuidv4 } from 'uuid'
-import { getCurrentLanguageName, getLocaleLanguage, getTranslation, localizationKeys } from "./regionspecific"
+import { getCurrentLanguageName, getLocaleLanguage, getTranslation, regionKeys } from "./regionspecific"
 import {  PubMedSearchResult, SearchResult } from "../content-scripts/triggerSearch"
 
 export const SAVED_PROMPTS_KEY = 'saved_prompts'
@@ -17,7 +17,7 @@ export const compilePrompt_primer_design_link = async (pimer_design_link: string
 
     const currentPrompt = await getCurrentPrompt()
 
-    alert(" in compilePrompt_primer_design_link "+getCurrentLanguageName()+" "+currentPrompt.text)
+    alert("in compilePrompt_primer_design_link "+getCurrentLanguageName()+" "+currentPrompt.text)
     currentPrompt.text = currentPrompt.text //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '')
     
     const prompt = replaceVariables(currentPrompt.text, {
@@ -48,7 +48,7 @@ export const pubMedCompilePrompt = async (results: PubMedSearchResult[] | undefi
 
     //currentPrompt.text = currentPrompt.text //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '')
     
-    alert("in pubMedCompilePrompt "+getCurrentLanguageName()+" "+currentPrompt.text)
+
     const prompt = replaceVariables(currentPrompt.text, {
          '{web_results}': formatWebResults(results),
          '{education_level}': education,
@@ -103,28 +103,28 @@ const replaceVariables = (prompt: string, variables: { [key: string]: string }) 
 export const getDefaultPrompt = () => {
     return {
         name: 'Default prompt',
-        text: getTranslation(localizationKeys.defaultPrompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+        text: getTranslation('defaultPrompt', 'en'), //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         uuid: 'default'
     }
 }
 export const getDefaultPubMedPrompt = () => {
     return {
         name: 'Default Pubmed prompt',
-        text: getTranslation(localizationKeys.default_pubmed_prompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+        text: getTranslation('default_pubmed_prompt', 'en'), //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         uuid: 'defaultpubmed'
     }
 }
 export const getDefaultVarPrompt = () => {
     return {
         name: 'Default Var prompt',
-        text: getTranslation(localizationKeys.default_var_prompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+        text: getTranslation('default_var_prompt', 'en'), //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         uuid: 'defaultvar'
     }
 }
 export const getDefaulPCRDesignerPrompt = () => {
     return {
         name: 'default_pcr_designer_prompt',
-        text: getTranslation(localizationKeys.default_pcr_designer_prompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+        text: getTranslation('default_pcr_designer_prompt', 'en') ,//+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         uuid: 'defaultpcr'
     }
 }
