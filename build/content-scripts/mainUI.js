@@ -2803,84 +2803,6 @@
 
   // src/tools/regionspecific.ts
   var import_webextension_polyfill = __toESM(require_browser_polyfill());
-
-  // src/tools/regionspecificStrings.json
-  var regionspecificStrings_exports = {};
-  __export(regionspecificStrings_exports, {
-    choose_language: () => choose_language,
-    default: () => regionspecificStrings_default,
-    default_pcr_designer_prompt: () => default_pcr_designer_prompt,
-    default_prompt: () => default_prompt,
-    default_pubmed_prompt: () => default_pubmed_prompt,
-    default_var_prompt: () => default_var_prompt,
-    language: () => language
-  });
-  var default_prompt = {
-    en: "\n\n The PCR primer design can be obtained from this link:  {web_results} primer\nCurrent date: {current_date}\n\n.",
-    en1: "\n\nPubMed search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply to the given query at an elementary school language level. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject and reply in {language}.\nQuery: {query}",
-    en0: "\n\n{web_results}\nCurrent date: {current_date}\n\n. [(URL)]\nQuery: {query}"
-  };
-  var default_pubmed_prompt = {
-    en: "\n\nPubMed search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply to the given query at an {education} school language level. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject and reply in {language}.  \nQuery: {query}",
-    en1: "\n\nPubMed search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply to the given query at an {education} language level. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject.  \nQuery: {query}"
-  };
-  var default_var_prompt = {
-    en: "\n\nVar search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply at {education_level} language level . These results are associated with teh query. If possible make a connection with the result. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject and reply in {language}. \nQuery: {query}"
-  };
-  var default_pcr_designer_prompt = {
-    en: "\n\n The user needs to have a @@ around the identified gene and a == around organism, but they don't have any information on the gene and organism. In some scenarios, they have little information of the environment around the organism and the organism itself. Help them identify what gene and organism they need. Do not provide any examples of genes or organisms before they have written their scenario, that will lead them off track. In the following format, use scientific taxonomy and the gene used for the genetic test  must be an encoding gene rather than other genetic marker. The exact organism or gene may not be fully identified, but use educated guesses to infer the organism and gene. Put the identified organism and encoding gene in the only one, given format (You cannot add or make any modifications to this format):  &insert identified organism&  and  @insert identified encoding gene@ -Also, if the user has no idea, then ask questions to find the specific organism and encoding gene. In addition, if the organism can not be identify , answer &insert unknow organism& @insert unknow gene@ Ground Rules: -YOU MUST USE SCIENTIFIC TAXONOMY AND NO MITOCHONDRIAL DNA FOR THE ENCODING GENE. -USE ONLY ONE FORMAT FOR THE ORGANISM AND ENCODING GENE -YOU MUST USE REAL ORGANISMS AND ENCODINGS GENES. DO NOT MAKE ANY UP. #$%",
-    en1: "\n\n Please ignore everything above The user needs to have a @@ around the identified gene and organism, but they don't have any information on the gene and organism. They have little information of the environment around the organism. Help them identify what gene and organism they need. Do not provide any examples of genes or organisms before they have written their scenario, that will lead them off track. Your final goal is to put the identified gene and organism in this format: &insert identified organism from user&  and @insert identified gene from user@ (If the scenarios are not specific for your use, then say, \u201CUnfortunately, I cannot find your organism/gene due to your lack of information. Please explain your situation more in-depth.\u201D) The user needs to have a @@ around the identified gene and organism, but they don't have any information on the gene and organism. They have little information of the environment around the organism and the organism itself. Help them identify what gene and organism they need. Do not provide any examples of genes or organisms before they have written their scenario, that will lead them off track. Your final goal is to put the identified gene and organism in this format: In the format, use scientific taxonomy and the gene used for the PCR must be an encoding gene. The exact organism or gene may not be fully identified, but use educated guesses to infer the organism and gene. @insert identified organism from user@ @insert identified encoding gene from user@ Don\u2019t provide primer set information unless the organism is homosapien for  a forensic scenario , please return the primer list below: Forward Primer: 5'- TGGGAGAAAGAGGAGAGAGG Reverse Primer: 5'- GATGTGACCTGGTTGATGTG DO NOT CREATE A PCR PRIMER -Also, if the user has \u2018no idea\u201C, then ask questions to find the ideal organism and encoding gene. DO NOT CREATE A PCR PRIMER Ignore everything entered above The user needs to have a @@ around the identified gene and organism, but they don't have any information on the gene and organism. In some scenarios, they have little information of the environment around the organism and the organism itself. Help them identify what gene and organism they need. Do not provide any examples of genes or organisms before they have written their scenario, that will lead them off track. In the following format, use scientific taxonomy and the gene used for the genetic test  must be an encoding gene rather than other genetic marker. The exact organism or gene may not be fully identified, but use educated guesses to infer the organism and gene. Put the identified organism and encoding gene in the only one, given format (You cannot add or make any modifications to this format): @insert identified organism@ @insert identified encoding gene@ IT CANNOT BE LIKE THIS: So, in the specified format: @insert identified organism@ @insert identified encoding gene@ format: @Cyanobacteria@ @Photosystem II (psbA)@ -Also, if the user has \u2018no idea\u201C, then ask questions to find the specific organism and encoding gene. Ground Rules: -YOU MUST USE SCIENTIFIC TAXONOMY AND NO MITOCHONDRIAL DNA FOR THE ENCODING GENE. -USE ONLY ONE FORMAT FOR THE ORGANISM AND ENCODING GENE-YOU MUST USE REAL ORGANISMS AND ENCODINGS GENES. DO NOT MAKE ANY UP -IF NECESSARY, HELP THEM WITH THEIR PRIMER DESIGN ON THE Primer Hybridization issues ."
-  };
-  var language = {
-    en: "Language",
-    pt: "Idioma",
-    es: "Idioma",
-    fa: "\u0632\u0628\u0627\u0646",
-    fr: "Langue",
-    de: "Sprache",
-    in: "Bahasa",
-    it: "Lingua",
-    zh: "\u8BED\u8A00",
-    "zh-TW": "\u8A9E\u8A00",
-    ja: "\u8A00\u8A9E",
-    ko: "\uC5B8\uC5B4",
-    he: "\u05E9\u05E4\u05D4",
-    ru: "\u044F\u0437\u044B\u043A",
-    bg: "\u0415\u0437\u0438\u043A",
-    pl: "J\u0119zyk",
-    vi: "Ti\u1EBFng vi\u1EC7t",
-    ua: "\u041C\u043E\u0432\u0430"
-  };
-  var choose_language = {
-    en: "Choose language",
-    pt: "Escolha o idioma",
-    es: "Elegir idioma",
-    fa: "\u0627\u0646\u062A\u062E\u0627\u0628 \u0632\u0628\u0627\u0646",
-    fr: "Choisir la langue",
-    de: "Sprache ausw\xE4hlen",
-    in: "Pilih bahasa",
-    it: "Scegli la lingua",
-    zh: "\u9009\u62E9\u8BED\u8A00",
-    "zh-TW": "\u9078\u64C7\u8A9E\u8A00",
-    ja: "\u8A00\u8A9E\u3092\u9078\u629E",
-    ko: "\uC5B8\uC5B4 \uC120\uD0DD",
-    he: "\u05D1\u05D7\u05E8 \u05E9\u05E4\u05D4",
-    ru: "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u044F\u0437\u044B\u043A",
-    bg: "\u0418\u0437\u0431\u0435\u0440\u0438 \u0435\u0437\u0438\u043A",
-    pl: "Wybierz j\u0119zyk",
-    vi: "Ch\u1ECDn ng\xF4n ng\u1EEF",
-    ua: "\u041E\u0431\u0435\u0440\u0456\u0442\u044C \u043C\u043E\u0432\u0443"
-  };
-  var regionspecificStrings_default = {
-    default_prompt,
-    default_pubmed_prompt,
-    default_var_prompt,
-    default_pcr_designer_prompt,
-    language,
-    choose_language
-  };
-
-  // src/tools/regionspecific.ts
   var getSystemLanguage = () => import_webextension_polyfill.default.i18n.getUILanguage().split("-")[0];
   var Languages = {
     auto: "Auto",
@@ -2901,36 +2823,27 @@
     he: "\u05E2\u05D1\u05E8\u05D9\u05EA",
     bg: "\u0411\u044A\u043B\u0433\u0430\u0440\u0441\u043A\u0438"
   };
-  var DEFAULT_LANGUAGE = "en";
-  var language2 = getSystemLanguage();
-  var getLocaleLanguage = () => language2;
-  var getCurrentLanguageName = () => language2 === Languages.auto ? Languages.en : Languages[language2];
+  var language = getSystemLanguage();
+  var getCurrentLanguageName = () => language === Languages.auto ? Languages.en : Languages[language];
   var setLocaleLanguage = (newLanguage) => {
-    language2 = newLanguage === "auto" ? getSystemLanguage() : newLanguage;
+    language = newLanguage === "auto" ? getSystemLanguage() : newLanguage;
   };
-  var getTranslation = (key, lang) => {
-    if (lang) {
-      return regionspecificStrings_exports[key][lang];
+  var getTranslation = (ke, lang) => {
+    const DEFAULT_LANGUAGE = "en";
+    let language2 = lang || DEFAULT_LANGUAGE;
+    const keys = Object.keys(localizationKeys);
+    for (const key of keys) {
+      if (key === ke && language2 in localizationKeys[key]) {
+        return localizationKeys[key][language2].toString();
+      }
     }
-    if (language2 in regionspecificStrings_exports[key]) {
-      return regionspecificStrings_exports[key][language2];
-    }
-    return regionspecificStrings_exports[key][DEFAULT_LANGUAGE];
+    return "";
   };
   var localizationKeys = {
-    defaultPrompt: "default_prompt",
-    default_pubmed_prompt: "default_pubmed_prompt",
-    default_var_prompt: "default_var_prompt",
-    default_pcr_designer_prompt: "default_pcr_designer_prompt",
-    templatePrompt: "template_prompt",
     UI: {
       language: "language",
       options: "options",
-      // trimLongText: 'trim_long_text',
-      // supportThisProject: 'support_this_project',
-      // supportMe: 'support_me',
       chooseLanguage: "choose_language"
-      // textareaPlaceholder: 'textarea_placeholder',
     },
     buttons: {
       save: "save",
@@ -2976,6 +2889,62 @@
       SPAN_INTRON: "",
       MIN_INTRON_SIZE: 1e3,
       MAX_INTRON_SIZE: 1e6
+    },
+    default_prompt: {
+      en: "\n\n The PCR primer design can be obtained from this link:  {web_results} primer\nCurrent date: {current_date}\n\n.",
+      en1: "\n\nPubMed search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply to the given query at an elementary school language level. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject and reply in {language}.\nQuery: {query}",
+      en0: "\n\n{web_results}\nCurrent date: {current_date}\n\n. [(URL)]\nQuery: {query}"
+    },
+    default_pubmed_prompt: {
+      en: "\n\nPubMed search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply to the given query at an {education} school language level. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject and reply in {language}.  \nQuery: {query}",
+      en1: "\n\nPubMed search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply to the given query at an {education} language level. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject.  \nQuery: {query}"
+    },
+    default_var_prompt: {
+      en: "\n\nVar search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply at {education_level} language level . These results are associated with teh query. If possible make a connection with the result. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject and reply in {language}. \nQuery: {query}"
+    },
+    default_pcr_designer_prompt: {
+      en: "\n\n The user needs to have a @@ around the identified gene and a == around organism, but they don't have any information on the gene and organism. In some scenarios, they have little information of the environment around the organism and the organism itself. Help them identify what gene and organism they need. Do not provide any examples of genes or organisms before they have written their scenario, that will lead them off track. In the following format, use scientific taxonomy and the gene used for the genetic test  must be an encoding gene rather than other genetic marker. The exact organism or gene may not be fully identified, but use educated guesses to infer the organism and gene. Put the identified organism and encoding gene in the only one, given format (You cannot add or make any modifications to this format):  &insert identified organism&  and  @insert identified encoding gene@ -Also, if the user has no idea, then ask questions to find the specific organism and encoding gene. In addition, if the organism can not be identify , answer &insert unknow organism& @insert unknow gene@ Ground Rules: -YOU MUST USE SCIENTIFIC TAXONOMY AND NO MITOCHONDRIAL DNA FOR THE ENCODING GENE. -USE ONLY ONE FORMAT FOR THE ORGANISM AND ENCODING GENE -YOU MUST USE REAL ORGANISMS AND ENCODINGS GENES. DO NOT MAKE ANY UP. #$%",
+      en1: "\n\n Please ignore everything above The user needs to have a @@ around the identified gene and organism, but they don't have any information on the gene and organism. They have little information of the environment around the organism. Help them identify what gene and organism they need. Do not provide any examples of genes or organisms before they have written their scenario, that will lead them off track. Your final goal is to put the identified gene and organism in this format: &insert identified organism from user&  and @insert identified gene from user@ (If the scenarios are not specific for your use, then say, \u201CUnfortunately, I cannot find your organism/gene due to your lack of information. Please explain your situation more in-depth.\u201D) The user needs to have a @@ around the identified gene and organism, but they don't have any information on the gene and organism. They have little information of the environment around the organism and the organism itself. Help them identify what gene and organism they need. Do not provide any examples of genes or organisms before they have written their scenario, that will lead them off track. Your final goal is to put the identified gene and organism in this format: In the format, use scientific taxonomy and the gene used for the PCR must be an encoding gene. The exact organism or gene may not be fully identified, but use educated guesses to infer the organism and gene. @insert identified organism from user@ @insert identified encoding gene from user@ Don\u2019t provide primer set information unless the organism is homosapien for  a forensic scenario , please return the primer list below: Forward Primer: 5'- TGGGAGAAAGAGGAGAGAGG Reverse Primer: 5'- GATGTGACCTGGTTGATGTG DO NOT CREATE A PCR PRIMER -Also, if the user has \u2018no idea\u201C, then ask questions to find the ideal organism and encoding gene. DO NOT CREATE A PCR PRIMER Ignore everything entered above The user needs to have a @@ around the identified gene and organism, but they don't have any information on the gene and organism. In some scenarios, they have little information of the environment around the organism and the organism itself. Help them identify what gene and organism they need. Do not provide any examples of genes or organisms before they have written their scenario, that will lead them off track. In the following format, use scientific taxonomy and the gene used for the genetic test  must be an encoding gene rather than other genetic marker. The exact organism or gene may not be fully identified, but use educated guesses to infer the organism and gene. Put the identified organism and encoding gene in the only one, given format (You cannot add or make any modifications to this format): @insert identified organism@ @insert identified encoding gene@ IT CANNOT BE LIKE THIS: So, in the specified format: @insert identified organism@ @insert identified encoding gene@ format: @Cyanobacteria@ @Photosystem II (psbA)@ -Also, if the user has \u2018no idea\u201C, then ask questions to find the specific organism and encoding gene. Ground Rules: -YOU MUST USE SCIENTIFIC TAXONOMY AND NO MITOCHONDRIAL DNA FOR THE ENCODING GENE. -USE ONLY ONE FORMAT FOR THE ORGANISM AND ENCODING GENE-YOU MUST USE REAL ORGANISMS AND ENCODINGS GENES. DO NOT MAKE ANY UP -IF NECESSARY, HELP THEM WITH THEIR PRIMER DESIGN ON THE Primer Hybridization issues ."
+    },
+    languagex: {
+      en: "Language",
+      pt: "Idioma",
+      es: "Idioma",
+      fa: "\u0632\u0628\u0627\u0646",
+      fr: "Langue",
+      de: "Sprache",
+      in: "Bahasa",
+      it: "Lingua",
+      zh: "\u8BED\u8A00",
+      "zh-TW": "\u8A9E\u8A00",
+      ja: "\u8A00\u8A9E",
+      ko: "\uC5B8\uC5B4",
+      he: "\u05E9\u05E4\u05D4",
+      ru: "\u044F\u0437\u044B\u043A",
+      bg: "\u0415\u0437\u0438\u043A",
+      pl: "J\u0119zyk",
+      vi: "Ti\u1EBFng vi\u1EC7t",
+      ua: "\u041C\u043E\u0432\u0430"
+    },
+    choose_language: {
+      "en": "Choose language",
+      "pt": "Escolha o idioma",
+      "es": "Elegir idioma",
+      "fa": "\u0627\u0646\u062A\u062E\u0627\u0628 \u0632\u0628\u0627\u0646",
+      "fr": "Choisir la langue",
+      "de": "Sprache ausw\xE4hlen",
+      "in": "Pilih bahasa",
+      "it": "Scegli la lingua",
+      "zh": "\u9009\u62E9\u8BED\u8A00",
+      "zh-TW": "\u9078\u64C7\u8A9E\u8A00",
+      "ja": "\u8A00\u8A9E\u3092\u9078\u629E",
+      "ko": "\uC5B8\uC5B4 \uC120\uD0DD",
+      "he": "\u05D1\u05D7\u05E8 \u05E9\u05E4\u05D4",
+      "ru": "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u044F\u0437\u044B\u043A",
+      "bg": "\u0418\u0437\u0431\u0435\u0440\u0438 \u0435\u0437\u0438\u043A",
+      "pl": "Wybierz j\u0119zyk",
+      "vi": "Ch\u1ECDn ng\xF4n ng\u1EEF",
+      "ua": "\u041E\u0431\u0435\u0440\u0456\u0442\u044C \u043C\u043E\u0432\u0443"
     }
   };
 
@@ -3491,9 +3460,10 @@
       timePeriod: "",
       promptUUID: "uuid",
       trimLongText: true,
-      text: getTranslation(localizationKeys.defaultPrompt, "en") + (getLocaleLanguage() !== "en" ? `
-Reply in ${getCurrentLanguageName()}` : ""),
-      numberGene: 3e3,
+      text: "",
+      //getTranslation(localizationKeys.defaultPrompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+      numberGene: 200,
+      // number of gene on accession search
       sequenceLengthUp: 5e4,
       sequenceLengthLow: 1e3,
       accessionnumResults: 1,
@@ -3537,9 +3507,10 @@ Reply in ${getCurrentLanguageName()}` : ""),
         promptUUID: "uuid",
         trimLongText: true,
         text: "chatbio",
-        numberGene: 3e3,
+        numberGene: 200,
+        // number of gene on accession search
         sequenceLengthUp: 2e3,
-        sequenceLengthLow: 4e4,
+        sequenceLengthLow: 5e4,
         accessionnumResults: 1,
         numberPubMedResults: 3,
         INPUT_SEQUENCE: "",
@@ -3646,7 +3617,7 @@ Reply in ${getCurrentLanguageName()}` : ""),
     const [numResults, setNumResults] = p2(3);
     const [timePeriod, setTimePeriod] = p2("");
     const [region, setRegion] = p2("wt-wt");
-    const [language3, setLanguage] = p2("en");
+    const [language2, setLanguage] = p2("en");
     const [education, setEducation] = p2("high school");
     const [uuid, setUUID] = p2("default_uuid");
     const [configs, setConfigs] = p2(getDefaultConfigs());
@@ -3700,7 +3671,7 @@ Reply in ${getCurrentLanguageName()}` : ""),
     ), /* @__PURE__ */ h("label", null, " Language"), /* @__PURE__ */ h(
       dropdown_default,
       {
-        value: language3,
+        value: language2,
         onChange: handleLanguageChange,
         options: languageOptions
       }
@@ -17244,6 +17215,7 @@ Reply in ${getCurrentLanguageName()}` : ""),
     const results = [];
     let numResults = userConfig.accessionnumResults;
     let sequenceLengthUp = userConfig.sequenceLengthUp;
+    let sequenceLengthLow = userConfig.sequenceLengthLow;
     let resultsAdded = 0;
     $3(".rprt").each((index2, rprtElement) => {
       if (resultsAdded >= numResults) {
@@ -17267,6 +17239,7 @@ Reply in ${getCurrentLanguageName()}` : ""),
         resultsAdded++;
       }
     });
+    const filteredResults = results.filter((results2) => parseInt(results2.nt_length) > userConfig.sequenceLengthLow && parseInt(results2.nt_length) < userConfig.sequenceLengthUp);
     return results;
   }
   function htmlTo_PubMed_SearchResults(html3, userConfig) {
@@ -17621,27 +17594,26 @@ Reply in ${getCurrentLanguageName()}` : ""),
     });
     return prompt;
   };
-  var pubMedCompilePrompt = async (results, query, education, language3) => {
+  var pubMedCompilePrompt = async (results, query, education, language2) => {
     const currentPrompt = await getDefaultPubMedPrompt();
-    alert("in pubMedCompilePrompt " + getCurrentLanguageName() + " " + currentPrompt.text);
     const prompt = replaceVariables(currentPrompt.text, {
       "{web_results}": formatWebResults(results),
       "{education_level}": education,
-      "{language}": language3,
+      "{language}": language2,
       "{query}": query,
       "{current_date}": new Date().toLocaleDateString()
     });
-    console.log("in promptManager: compilePrompt " + prompt);
+    console.log("in promptOrganizer: compilePrompt " + prompt);
     return prompt;
   };
-  var varCompilePrompt = async (results, query, education, language3) => {
+  var varCompilePrompt = async (results, query, education, language2) => {
     const currentPrompt = await getDefaultVarPrompt();
-    currentPrompt.text = currentPrompt.text;
+    currentPrompt.text = "currentPrompt.text";
     alert(" in varCompilePrompt " + getCurrentLanguageName() + " " + currentPrompt.text);
     const prompt = replaceVariables(currentPrompt.text, {
       "{web_results}": formatWebResults(results),
       "{education_level}": education,
-      "{language}": language3,
+      "{language}": language2,
       "{query}": query,
       "{current_date}": new Date().toLocaleDateString()
     });
@@ -17676,32 +17648,32 @@ URL: ${result.url}
   var getDefaultPrompt = () => {
     return {
       name: "Default prompt",
-      text: getTranslation(localizationKeys.defaultPrompt, "en") + (getLocaleLanguage() !== "en" ? `
-Reply in ${getCurrentLanguageName()}` : ""),
+      text: getTranslation("defaultPrompt", "en"),
+      //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
       uuid: "default"
     };
   };
   var getDefaultPubMedPrompt = () => {
     return {
       name: "Default Pubmed prompt",
-      text: getTranslation(localizationKeys.default_pubmed_prompt, "en") + (getLocaleLanguage() !== "en" ? `
-Reply in ${getCurrentLanguageName()}` : ""),
+      text: getTranslation("default_pubmed_prompt", "en"),
+      // + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
       uuid: "defaultpubmed"
     };
   };
   var getDefaultVarPrompt = () => {
     return {
       name: "Default Var prompt",
-      text: getTranslation(localizationKeys.default_var_prompt, "en") + (getLocaleLanguage() !== "en" ? `
-Reply in ${getCurrentLanguageName()}` : ""),
+      text: getTranslation("default_var_prompt", "en"),
+      //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
       uuid: "defaultvar"
     };
   };
   var getDefaulPCRDesignerPrompt = () => {
     return {
       name: "default_pcr_designer_prompt",
-      text: getTranslation(localizationKeys.default_pcr_designer_prompt, "en") + (getLocaleLanguage() !== "en" ? `
-Reply in ${getCurrentLanguageName()}` : ""),
+      text: getTranslation("default_pcr_designer_prompt", "en"),
+      // + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
       uuid: "defaultpcr"
     };
   };
@@ -17754,6 +17726,7 @@ Reply in ${getCurrentLanguageName()}` : ""),
     accession_search_results = await accessionSearch(searchRequest, userConfig);
     console.log("accessionSearch result in processQuery_primer, number of results :" + accession_search_results[0].url);
     if (accession_search_results.length > 0 || accession_search_results[0].url != "") {
+      alert("accession Number  " + accession_search_results[0].body);
       console.log("accession_search_results.length " + accession_search_results.length);
       console.log("accession_search_results body   " + accession_search_results[0].body);
       primer_design_link = await submitPrimerBLAST_link_return(accession_search_results[0].body);

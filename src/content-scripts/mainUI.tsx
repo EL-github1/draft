@@ -137,7 +137,8 @@ async function processQuery_primer(query: string | undefined, userConfig: Config
     accession_search_results = await accessionSearch(searchRequest, userConfig);
     console.log("accessionSearch result in processQuery_primer, number of results :"+accession_search_results[0].url)
     if(accession_search_results.length > 0 || accession_search_results[0].url!="")
-    {
+    {       
+            alert("accession Number  "+accession_search_results[0].body)
             console.log("accession_search_results.length "+accession_search_results.length)
             console.log("accession_search_results body   "+accession_search_results[0].body)
             primer_design_link = await submitPrimerBLAST_link_return(accession_search_results[0].body);
