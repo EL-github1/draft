@@ -24,7 +24,7 @@ export const compilePrompt_primer_design_link = async (pimer_design_link: string
         '{web_results}': pimer_design_link,
         '{current_date}': new Date().toLocaleDateString()
     })
-    
+
     return prompt
 }
 
@@ -44,11 +44,11 @@ export const compilePrompt_primer_designer= async () => {
 }
 
 export const pubMedCompilePrompt = async (results: PubMedSearchResult[] | undefined, query: string, education: string, language: string ) => {
-
     const currentPrompt = await getDefaultPubMedPrompt()
-    // currentPrompt.text = currentPrompt.text //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '')
+
+    //currentPrompt.text = currentPrompt.text //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '')
     
-    
+    alert("in pubMedCompilePrompt "+getCurrentLanguageName()+" "+currentPrompt.text)
     const prompt = replaceVariables(currentPrompt.text, {
          '{web_results}': formatWebResults(results),
          '{education_level}': education,
@@ -56,12 +56,12 @@ export const pubMedCompilePrompt = async (results: PubMedSearchResult[] | undefi
          '{query}': query,
          '{current_date}': new Date().toLocaleDateString()
      })
-    console.log("in promptOrganizer: compilePrompt "+prompt)
+    console.log("in promptManager: compilePrompt "+prompt)
     return prompt
 }
 export const varCompilePrompt = async (results: PubMedSearchResult[] | undefined, query: string , education: string, language: string) => {
     const currentPrompt = await getDefaultVarPrompt()
-    currentPrompt.text = "currentPrompt.text" //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '')
+    currentPrompt.text = currentPrompt.text //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '')
     //let prompt = currentPrompt.text;
     alert(" in varCompilePrompt "+getCurrentLanguageName()+" "+currentPrompt.text)
     const prompt = replaceVariables(currentPrompt.text, {
@@ -103,28 +103,28 @@ const replaceVariables = (prompt: string, variables: { [key: string]: string }) 
 export const getDefaultPrompt = () => {
     return {
         name: 'Default prompt',
-        text: getTranslation('defaultPrompt', 'en'),//+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+        text: getTranslation(localizationKeys.defaultPrompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         uuid: 'default'
     }
 }
 export const getDefaultPubMedPrompt = () => {
     return {
         name: 'Default Pubmed prompt',
-        text: getTranslation('default_pubmed_prompt', 'en'),// + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+        text: getTranslation(localizationKeys.default_pubmed_prompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         uuid: 'defaultpubmed'
     }
 }
 export const getDefaultVarPrompt = () => {
     return {
         name: 'Default Var prompt',
-        text: getTranslation('default_var_prompt', 'en'),//+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+        text: getTranslation(localizationKeys.default_var_prompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         uuid: 'defaultvar'
     }
 }
 export const getDefaulPCRDesignerPrompt = () => {
     return {
         name: 'default_pcr_designer_prompt',
-        text: getTranslation('default_pcr_designer_prompt', 'en'),// + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+        text: getTranslation(localizationKeys.default_pcr_designer_prompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         uuid: 'defaultpcr'
     }
 }

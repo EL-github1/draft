@@ -73,8 +73,8 @@ export const getDefaultConfig = () => {
         timePeriod: '',
         promptUUID: 'uuid',
         trimLongText: true,
-        text: "",//getTranslation(localizationKeys.defaultPrompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
-        numberGene: 200, // number of gene on accession search
+        text: getTranslation(localizationKeys.defaultPrompt, 'en') + (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+        numberGene: 3000,
         sequenceLengthUp: 50000,
         sequenceLengthLow: 1000,
         accessionnumResults: 1,
@@ -117,9 +117,9 @@ export const getDefaultConfigs = () => {
         promptUUID: 'uuid',
         trimLongText: true,
         text: 'chatbio',
-        numberGene: 200,// number of gene on accession search
+        numberGene: 3000,
         sequenceLengthUp: 2000,
-        sequenceLengthLow: 50000,
+        sequenceLengthLow: 40000,
         accessionnumResults: 1,
         numberPubMedResults: 3,
         INPUT_SEQUENCE: '',//

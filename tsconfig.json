@@ -1,6 +1,6 @@
 {
 	"compilerOptions": {
-		"target": "ES2021",//ESNext
+		"target": "ESNext",
 		"module": "ESNext",
 		"moduleResolution": "Node",
 		"esModuleInterop": true,
@@ -16,9 +16,6 @@
 			"react": ["./node_modules/preact/compat"],
 			"react-dom": ["./node_modules/preact/compat"]
 		},
-		"lib": [
-			"ES2021.String"
-		  ],
 		"resolveJsonModule": true,
 		"forceConsistentCasingInFileNames": true,
 		"strict": true,

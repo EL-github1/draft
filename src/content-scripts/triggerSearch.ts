@@ -64,7 +64,7 @@ export async function getHtmlAccessionNumberSearch({ query, userConfig }: Search
     params.set('term', query || ''); // Set query if it's defined, otherwise set an empty string
     params.set('slen', `${sequenceLengthLow}:${sequenceLengthUp}`);
     params.set('EntrezSystem2.PEntrez.Nuccore.Sequence_ResultsPanel.Sequence_DisplayBar.PageSize', numberGene.toString());
-    //params.set('EntrezSystem2.PEntrez.Nuccore.Sequence_ResultsPanel.Sequence_DisplayBar.sSort', 'SLEN');
+    params.set('EntrezSystem2.PEntrez.Nuccore.Sequence_ResultsPanel.Sequence_DisplayBar.sSort', 'SLEN');
     console.log(`${BASE_URL}?${params.toString()}`)
     const response = await fetch(`${BASE_URL}?${params.toString()}`);
 
@@ -119,7 +119,6 @@ export function htmlTo_AccessionNumber_SearchResults(html: string, userConfig: C
     const results: AccessionSearchResult[] = [];
     let numResults = userConfig.accessionnumResults
     let sequenceLengthUp = userConfig.sequenceLengthUp
-    let sequenceLengthLow= userConfig.sequenceLengthLow
     let resultsAdded = 0;
     
     // Iterate through each ".rprt" element
@@ -158,9 +157,7 @@ export function htmlTo_AccessionNumber_SearchResults(html: string, userConfig: C
             // Increment the counter for results added
             resultsAdded++;
         }
-
     });
-    const filteredResults = results.filter(results => parseInt(results.nt_length) > userConfig.sequenceLengthLow && parseInt(results.nt_length) < userConfig.sequenceLengthUp);
 
     return results;
 }

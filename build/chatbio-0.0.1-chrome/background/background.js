@@ -15909,6 +15909,7 @@
     params.set("term", query || "");
     params.set("slen", `${sequenceLengthLow}:${sequenceLengthUp}`);
     params.set("EntrezSystem2.PEntrez.Nuccore.Sequence_ResultsPanel.Sequence_DisplayBar.PageSize", numberGene.toString());
+    params.set("EntrezSystem2.PEntrez.Nuccore.Sequence_ResultsPanel.Sequence_DisplayBar.sSort", "SLEN");
     console.log(`${BASE_URL}?${params.toString()}`);
     const response = await fetch(`${BASE_URL}?${params.toString()}`);
     if (!response.ok) {
