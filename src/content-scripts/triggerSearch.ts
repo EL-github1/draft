@@ -187,8 +187,8 @@ export async function getHtmlPMCSearch({ query, userConfig }: SearchRequest): Pr
     if(query)  params.append('query', query);
 
     //const response = await fetch(`${LitVar_PMC_URL}?${params.toString()}`)
-    //const response = await fetch("https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/litvar@rs113488022%23%23/publications");
-    const response = await fetch("https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/"+query+"/publications");
+    const response = await fetch("https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/litvar@rs113488022%23%23/publications");
+    //const response = await fetch("https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/"+query+"/publications");
 
     if (!response.ok) {
         throw new Error(`Failed to fetch: ${response.status} ${response.statusText}`)

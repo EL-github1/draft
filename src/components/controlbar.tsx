@@ -135,10 +135,11 @@ const webAccessMenu =
 
 
     return (
-        <div className="cba-flex cba-flex-col cba-gap-0 cba-bg-green-200 w-[1px]">
+        //<div className="cba-flex cba-flex-col cba-gap-0 cba-bg-green-200 w-[1px]">
+        <div className="cba-flex cba-flex-col cba-gap-0 w-[10px]">
             <div className="cba-toolbar cba-flex cba-items-center cba-gap-2 cba-rounded-md cba-px-1 ">
-                <div class="cba-bg-green-300">
-                <h5>ChatBio By Duo</h5>
+                <div >
+                <h5>AIChatBio By EL</h5>
                 </div>
                 <div class="cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between cba-gap-2 cba-overflow-x-scroll cba-px-1 lg:cba-overflow-x-hidden ">
                 {webAccessMenu}

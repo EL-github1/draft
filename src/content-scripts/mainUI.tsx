@@ -213,7 +213,7 @@ function observeMutations(targetNode: HTMLElement)
 {
    textArea = getTextArea()
 
-  textArea.style.background = "#FF5733"
+  //textArea.style.background = "#FF5733"
     return new Promise<void>((resolve) => {
       const observer = new MutationObserver(async (mutationsList, observer) => {
         for (const mutation of mutationsList) {
@@ -439,14 +439,14 @@ async function onSubmit(event: MouseEvent | KeyboardEvent) {
       if (!query) return
 
       isProcessing = true
-      textArea.style.background = "#F9EE01"
+      //textArea.style.background = "#F9EE01"
       textArea.value=''
 
       textArea.innerHTML=''
       textArea.readOnly=true
       await handleSubmit(query)
       textArea.readOnly=false
-      textArea.style.background = "#FF5733"
+      //textArea.style.background = "#FF5733"
       isProcessing = false
   }
 }
@@ -486,7 +486,7 @@ async function handleSubmit(query: string) {
     try {
       alert("in handleSubmit "+userConfig.education)
       alert("in handleSubmit "+userConfig.language)
-        textArea.style.background = "#4CFF33"
+        //textArea.style.background = "#4CFF33"
   
         let results: PubMedSearchResult[] | undefined
         let compiledPrompt: string = ""

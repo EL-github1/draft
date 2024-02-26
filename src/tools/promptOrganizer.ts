@@ -91,8 +91,11 @@ const replaceVariables = (prompt: string, variables: { [key: string]: string }) 
     let newPrompt = prompt
     for (const key in variables) {
         try {
-            console.info("replaceVariables============>Key"+key+"  "+variables[key]);
+            //console.info("replaceVariables============>Key"+key+"  "+variables[key]);
             newPrompt = newPrompt.replaceAll(key, variables[key])
+            console.info("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+            console.info(newPrompt);
+            console.info("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
         } catch (error) {
             console.info("replaceVariables error --> promot can not be replaced with certain key - value pairs ", error)
         }
@@ -103,7 +106,7 @@ const replaceVariables = (prompt: string, variables: { [key: string]: string }) 
 export const getDefaultPrompt = () => {
     return {
         name: 'Default prompt',
-        text: getTranslation('defaultPrompt', 'en'), //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+        text: getTranslation('default_prompt', 'en'), //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         uuid: 'default'
     }
 }
