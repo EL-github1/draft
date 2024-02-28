@@ -265,13 +265,13 @@ function observeMutations(targetNode: HTMLElement)
                    console.log("primer_design_link is null when used at observeMutations")
                 }
                 else if(primer_design_link =="Zero_accessionSearch"){
-                  alert("accession Search return no accession: "+ primer_design_link)
+                  //alert("accession Search return no accession: "+ primer_design_link)
                   compiledPrompt =" Sorry, given the gene and organism, within a reasonable range of DNA template can not be found! "
                 }
                 else
                 {
                   if (primer_design_link != "Zero_accessionSearch") {
-                    alert("ncbi link,"+primer_design_link+",")
+                    //alert("ncbi link,"+primer_design_link+",")
                   compiledPrompt = await compilePrompt_primer_design_link(primer_design_link);
                   }
                   else{
@@ -484,8 +484,8 @@ async function handleSubmit(query: string) {
   else{
     
     try {
-      alert("in handleSubmit "+userConfig.education)
-      alert("in handleSubmit "+userConfig.language)
+      //alert("in handleSubmit "+userConfig.education)
+      //alert("in handleSubmit "+userConfig.language)
         //textArea.style.background = "#4CFF33"
   
         let results: PubMedSearchResult[] | undefined
@@ -505,7 +505,7 @@ async function handleSubmit(query: string) {
          if(userConfig.webAccess == 1)
         {
            results = await processQuery_medline(query, userConfig)
-           alert(" number of public medline search results "+results.length)
+           //alert(" number of public medline search results "+results.length)
            compiledPrompt = await pubMedCompilePrompt(results,query, userConfig.education, userConfig.language)
         }
   

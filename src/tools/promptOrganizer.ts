@@ -17,7 +17,7 @@ export const compilePrompt_primer_design_link = async (pimer_design_link: string
 
     const currentPrompt = await getCurrentPrompt()
 
-    alert("in compilePrompt_primer_design_link "+getCurrentLanguageName()+" "+currentPrompt.text)
+    //alert("in compilePrompt_primer_design_link "+getCurrentLanguageName()+" "+currentPrompt.text)
     currentPrompt.text = currentPrompt.text //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '')
     
     const prompt = replaceVariables(currentPrompt.text, {
@@ -32,7 +32,7 @@ export const compilePrompt_primer_designer= async () => {
 
     const currentPrompt = await getDefaulPCRDesignerPrompt()
 
-    alert("in compilePrompt_primer_designer "+getCurrentLanguageName()+" "+currentPrompt.text)
+   // alert("in compilePrompt_primer_designer "+getCurrentLanguageName()+" "+currentPrompt.text)
     currentPrompt.text = currentPrompt.text //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '')
     
     const prompt = replaceVariables(currentPrompt.text, {
@@ -63,7 +63,7 @@ export const varCompilePrompt = async (results: PubMedSearchResult[] | undefined
     const currentPrompt = await getDefaultVarPrompt()
     currentPrompt.text = currentPrompt.text //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '')
     //let prompt = currentPrompt.text;
-    alert(" in varCompilePrompt "+getCurrentLanguageName()+" "+currentPrompt.text)
+    //alert(" in varCompilePrompt "+getCurrentLanguageName()+" "+currentPrompt.text)
     const prompt = replaceVariables(currentPrompt.text, {
          '{web_results}': formatWebResults(results),
          '{education_level}': education,

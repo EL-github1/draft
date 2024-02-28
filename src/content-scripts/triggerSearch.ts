@@ -368,7 +368,7 @@ export async function LitVarSearch(search: SearchRequest, userConfig: Config): P
     let varid: string = "";
 
     if (response.url.startsWith(LitVar_variant_URL)) {
-        alert("LitVarSearch");
+        //alert("LitVarSearch");
 
         // Explicitly specify the type of VarObjs
         let VarObjs: { [key: string]: { _id: string } }= JSON.parse(response.html);
