@@ -45,62 +45,7 @@ export async function onDesigner_Declare() {
   } 
  }
 
-//  function renderJiabutton() {
 
-//   let div = document.querySelector('div.test')
-//   if (div) div.remove()
-
-//   div = document.createElement('div')
-//   div.className = "test"
-//   const textareaParentParent = textArea?.parentElement?.parentElement?.parentElement.parentElement
- 
-//   textareaParentParent?.insertBefore(div, textareaParentParent.firstChild)
-//   render(<PcrTestComponent />, div)
-// }
-//@@@@@@@@@@@@@@@@@@@@ control bar session below @@@@@@@@@@@@@@@@@@@@@@@
-// function renderJiabutton() {
-
-//     let div = document.querySelector('div.test')
-//     if (div) div.remove()
-
-//     div = document.createElement('div')
-//     div.className = "test"
-//     const textareaParentParent = textArea?.parentElement?.parentElement?.parentElement.parentElement
-   
-//     textareaParentParent?.insertBefore(div, textareaParentParent.firstChild)
-//     render(<PcrTestComponent />, div)
-// }
-// function PcrTestComponent() {
-//   return (
-//     <div>
-//       <h6>Please Consult </h6>
-//       <h6> The Great Instructor:</h6>
-//       <button  id="Jiajia" onClick={onDesigner_Declare}>Jia</button>
-//       <button  id="Duo" onClick={onDesigner_Declare}>Duo</button>
-//       <div class="progress-container">
-//          <div class="progress-bar" id="progress-bar"></div>
-//       </div>
-
-//     </div>
-//   );
-// }
-
-// async function renderControlbar() {
-//   try {
-//       const textareaParentParent = textArea?.parentElement?.parentElement?.parentElement
-//       const { insertionRootDiv, insertionRoot } = await createInsertionRoot('content-scripts/mainUI.css')
-//       insertionRootDiv.classList.add('-toolbar')
-//       textareaParentParent?.appendChild(insertionRootDiv)
-//       render(<PcrTestComponent textarea={textArea} />, insertionRoot)
-//       console.log("renderControlbar() is just triggered")
-//   } catch (e) 
-//   {
-//       if (e instanceof Error) 
-//       {
-//           //showErrorMessage(Error(`Error loading ChatbioGPT Controlbar: ${e.message}. Please reload the page (F5).`))
-//       }
-//   }
-// }
 
 async function renderControlbar() {
   try {
@@ -466,27 +411,14 @@ async function handleSubmit(query: string) {
       textArea.value = query
       pressEnter()
       console.log("in handleSubmit: userConfig.webAccess: "+userConfig.webAccess +" and the query is: "+query)
-      // alert("in handleSubmit, in pcr designer model")
-      // {
-      //query="homosapien  TP53"
-      //   const response=await getHtmlAccessionNumberSearch({ query, userConfig })
-      //  alert((await response.url))
-      //   //const results = htmlTo_AccessionNumber_SearchResults(response.html, userConfig)
-      //   //console.log("testing")
-      // }
+
       
-      
-      /////const short=await submitPrimerBLAST_link_return("JAFBMS010000052.1")
-      //const response = await getHtmlPMCSearch({ query, userConfig })
-      ////alert(short)
-      //return
+
   }
   else{
     
     try {
-      //alert("in handleSubmit "+userConfig.education)
-      //alert("in handleSubmit "+userConfig.language)
-        //textArea.style.background = "#4CFF33"
+
   
         let results: PubMedSearchResult[] | undefined
         let compiledPrompt: string = ""
