@@ -13,6 +13,7 @@
     "storage"
   ],
   "host_permissions": [
+    "https://*.ncbi.nlm.nih.gov/",
     "https://chat.openai.com/*"
   ],
   "background": {

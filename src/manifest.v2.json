@@ -11,6 +11,7 @@
   },
   "permissions": [
     "storage",
+    "https://*.ncbi.nlm.nih.gov/",
     "https://chat.openai.com/*"
   ],
   "background": {
