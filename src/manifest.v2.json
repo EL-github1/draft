@@ -11,7 +11,7 @@
   },
   "permissions": [
     "storage",
-    "*://*/*"
+    "https://chat.openai.com/*"
   ],
   "background": {
     "scripts": [
