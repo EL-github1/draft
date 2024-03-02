@@ -1,11 +1,8 @@
 {
   "appName": {
-    "message": "ChatbioGPT: ChatGPT with internet access"
+    "message": "AIChatbio: AI Chat Biology"
   },
   "appDesc": {
-    "message": "Augment your ChatGPT prompts with relevant results from the web."
-  },
-  "toggleWebAccess": {
-    "message": "Toggle Web Access"
+    "message": "AIChatbio helper users to understand the last scientific research and make PCR primer designs"
   }
 }
