@@ -405,7 +405,6 @@ async function handleSubmit(query: string) {
   const userConfig = await getConfig()
 
 
-
   if (userConfig.webAccess == 2) {
 
       textArea.value = query

@@ -119,14 +119,14 @@ export function htmlTo_AccessionNumber_SearchResults(html: string, userConfig: C
     const results: AccessionSearchResult[] = [];
     let numResults = userConfig.accessionnumResults
     let sequenceLengthUp = userConfig.sequenceLengthUp
-    let resultsAdded = 0;
+    //let resultsAdded = 0;
     
     // Iterate through each ".rprt" element
     $('.rprt').each((index, rprtElement) => {
-        if (resultsAdded >= numResults) {
-            // If the desired number of results has been reached, exit the loop
-            return false; // This breaks out of the .each() loop
-        }
+        // if (resultsAdded >= numResults) {
+        //     // If the desired number of results has been reached, exit the loop
+        //     return false; // This breaks out of the .each() loop
+        // }
 
         // Retrieve text from the "rprt" class element
         const rprtText = $(rprtElement).text().trim();
@@ -182,13 +182,12 @@ export async function getHtmlVariantSearch({ query, userConfig }: SearchRequest)
 }
 export async function getHtmlPMCSearch({ query, userConfig }: SearchRequest): Promise<SearchResponse> {
    
-    const params = new URLSearchParams();
 
-    if(query)  params.append('query', query);
+    //const response = await fetch("https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/litvar@rs113488022%23%23/publications");
+    const encodedQuery = encodeURIComponent(query);
+    let url = `https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/${encodedQuery}/publications`;
+    const response = await fetch(url);
 
-    //const response = await fetch(`${LitVar_PMC_URL}?${params.toString()}`)
-    const response = await fetch("https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/litvar@rs113488022%23%23/publications");
-    //const response = await fetch("https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/"+query+"/publications");
 
     if (!response.ok) {
         throw new Error(`Failed to fetch: ${response.status} ${response.statusText}`)
@@ -202,14 +201,15 @@ function htmlTo_PubMed_SearchResults(html: string, userConfig: Config ): PubMedS
     const results: PubMedSearchResult[] = [];
     let numResults = userConfig.numberPubMedResults
     // Counter to keep track of the number of results added
-    let resultsAdded = 0;
+    //let resultsAdded = 0;
     
     // Iterate through each ".rprt" element
     $('.results-article').each((index, article) => {
-        if (resultsAdded >= numResults) {
-            // If the desired number of results has been reached, exit the loop
-            return false; // This breaks out of the .each() loop
-        }
+
+        // if (resultsAdded >= numResults) {
+        //     // If the desired number of results has been reached, exit the loop
+        //     return false; // This breaks out of the .each() loop
+        // }
 
         // Retrieve text from the "rprt" class element
         const ArticleText = $(article).text().trim();
@@ -236,7 +236,7 @@ function htmlTo_PubMed_SearchResults(html: string, userConfig: Config ): PubMedS
             });
 
             // Increment the counter for results added
-            resultsAdded++;
+            //resultsAdded++;
         }
     });
 
@@ -248,7 +248,7 @@ export function htmlTo_Single_PubMedLiterature_SearchResults(html: string, userC
     const $ = cheerio.load(html);
     let results: PubMedSearchResult;
     // Counter to keep track of the number of results added
-    let resultsAdded = 0;
+    //let resultsAdded = 0;
 
     let ArticleText = $('.abstract').find('#eng-abstract').text().trim();
     let  article_links =$('a.id-link').map((index, element) => $(element).attr('href')).get();

@@ -15956,10 +15956,9 @@
     return { status: response.status, html: await response.text(), url: response.url };
   }
   async function getHtmlPMCSearch({ query, userConfig }) {
-    const params = new URLSearchParams();
-    if (query)
-      params.append("query", query);
-    const response = await fetch("https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/litvar@rs113488022%23%23/publications");
+    const encodedQuery = encodeURIComponent(query);
+    let url = `https://www.ncbi.nlm.nih.gov/research/litvar2-api/variant/get/${encodedQuery}/publications`;
+    const response = await fetch(url);
     if (!response.ok) {
       throw new Error(`Failed to fetch: ${response.status} ${response.statusText}`);
     }

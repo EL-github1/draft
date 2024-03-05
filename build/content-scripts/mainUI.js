@@ -17196,11 +17196,7 @@
     const results = [];
     let numResults = userConfig.accessionnumResults;
     let sequenceLengthUp = userConfig.sequenceLengthUp;
-    let resultsAdded = 0;
     $3(".rprt").each((index2, rprtElement) => {
-      if (resultsAdded >= numResults) {
-        return false;
-      }
       const rprtText = $3(rprtElement).text().trim();
       const rescText = $3(rprtElement).find(".resc").text().trim();
       const accession_number = $3(rprtElement).find(".resc dd").first().text().trim();
@@ -17225,11 +17221,7 @@
     const $3 = esm_default2.load(html3);
     const results = [];
     let numResults = userConfig.numberPubMedResults;
-    let resultsAdded = 0;
     $3(".results-article").each((index2, article) => {
-      if (resultsAdded >= numResults) {
-        return false;
-      }
       const ArticleText = $3(article).text().trim();
       console.log("articleText  " + article);
       var article_link = $3(article).find(".full-text-links-list").find("a").attr("href");
@@ -17245,7 +17237,6 @@
           body: article_abstract,
           url: extractRealUrl(article_link ?? "")
         });
-        resultsAdded++;
       }
     });
     return results;
@@ -17253,7 +17244,6 @@
   function htmlTo_Single_PubMedLiterature_SearchResults(html3, userConfig) {
     const $3 = esm_default2.load(html3);
     let results;
-    let resultsAdded = 0;
     let ArticleText = $3(".abstract").find("#eng-abstract").text().trim();
     let article_links = $3("a.id-link").map((index2, element) => $3(element).attr("href")).get();
     let article_link = article_links[0];
