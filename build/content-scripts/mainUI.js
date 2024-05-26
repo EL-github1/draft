@@ -17741,12 +17741,8 @@ URL: ${result.url}
             }
             var primer_design_link = null;
             if (Array.from(targetElement.classList).join("_").toString() == "markdown_prose_w-full_break-words_dark:prose-invert_light") {
-              console.log("parse string with Mutation Observer " + parsedOrg + " " + parsedGene);
               try {
                 const userConfig = await getConfig();
-                for (const [key, value] of Object.entries(userConfig)) {
-                  console.log(`Key: ${key}, Value: ${value}`);
-                }
                 primer_design_link = await processQuery_primer(parsedOrg + " " + parsedGene, userConfig);
                 console.log("primer_design_link in Mutation Observer " + primer_design_link);
                 let compiledPrompt = "";

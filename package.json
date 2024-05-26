@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "AIChatBio",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "license": "Private",
   "scripts": {
     "build-dev": "node build.mjs",

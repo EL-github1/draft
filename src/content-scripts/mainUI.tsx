@@ -191,13 +191,13 @@ function observeMutations(targetNode: HTMLElement)
             }
              var primer_design_link = null
             if ( Array.from(targetElement.classList).join("_").toString()=="markdown_prose_w-full_break-words_dark:prose-invert_light"){
-              console.log("parse string with Mutation Observer "+parsedOrg+" "+parsedGene);
+             // console.log("parse string with Mutation Observer "+parsedOrg+" "+parsedGene);
               
               try {
                 const userConfig = await getConfig();
-                for (const [key, value] of Object.entries(userConfig)) {
-                  console.log(`Key: ${key}, Value: ${value}`);
-              }
+              //   for (const [key, value] of Object.entries(userConfig)) {
+              //     console.log(`Key: ${key}, Value: ${value}`);
+              // }
               
                 primer_design_link = await processQuery_primer(parsedOrg+" "+parsedGene, userConfig);
 
@@ -403,6 +403,7 @@ async function handleSubmit(query: string) {
   if (!textArea) return
 
   const userConfig = await getConfig()
+
 
 
   if (userConfig.webAccess == 2) {
