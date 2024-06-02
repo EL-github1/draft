@@ -2,21 +2,26 @@
 //npm run build-prod
 import '../style/base.css'
 import { h, render } from 'preact'
-import {  getTextArea, getRootElement, getSubmitButton, getChatbioControlbar } from '../tools/elementFinder'
+import {  getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo } from '../tools/elementFinder'
+import React from 'react';
 import Controlbar from '../components/controlbar'
+import SidePanel from '../components/sidepanel'
 //import ErrorMessage from 'src/components/errorMessage'
 import { getConfig, Config } from '../tools/configManager'
 import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
 import createInsertionRoot from '../tools/createInsertionRoot'
+import createInsertionRootPanel from '../tools/createInsertionRootPanel'
 import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer } from '../tools/promptOrganizer'
-
 
 let isProcessing = false
 let updatingInterface = false
-
-
+// const textarea=document.querySelector('textarea')
+// if(textarea)
+//   {
+//     textarea.style.backgroundColor="green"
+//   }
 // capture the root element of html documents
-const rootEl = getRootElement()
+let rootEl = getRootElement()
 
 let submitButton: HTMLButtonElement | null | undefined
 let textArea: HTMLTextAreaElement | null
@@ -45,15 +50,49 @@ export async function onDesigner_Declare() {
   } 
  }
 
+// elijia note
 
+// function MyComponent() {
+//   return (
+//     <div>
+//       <h6>Please Consult </h6>
+//       <h6> The Great Instructor:</h6>
+//       <button  id="Jiajia" onClick={alert("Jia wee")}>Jia</button>
+//     </div>
+//   );
+// };
+
+// function renderJiabutton() {
+
+//   let div = document.querySelector('div.test')
+//   if (div) div.remove()
+
+//   div = document.createElement('div')
+//   div.className = "test"
+//   textArea = getTextArea()
+//   const textareaParentParent = textArea?.parentElement?.parentElement?.parentElement
+ 
+//   textareaParentParent?.insertBefore(div, textareaParentParent.firstChild)
+//   render(<MyComponent />, div)
+//   console.log("renderJiabutton() is just triggered")
+// }
+
+// elijia note
 
 async function renderControlbar() {
   try {
+     
+      textArea = getTextArea()
       const textareaParentParent = textArea?.parentElement?.parentElement?.parentElement
       const { insertionRootDiv, insertionRoot } = await createInsertionRoot('content-scripts/mainUI.css')
       insertionRootDiv.classList.add('cb-toolbar')
       textareaParentParent?.appendChild(insertionRootDiv)
+
       render(<Controlbar textarea={textArea} />, insertionRoot)
+      //render(<MyComponent />,  insertionRootDiv)
+
+      
+      
       console.log("renderControlbar() is just triggered")
   } catch (e) 
   {
@@ -63,15 +102,17 @@ async function renderControlbar() {
       }
   }
 }
+
+
 //@@@@@@@@@@@@@@@@@@@@ tool bar session above @@@@@@@@@@@@@@@@@@@@@@@
 // take the query from chatGPT textarea and return a download primer file 
 
-async function processQuery_primer(query: string | undefined, userConfig: Config) {
+async function processQuery_primer(query: string | undefined , userConfig: Config) {
 
    console.log("in processQuery_primer, query "+query)
 
     let accession_search_results: SearchResult[]
-    let primer_design_link : string | undefined;
+    let primer_design_link : string ="" ;
     primer_design_link="None";
     const searchRequest: SearchRequest = 
     {
@@ -124,7 +165,6 @@ async function processQuery_primer(query: string | undefined, userConfig: Config
 
 async function upDateInterface() {
 
-
     if (updatingInterface)  return  
 
         updatingInterface = true
@@ -143,19 +183,36 @@ async function upDateInterface() {
     if (controlbar) return
     
     await renderControlbar()
-    //await renderJiabutton()
-    
+    //await renderJiabutton2()
+    //renderJiaPanel()
     submitButton?.addEventListener("click", onSubmit)
 
     textArea?.addEventListener("keydown", onSubmit)
     
     updatingInterface = false
-
-
+    
+  //elijia note
+// //renderSidePanel2()
+// let textArea=document.querySelector('textarea')
+if(textArea)
+   {
+     textArea.style.backgroundColor="lightblue"
+    //await renderJiabutton()
+    // Eli noted
+    // const main = () => {
+    //   const rootElement = createSidebar();
+    //   document.body.appendChild(rootElement);
+    // };
+    // main();
+    // Eli noted
+  }
+   // elijia note
+   
 }
 //data-message-author-role="user"
 function observeMutations(targetNode: HTMLElement) 
 {
+ 
    textArea = getTextArea()
 
   //textArea.style.background = "#FF5733"
@@ -189,7 +246,7 @@ function observeMutations(targetNode: HTMLElement)
               // }
 
             }
-             var primer_design_link = null
+             let primer_design_link = ""
             if ( Array.from(targetElement.classList).join("_").toString()=="markdown_prose_w-full_break-words_dark:prose-invert_light"){
              // console.log("parse string with Mutation Observer "+parsedOrg+" "+parsedGene);
               
@@ -199,7 +256,7 @@ function observeMutations(targetNode: HTMLElement)
               //     console.log(`Key: ${key}, Value: ${value}`);
               // }
               
-                primer_design_link = await processQuery_primer(parsedOrg+" "+parsedGene, userConfig);
+                primer_design_link =await processQuery_primer(parsedOrg+" "+parsedGene, userConfig);
 
 
                 console.log("primer_design_link in Mutation Observer "+primer_design_link)
@@ -269,13 +326,23 @@ function observeMutations(targetNode: HTMLElement)
   
   window.onload = function () {
     upDateInterface();
-    observeMutations(rootEl)
+
+      //Eli  noted
+  if (window.location.href.startsWith("https://chatgpt.com/"))
+    {
+
+      observeMutations(rootEl)
       .then(() => {
         console.log('Mutation observation completed.');
       })
       .catch((error) => {
         console.error('Error:', error);
       });
+      return 
+    }
+  //Eli noted  
+
+
   };
   
 

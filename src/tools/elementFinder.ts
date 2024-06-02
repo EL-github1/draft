@@ -1,3 +1,7 @@
+export function getEducationDemo(): HTMLTextAreaElement {
+    return document.querySelector('#education_demo')
+}
+
 export function getTextArea(): HTMLTextAreaElement {
     return document.querySelector('textarea')
 }

@@ -59,6 +59,26 @@ async function runEsbuild() {
         target: buildDir,
         copyWithFolder: true,
       }),
+      copyStaticFilesPlugin({
+        source: ["src/style/side_panel.css"],
+        target: buildDir,
+        copyWithFolder: true,
+      }),
+      copyStaticFilesPlugin({
+        source: ["src/scripts.js"],
+        target: buildDir,
+        copyWithFolder: true,
+      }),
+      copyStaticFilesPlugin({
+        source: ["src/sidepanel-tab.html"],
+        target: buildDir,
+        copyWithFolder: true,
+      }),
+      copyStaticFilesPlugin({
+        source: ["src/page.html"],
+        target: buildDir,
+        copyWithFolder: true,
+      }),
     ],
   })
 }

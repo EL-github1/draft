@@ -119,7 +119,7 @@ export function htmlTo_AccessionNumber_SearchResults(html: string, userConfig: C
     const results: AccessionSearchResult[] = [];
     let numResults = userConfig.accessionnumResults
     let sequenceLengthUp = userConfig.sequenceLengthUp
-    //let resultsAdded = 0;
+    let resultsAdded = 0;
     
     // Iterate through each ".rprt" element
     $('.rprt').each((index, rprtElement) => {
@@ -257,6 +257,13 @@ export function htmlTo_Single_PubMedLiterature_SearchResults(html: string, userC
     results={ title:article_title, body:ArticleText, url: article_link };
     return results;
 }
+//SEND to BACK GROUND 
+export async function educationDemo() {
+    const response: SearchResponse = await Browser.runtime.sendMessage({
+        type: "educationDemo"
+    })
+}
+
 // check bg.ts =>a function which carries out websearch for ncbi nncore and process the html files into data structures defined on line 25
 export async function accessionSearch(search: SearchRequest, userConfig: Config ): Promise<AccessionSearchResult[]> {
     const response: SearchResponse = await Browser.runtime.sendMessage({
@@ -579,7 +586,7 @@ export async function submitPrimerBLAST_data_return(input_accession: string ) {
     formData.append('NEWWIN', 'on');
     formData.append('SHOW_SVIEWER', 'on');
 
-    var submitPrimerBLAST_primer_result=[]
+    var submitPrimerBLAST_primer_result :string =""
     try {
         const response = await axios.post(url, formData.toString(), {
             headers: {
@@ -722,7 +729,7 @@ export async function submitPrimerBLAST_link_return(input_accession: string) {
     formData.append('NEWWIN', 'on');
     formData.append('SHOW_SVIEWER', 'on');
 
-    let submitPrimerBLAST_primer_result = '';
+    let submitPrimerBLAST_primer_result:string = '';
     if(! input_accession)
     {
         console.log( "no accession number is founnd in the input of submitPrimerBLAST_link_return");

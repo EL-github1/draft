@@ -8,7 +8,7 @@ import Dropdown from './dropdown'
 import { getTranslation, localizationKeys, setLocaleLanguage } from '../tools/regionspecific'
 import Footer from './footer'
 import {onDesigner_Declare} from '../content-scripts/mainUI'
-
+import React from 'react';
 type DropdownItem = {
     target: {
         value: string
@@ -88,7 +88,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
 
     }, [])
 
-
+    
     const handleWebAccessChange = (e: DropdownItem) => {
 
         const value = parseInt(e.target.value, 4) // then value needs to be larger than the length of list
@@ -100,6 +100,12 @@ const Controlbar = ({ textarea }: ControlProps) => {
         }
         
     }
+
+    const handleEducationButtonClick = () => {
+        console.log('controlbar: Education Demo Button clicked!');
+        Browser.runtime.sendMessage("education_demo");
+        chrome.runtime.sendMessage({ type: 'open_side_panel' });
+    };
     // const handleNumResultsChange = (e: DropdownItem) => {
     //     const value = parseInt(e.target.value, 10)
     //     setNumResults(value)
@@ -131,33 +137,51 @@ const webAccessMenu =
   </label>
 </div>
 
+//<button id="education_demo" onClick={handleEducationButtonClick}>Education Model</button>
 
-
-
-    return (
-        //<div className="cba-flex cba-flex-col cba-gap-0 cba-bg-green-200 w-[1px]">
-        <div className="cba-flex cba-flex-col cba-gap-0 w-[10px]">
-            <div className="cba-toolbar cba-flex cba-items-center cba-gap-2 cba-rounded-md cba-px-1 ">
-                <div >
-                <h5>AIChatBio By EL</h5>
-                </div>
-                <div class="cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between cba-gap-2 cba-overflow-x-scroll cba-px-1 lg:cba-overflow-x-hidden ">
-                {webAccessMenu}
-                    <label> Easy Level</label>
-                    <Dropdown
-                        value={education}
-                        onChange={handleEducationChange}
-                        options={educationOptions} />
-                    <label> Language</label>
-                    <Dropdown
-                        value={language}
-                        onChange={handleLanguageChange}
-                        options={languageOptions} />
+    return(
+<div className="cba-group cba-relative cba-flex">
+    <div className="cba-flex cba-gap-0 w-[10px]">
+        <div className="cba-toolbar cba-flex cba-items-center cba-gap-2 cba-rounded-md">
+           
+            <div>
+                <h5 style={{  marginTop: '0', marginBottom: '0' }}>AIChatBio By EL</h5>
+            </div>
+            <div className="cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between cba-gap-2 cba-overflow-x-scroll lg:cba-overflow-x-hidden">
+                <div className="cba-group cba-relative cba-flex" style={{ marginBottom: '0' }}>
+                
+                <button id="education_demo" onClick={handleEducationButtonClick}>Education Model</button>
+                <script src="script.js" type="module"></script>
+                    <label style={{ marginBottom: '0' }}>Role</label>
+                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center" style={{ marginBottom: '0' }}>
+                        <Dropdown
+                            value={webAccess}
+                            onChange={handleWebAccessChange}
+                            options={functionalOptions}
+                        />
+                    </label>
+                
+                <label style={{ marginBottom: '0' }}>Easy Level</label>
+                <Dropdown
+                    value={education}
+                    onChange={handleEducationChange}
+                    options={educationOptions}
+                />
+                <label style={{ marginBottom: '0' }}>Language</label>
+                <Dropdown
+                    value={language}
+                    onChange={handleLanguageChange}
+                    options={languageOptions}
+                />
                 </div>
             </div>
-            <Footer />
         </div>
-    )
-}
+    </div>
+</div>
+
+
+    )}
+
+
 
 export default Controlbar

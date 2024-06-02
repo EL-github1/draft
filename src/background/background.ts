@@ -1,5 +1,5 @@
 import Browser from 'webextension-polyfill'
-import { getHtmlAccessionNumberSearch, getHtmlPubMedSearch,getHtmlVariantSearch,getHtmlPMCSearch,getHtmlPubMedVarSearch } from 'src/content-scripts/triggerSearch'
+import { getHtmlAccessionNumberSearch, getHtmlPubMedSearch,getHtmlVariantSearch,getHtmlPMCSearch,getHtmlPubMedVarSearch } from '../content-scripts/triggerSearch'
 
 const manifest_version = Browser.runtime.getManifest().manifest_version
 
@@ -7,9 +7,81 @@ Browser.runtime.onInstalled.addListener(async () => launchChatGPTWebpage())
 
 function launchChatGPTWebpage() {
     Browser.tabs.create({
-        url: "https://chat.openai.com/chat",
+        url: "https://chatgpt.com/?oai-dm=1",
     })
 }
+
+//////////////////////////////
+
+// const GOOGLE_ORIGIN = 'https://blank.org/';
+
+//       chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })
+//       .catch((error) => console.error(error));
+    
+//     chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
+    
+//       if (!tab.url) return;
+//       const url = new URL(tab.url);
+//       console.log((tab.url === GOOGLE_ORIGIN));
+//       await chrome.sidePanel.setOptions({
+//         path: 'sidepanel.html',
+//         enabled: true
+//       });
+//     });
+
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.contextMenus.create({
+    id: 'openSidePanel',
+    title: 'Open side panel',
+    contexts: ['all']
+  });
+ // chrome.tabs.create({ url: 'page.html' });
+});
+
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId === 'openSidePanel') {
+    // This will open the panel in all the pages on the current window.
+    chrome.sidePanel.open({ windowId: tab.windowId });
+  }
+});
+
+chrome.runtime.onMessage.addListener((message, sender) => {
+  // The callback for runtime.onMessage must return falsy if we're not sending a response
+  (async () => {
+    if (message.type === 'open_side_panel') {
+      // This will open a tab-specific side panel only on the current tab.
+      await chrome.sidePanel.open({ tabId: sender.tab.id });
+      await chrome.sidePanel.setOptions({
+        tabId: sender.tab.id,
+        path: 'sidepanel-tab.html',
+        enabled: true
+      });
+    }
+  })();
+});
+
+
+async function openTabWithSidePanel(url) {
+    Browser.tabs.create({ url: url }).then((tab) => {
+      const tabId = tab.id;
+      console.log("open")
+      if (typeof tabId === 'number') 
+        {
+        // Browser.scripting.executeScript({
+        //   target: { tabId: tabId },
+        //   files: ['side_panel.js'] // Adjust the path here
+        // });//.catch(error => console.error(`Error executing script: ${error}`));
+
+        // Browser.scripting.insertCSS({
+        //   target: { tabId: tabId },
+        //   files: ['styles.css'] // Adjust the path here if needed
+        // });
+      } 
+      else {
+        console.error('Failed to get tab ID');
+      }
+    })
+  }
 
 if (manifest_version == 2) {
     Browser.browserAction.onClicked.addListener(launchChatGPTWebpage)
@@ -21,8 +93,14 @@ Browser.runtime.onMessage.addListener((request) => {
     if (request === "show_options") {
         Browser.runtime.openOptionsPage()
     }
+    if (request === "education_demo") {
 
-})
+        openTabWithSidePanel("https://blank.org")
+
+      }})
+      console.log()
+
+
 
 Browser.runtime.onMessage.addListener((message) => {
     if (message.type === "getHtmlAccessionNumberSearch") {
@@ -40,5 +118,22 @@ Browser.runtime.onMessage.addListener((message) => {
     if (message.type ==="getHtmlPubMedVarSearch") {
         return getHtmlPubMedVarSearch(message.search)
     }
+    if (message.type ==="education_demo") {
+
+
     
-})
+    // });
+        // Browser.tabs.query({ active: true, currentWindow: true }).then((tabs) => {
+        //     const tab = tabs[0]
+        //     if (tab.url && tab.id && tab.url.startsWith("https://chat.openai.com/")) {
+               
+        //     }
+        // })
+    }
+    
+}
+
+
+
+
+)
