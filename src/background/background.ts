@@ -38,12 +38,12 @@ chrome.runtime.onInstalled.addListener(() => {
  // chrome.tabs.create({ url: 'page.html' });
 });
 
-chrome.contextMenus.onClicked.addListener((info, tab) => {
-  if (info.menuItemId === 'openSidePanel') {
-    // This will open the panel in all the pages on the current window.
-    chrome.sidePanel.open({ windowId: tab.windowId });
-  }
-});
+// chrome.contextMenus.onClicked.addListener((info, tab) => {
+//   if (info.menuItemId === 'openSidePanel') {
+//     // This will open the panel in all the pages on the current window.
+//     chrome.sidePanel.open({ windowId: tab.windowId });
+//   }
+// });
 
 chrome.runtime.onMessage.addListener((message, sender) => {
   // The callback for runtime.onMessage must return falsy if we're not sending a response
@@ -72,10 +72,16 @@ async function openTabWithSidePanel(url) {
         //   files: ['side_panel.js'] // Adjust the path here
         // });//.catch(error => console.error(`Error executing script: ${error}`));
 
-        // Browser.scripting.insertCSS({
-        //   target: { tabId: tabId },
-        //   files: ['styles.css'] // Adjust the path here if needed
-        // });
+        Browser.scripting.insertCSS({
+          target: { tabId: tabId },
+          files: ['ncbi.css']
+        }).then(() => {
+          console.log('CSS injected.');
+        }).catch((error) => {
+          console.error('Error injecting CSS:', error);
+        });
+
+        console.log("inject css")
       } 
       else {
         console.error('Failed to get tab ID');
@@ -88,18 +94,6 @@ if (manifest_version == 2) {
 } else {
     Browser.action.onClicked.addListener(launchChatGPTWebpage)
 }
-
-Browser.runtime.onMessage.addListener((request) => {
-    if (request === "show_options") {
-        Browser.runtime.openOptionsPage()
-    }
-    if (request === "education_demo") {
-
-        openTabWithSidePanel("https://blank.org")
-
-      }})
-      console.log()
-
 
 
 Browser.runtime.onMessage.addListener((message) => {
@@ -118,10 +112,9 @@ Browser.runtime.onMessage.addListener((message) => {
     if (message.type ==="getHtmlPubMedVarSearch") {
         return getHtmlPubMedVarSearch(message.search)
     }
-    if (message.type ==="education_demo") {
+    if (message.type ==="education_demo") 
+      {
 
-
-    
     // });
         // Browser.tabs.query({ active: true, currentWindow: true }).then((tabs) => {
         //     const tab = tabs[0]
@@ -131,9 +124,59 @@ Browser.runtime.onMessage.addListener((message) => {
         // })
     }
     
-}
+})
+
+// chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+//   if (changeInfo.status === 'complete' && tab.url) 
+//     {
+//     if (tab.url.includes('https://www.ncbi.nlm.nih.gov/tools/primer-blast/')) 
+//       {
+//       chrome.tabs.sendMessage(tabId, { action: 'enableMouseOverDetection' });
+//     } 
+//     else 
+//     {
+//       chrome.tabs.sendMessage(tabId, { action: 'disableMouseOverDetection' });
+//     }
+//   }
+// });
+
+// chrome.tabs.onActivated.addListener(activeInfo => {
+//   chrome.tabs.get(activeInfo.tabId, (tab) => {
+//     if (tab.url && tab.url.includes('https://www.ncbi.nlm.nih.gov/tools/primer-blast/')) {
+//       chrome.tabs.sendMessage(tab.id, { action: 'enableMouseOverDetection' });
+//     } else {
+//       chrome.tabs.sendMessage(tab.id, { action: 'disableMouseOverDetection' });
+//     }
+//   });
+// });
+Browser.runtime.onMessage.addListener((request) => 
+  {
+    if (request === "show_options") 
+    {
+        Browser.runtime.openOptionsPage()
+    }
+    if (request === "education_demo") 
+      {
+
+        openTabWithSidePanel("https://www.ncbi.nlm.nih.gov/tools/primer-blast/")
+
+      }
+    })
+
+    // Browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+    //   console.log(`Tab updated: ${tabId}, status: ${changeInfo.status}`);
+    //   if (changeInfo.status === 'complete') {
+    //     console.log(`Injecting CSS into tab: ${tabId}`);
+    //     Browser.scripting.insertCSS({
+    //       target: { tabId: tabId },
+    //       files: ['ncbi.css']
+    //     }).then(() => {
+    //       console.log('CSS injected.');
+    //     }).catch((error) => {
+    //       console.error('Error injecting CSS:', error);
+    //     });
+    //   }
+    // });
 
 
 
-
-)

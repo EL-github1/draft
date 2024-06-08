@@ -34,7 +34,7 @@
     {
       "matches": [
         "https://chatgpt.com/*",
-        "https://blank.org/*"
+        "https://www.ncbi.nlm.nih.gov/tools/primer-blast/*"
       ],
       "js": [
         "content-scripts/mainUI.js"
@@ -51,11 +51,11 @@
         "icons/icon48.png",
         "leave_review.png",
         "side_panel.css",
-        "scripts.js"
+        "scripts.js",
+        "ncbi.css"
       ],
       "matches": [
-        "https://chat.openai.com/*",
-        "https://blank.org/*"
+        "<all_urls>"
       ]
     }
   ]

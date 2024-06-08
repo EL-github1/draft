@@ -183,8 +183,11 @@ async function upDateInterface() {
     if (controlbar) return
     
     await renderControlbar()
-    //await renderJiabutton2()
-    //renderJiaPanel()
+
+
+    
+ 
+
     submitButton?.addEventListener("click", onSubmit)
 
     textArea?.addEventListener("keydown", onSubmit)
@@ -209,7 +212,51 @@ if(textArea)
    // elijia note
    
 }
+
+
 //data-message-author-role="user"
+function retrieve_user_attribute(element : HTMLElement)
+{
+    
+    // Get all attributes of the element
+    var attributes = element.attributes;
+    if(element.outerHTML.search("data-message-author-role") ==1)
+    {
+    // Loop through the attributes
+         for (var i = 0; i < attributes.length; i++) 
+         {
+          if(element.childElementCount>2)
+            {
+                   
+              {
+                var text_content = element.children[2].textContent;
+                console.log( attributes[i].name+ ": " + attributes[i].value);
+                console.log("poor ");                
+                console.log( text_content);
+                console.log("test..")
+                console.log( Array.from(element.classList).join("_").toString() );
+          
+                if(text_content!="")
+                  {
+                    const data = { 'data-message-author-role-assistant': text_content };
+                    chrome.storage.local.set({ myData: data }, () => {
+                      console.log('Data is saved');
+                    });
+                  }
+
+              }
+
+
+            }
+         }
+
+    }
+
+  
+}
+
+
+
 function observeMutations(targetNode: HTMLElement) 
 {
  
@@ -220,7 +267,8 @@ function observeMutations(targetNode: HTMLElement)
       const observer = new MutationObserver(async (mutationsList, observer) => {
         for (const mutation of mutationsList) {
           const targetElement = mutation.target as HTMLElement;
-
+        
+          retrieve_user_attribute(targetElement)
           if (
             targetElement.textContent?.match(/@[^@]+@/) &&
             targetElement.nodeName.toString() === "DIV" //&&
@@ -324,9 +372,18 @@ function observeMutations(targetNode: HTMLElement)
     });
   }
   
+ 
+
+// Add event listener for mouseover event on the document
+
+
   window.onload = function () {
+
+      
     upDateInterface();
 
+
+  
       //Eli  noted
   if (window.location.href.startsWith("https://chatgpt.com/"))
     {
@@ -550,3 +607,92 @@ function pressEnter() {
   }
 
 }
+//====================================================================
+// Function to handle mouse hover over input elements
+
+function handleMouseOver(event: MouseEvent) {
+
+  const target = event.target as HTMLElement;
+  if (target.tagName.toLowerCase() === 'input')// && target.id)
+  {
+
+    if (target) {
+      
+
+      addHoverEffect(target);
+    }
+    //storeElementId(target.id);
+  }
+  
+
+}
+function addRedBorderStyle(): void {
+  const style = document.createElement('style');
+  style.textContent = `
+    .red-border {
+      border: 5px solid red;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function addHoverEffect(element: HTMLElement): void {
+  let hoverTimer: number | null = null;
+  
+  element.addEventListener('mouseenter', () => {
+    hoverTimer = window.setTimeout(() => {
+      element.classList.add('red-border');
+    }, 1000);
+    element.classList.add('red-border');
+  });
+
+  element.addEventListener('mouseleave', () => {
+    if (hoverTimer !== null) {
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
+    }
+    element.classList.remove('red-border');
+  });
+}
+
+
+// Function to store element ID in Chrome storage
+function storeElementId(elementId: string) {
+  chrome.storage.sync.get({ inputElementIds: [] }, (result) => {
+    const inputElementIds: string[] = result.inputElementIds;
+    if (!inputElementIds.includes(elementId)) {
+      inputElementIds.push(elementId);
+      alert(elementId)
+      chrome.storage.sync.set({ inputElementIds }, () => {
+        console.log(`Input element ID ${elementId} has been stored in Chrome storage.`);
+      });
+    }
+  });
+}
+
+// Function to enable mouseover detection
+function enableMouseOverDetection() {
+  document.addEventListener('mouseover', handleMouseOver);
+
+}
+
+// Function to disable mouseover detection
+function disableMouseOverDetection() {
+  document.removeEventListener('mouseover', handleMouseOver);
+}
+
+// Listener for messages from the background script
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.action === 'enableMouseOverDetection') {
+    enableMouseOverDetection();
+
+  } else if (message.action === 'disableMouseOverDetection') {
+    disableMouseOverDetection();
+  }
+});
+
+// Check the current page URL to set the initial state
+if (window.location.href.includes('https://www.ncbi.nlm.nih.gov/tools/primer-blast/')) {
+  enableMouseOverDetection();
+}
+

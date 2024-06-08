@@ -60,11 +60,6 @@ async function runEsbuild() {
         copyWithFolder: true,
       }),
       copyStaticFilesPlugin({
-        source: ["src/style/side_panel.css"],
-        target: buildDir,
-        copyWithFolder: true,
-      }),
-      copyStaticFilesPlugin({
         source: ["src/scripts.js"],
         target: buildDir,
         copyWithFolder: true,
@@ -75,7 +70,12 @@ async function runEsbuild() {
         copyWithFolder: true,
       }),
       copyStaticFilesPlugin({
-        source: ["src/page.html"],
+        source: ["src/sidepanel_styles.css"],
+        target: buildDir,
+        copyWithFolder: true,
+      }),
+      copyStaticFilesPlugin({
+        source: ["src/ncbi.css"],
         target: buildDir,
         copyWithFolder: true,
       }),
