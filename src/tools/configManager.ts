@@ -27,7 +27,8 @@ export interface Config {
     trimLongText: boolean,
     text: string,
     language: string,
-
+    // mode
+    education_mode: boolean,
     //accession
     numberGene: number,
     sequenceLengthUp: number,
@@ -68,6 +69,7 @@ export const getDefaultConfig = () => {
         numWebResults: 3,
         webAccess: 1,
         language: getSystemLanguage(),
+        education_mode: false,
         region: 'wt-wt',
         education: 'high school',
         timePeriod: '',

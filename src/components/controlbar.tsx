@@ -7,13 +7,14 @@ import Browser from 'webextension-polyfill'
 import Dropdown from './dropdown'
 import { getTranslation, localizationKeys, setLocaleLanguage } from '../tools/regionspecific'
 import Footer from './footer'
-import {onDesigner_Declare} from '../content-scripts/mainUI'
+import {onPCR_Designer_Declare} from '../content-scripts/mainUI'
 import React from 'react';
 type DropdownItem = {
     target: {
         value: string
     }
 }
+
 
 const functionalOptions=[
     { "value": 1, "label": "PubMed Reporter" },
@@ -73,7 +74,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
     const [education, setEducation] = useState('high school')
     const [uuid, setUUID] = useState<string>('default_uuid')
     const [configs, setConfigs] = useState(getDefaultConfigs())
-      
+    const [isChecked, setIsChecked] = useState(false);
     useEffect(() => {
         getConfig().then((userConfig) => {
             setWebAccess(userConfig.webAccess)
@@ -96,16 +97,14 @@ const Controlbar = ({ textarea }: ControlProps) => {
         updateConfig({ webAccess: value })
         if(value ==2)
         {
-            onDesigner_Declare();  
+            onPCR_Designer_Declare();  
         }
         
     }
 
-    const handleEducationButtonClick = () => {
-        console.log('controlbar: Education Demo Button clicked!');
-        Browser.runtime.sendMessage("education_demo");
-        chrome.runtime.sendMessage({ type: 'open_side_panel' });
-    };
+
+
+
     // const handleNumResultsChange = (e: DropdownItem) => {
     //     const value = parseInt(e.target.value, 10)
     //     setNumResults(value)
@@ -125,6 +124,17 @@ const Controlbar = ({ textarea }: ControlProps) => {
         updateConfig({ education: e.target.value })
     }
 
+
+    const handleEducationButtonClick = () => {
+        console.log('controlbar: Education Demo Button clicked!');
+        Browser.runtime.sendMessage("education_demo");
+        chrome.runtime.sendMessage({ type: 'open_side_panel' });
+    };
+    const handleToggle = () => {
+        setIsChecked(!isChecked);
+        updateConfig({ education_mode: isChecked })
+        handleEducationButtonClick();
+    };
 
 const webAccessMenu =
 <div class="cba-group cba-relative cba-flex">
@@ -149,6 +159,14 @@ const webAccessMenu =
             </div>
             <div className="cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between cba-gap-2 cba-overflow-x-scroll lg:cba-overflow-x-hidden">
                 <div className="cba-group cba-relative cba-flex" style={{ marginBottom: '0' }}>
+                
+                
+                
+                <label className="switch">
+                    <input type="checkbox" checked={isChecked} onChange={handleToggle} />
+                    <span className="slider"></span>
+                </label>
+                
                 
                 <button id="education_demo" onClick={handleEducationButtonClick}>Education Model</button>
                 <script src="script.js" type="module"></script>

@@ -11,7 +11,7 @@ import { getConfig, Config } from '../tools/configManager'
 import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
 import createInsertionRoot from '../tools/createInsertionRoot'
 import createInsertionRootPanel from '../tools/createInsertionRootPanel'
-import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer } from '../tools/promptOrganizer'
+import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer , compilePrompt_primer_designer_education} from '../tools/promptOrganizer'
 
 let isProcessing = false
 let updatingInterface = false
@@ -29,7 +29,7 @@ let controlbar: HTMLElement | null
 
 // a"listening function" when a mouse is clicked or keyboard enter is pressed-> it will trigger handleSubmit function
   
-export async function onDesigner_Declare() {
+export async function onPCR_Designer_Declare() {
 
   const userConfig = await getConfig();
   var query = (await compilePrompt_primer_designer()).toString()
@@ -50,6 +50,52 @@ export async function onDesigner_Declare() {
   } 
  }
 
+ export async function onPCR_Designer_Declare_Education() {
+
+  const userConfig = await getConfig();
+  var query = (await compilePrompt_primer_designer_education()).toString()
+
+  textArea = getTextArea()
+  submitButton = getSubmitButton()
+  
+  //await handleSubmit(query)
+
+  if (textArea && submitButton) {
+
+      textArea.value = query;
+      const inputEvent = new Event("input", { bubbles: true });
+      textArea.dispatchEvent(inputEvent);
+
+          submitButton.disabled = false;
+          submitButton.click();
+
+  } 
+ } 
+
+
+ export async function onPCR_Designer_Declare_Education_Element_Conversation(query) {
+
+  // const userConfig = await getConfig();
+  // var query = (await compilePrompt_primer_designer_education()).toString()
+ 
+  textArea = getTextArea()
+  submitButton = getSubmitButton()
+
+  //await handleSubmit(query)
+
+  if (textArea && submitButton) {
+
+      textArea.value = query;
+      textArea.innerText =query;
+      alert(textArea.value)
+      const inputEvent = new Event("input", { bubbles: true });
+      textArea.dispatchEvent(inputEvent);
+      textArea.style.backgroundColor="red"
+          submitButton.disabled = false;
+          submitButton.click();
+          
+  } 
+ } 
 // elijia note
 
 // function MyComponent() {
@@ -370,7 +416,7 @@ function observeMutations(targetNode: HTMLElement)
       };
       observer.observe(targetNode, config);
     });
-  }
+}
   
  
 
@@ -380,11 +426,11 @@ function observeMutations(targetNode: HTMLElement)
   window.onload = function () {
 
       
-    upDateInterface();
-
+  upDateInterface();
 
   
-      //Eli  noted
+  //Eli  noted
+
   if (window.location.href.startsWith("https://chatgpt.com/"))
     {
 
@@ -542,8 +588,6 @@ async function handleSubmit(query: string) {
   else{
     
     try {
-
-  
         let results: PubMedSearchResult[] | undefined
         let compiledPrompt: string = ""
         if(userConfig.webAccess == 3)
@@ -610,6 +654,13 @@ function pressEnter() {
 //====================================================================
 // Function to handle mouse hover over input elements
 
+function sendMessageToBackground(text) {
+
+  chrome.runtime.sendMessage({ action: "sendText", text: text }, function(response) {
+    console.log("Response from background:", response);
+  });
+}
+
 function handleMouseOver(event: MouseEvent) {
 
   const target = event.target as HTMLElement;
@@ -618,22 +669,14 @@ function handleMouseOver(event: MouseEvent) {
 
     if (target) {
       
-
+      sendMessageToBackground(target.tagName)
       addHoverEffect(target);
+      //sendMessageToBackground(target.tagName);
     }
     //storeElementId(target.id);
   }
   
 
-}
-function addRedBorderStyle(): void {
-  const style = document.createElement('style');
-  style.textContent = `
-    .red-border {
-      border: 5px solid red;
-    }
-  `;
-  document.head.appendChild(style);
 }
 
 function addHoverEffect(element: HTMLElement): void {
@@ -696,3 +739,32 @@ if (window.location.href.includes('https://www.ncbi.nlm.nih.gov/tools/primer-bla
   enableMouseOverDetection();
 }
 
+// content.ts
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  if (request.message) {
+    // Create a new div element
+    // alert(request.text);
+    // const messageDiv = document.createElement('div');
+    // messageDiv.textContent = request.message;
+    
+    // // Style the div (optional)
+    // messageDiv.style.position = 'fixed';
+    // messageDiv.style.top = '10px';
+    // messageDiv.style.right = '10px';
+    // messageDiv.style.backgroundColor = 'yellow';
+    // messageDiv.style.padding = '10px';
+    // messageDiv.style.zIndex = '1000';
+    // messageDiv.style.border = '1px solid black';
+
+    // // Append the div to the body
+    // document.body.appendChild(messageDiv);
+
+    // // Remove the message after a few seconds (optional)
+    // setTimeout(() => {
+    //   document.body.removeChild(messageDiv);
+    // }, 3000);
+
+    // sendResponse({ status: "Message received and displayed" });
+    onPCR_Designer_Declare_Education_Element_Conversation(request.text)
+  }
+});

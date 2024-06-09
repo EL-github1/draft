@@ -11,7 +11,7 @@ import { getConfig, Config } from 'src/util/ConfigManager'
 import { SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './web_search'
 
 import createInsertionRoot from 'src/util/createInsertionRoot'
-import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer } from 'src/util/promptOrganizer'
+import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer, compilePrompt_primer_designer_education } from 'src/util/promptOrganizer'
 
 // content.ts
 

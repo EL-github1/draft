@@ -1,6 +1,6 @@
 import Browser from 'webextension-polyfill'
 import { getHtmlAccessionNumberSearch, getHtmlPubMedSearch,getHtmlVariantSearch,getHtmlPMCSearch,getHtmlPubMedVarSearch } from '../content-scripts/triggerSearch'
-
+let sender_tab_id=""
 const manifest_version = Browser.runtime.getManifest().manifest_version
 
 Browser.runtime.onInstalled.addListener(async () => launchChatGPTWebpage())
@@ -49,6 +49,8 @@ chrome.runtime.onMessage.addListener((message, sender) => {
   // The callback for runtime.onMessage must return falsy if we're not sending a response
   (async () => {
     if (message.type === 'open_side_panel') {
+      sender_tab_id=sender.tab.id
+      console.log("this is sender id: "+sender.tab.id)
       // This will open a tab-specific side panel only on the current tab.
       await chrome.sidePanel.open({ tabId: sender.tab.id });
       await chrome.sidePanel.setOptions({
@@ -115,11 +117,10 @@ Browser.runtime.onMessage.addListener((message) => {
     if (message.type ==="education_demo") 
       {
 
-    // });
+        // });
         // Browser.tabs.query({ active: true, currentWindow: true }).then((tabs) => {
         //     const tab = tabs[0]
-        //     if (tab.url && tab.id && tab.url.startsWith("https://chat.openai.com/")) {
-               
+        //     if (tab.url && tab.id && tab.url.startsWith("https://chat.openai.com/")) {   
         //     }
         // })
     }
@@ -157,9 +158,7 @@ Browser.runtime.onMessage.addListener((request) =>
     }
     if (request === "education_demo") 
       {
-
         openTabWithSidePanel("https://www.ncbi.nlm.nih.gov/tools/primer-blast/")
-
       }
     })
 
@@ -177,6 +176,29 @@ Browser.runtime.onMessage.addListener((request) =>
     //     });
     //   }
     // });
+    chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
+      if (request.action === "sendText") {
+        // Assuming you want to send the message to all tabs for demonstration purposes
+        chrome.tabs.query({}, function(tabs) {
+          tabs.forEach(tab => {
+            //if (tab.id !== sender.tab.id) {
+              if (tab.id == sender_tab_id) {
+              chrome.tabs.sendMessage(tab.id, { action: "receiveText", text: request.text });
+              chrome.tabs.sendMessage(tab.id, { message: "Hello from background script", text: request.text });
+              console.log(tab.id," tab id going to receive the message", request.text);
+            }
+          });
+        });
+        sendResponse({ status: "Message sent to other tabs" });
+      }
+    });
 
+    chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
+      if (request.action === "receiveText") {
+        console.log("Received text:", request.text, " from ", sender.tab.id );
+        // You can now do something with the received text
+      }
+    });
+    
 
 
