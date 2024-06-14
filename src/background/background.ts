@@ -1,6 +1,8 @@
 import Browser from 'webextension-polyfill'
 import { getHtmlAccessionNumberSearch, getHtmlPubMedSearch,getHtmlVariantSearch,getHtmlPMCSearch,getHtmlPubMedVarSearch } from '../content-scripts/triggerSearch'
+// step 1. get the tab id from the original chatGPT tab , and have the tab id as sender_tab_id
 let sender_tab_id=""
+
 const manifest_version = Browser.runtime.getManifest().manifest_version
 
 Browser.runtime.onInstalled.addListener(async () => launchChatGPTWebpage())
@@ -11,24 +13,7 @@ function launchChatGPTWebpage() {
     })
 }
 
-//////////////////////////////
-
-// const GOOGLE_ORIGIN = 'https://blank.org/';
-
-//       chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })
-//       .catch((error) => console.error(error));
-    
-//     chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
-    
-//       if (!tab.url) return;
-//       const url = new URL(tab.url);
-//       console.log((tab.url === GOOGLE_ORIGIN));
-//       await chrome.sidePanel.setOptions({
-//         path: 'sidepanel.html',
-//         enabled: true
-//       });
-//     });
-
+//
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: 'openSidePanel',
@@ -45,6 +30,9 @@ chrome.runtime.onInstalled.addListener(() => {
 //   }
 // });
 
+// step 2. listener for open_side_panel message, if got the message, open the side panel 
+// and retrieve the tab id from sender and save as sender_tab_id
+// the message is sent from handleEducationButtonClick function on controlbar.ts when clicked
 chrome.runtime.onMessage.addListener((message, sender) => {
   // The callback for runtime.onMessage must return falsy if we're not sending a response
   (async () => {
@@ -124,32 +112,15 @@ Browser.runtime.onMessage.addListener((message) => {
         //     }
         // })
     }
-    
+    if (message.type ==="test") 
+      {
+
+        sendMessageToSidePanelx('Hello from the background script!');
+        console.log('Message to side panel-test')
+    }
 })
 
-// chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-//   if (changeInfo.status === 'complete' && tab.url) 
-//     {
-//     if (tab.url.includes('https://www.ncbi.nlm.nih.gov/tools/primer-blast/')) 
-//       {
-//       chrome.tabs.sendMessage(tabId, { action: 'enableMouseOverDetection' });
-//     } 
-//     else 
-//     {
-//       chrome.tabs.sendMessage(tabId, { action: 'disableMouseOverDetection' });
-//     }
-//   }
-// });
 
-// chrome.tabs.onActivated.addListener(activeInfo => {
-//   chrome.tabs.get(activeInfo.tabId, (tab) => {
-//     if (tab.url && tab.url.includes('https://www.ncbi.nlm.nih.gov/tools/primer-blast/')) {
-//       chrome.tabs.sendMessage(tab.id, { action: 'enableMouseOverDetection' });
-//     } else {
-//       chrome.tabs.sendMessage(tab.id, { action: 'disableMouseOverDetection' });
-//     }
-//   });
-// });
 Browser.runtime.onMessage.addListener((request) => 
   {
     if (request === "show_options") 
@@ -176,29 +147,93 @@ Browser.runtime.onMessage.addListener((request) =>
     //     });
     //   }
     // });
-    chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
-      if (request.action === "sendText") {
+
+    // step 3. Set up a listener to recieve the message sent from ncbi web page (sendMessageToBackground on mainUI)  when the mouse moves over input element
+    // the request.txt is the info foer the imput elements, the info will be sent back to the original chatGPT tab
+    chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
+      if (message.message === "input_element_from_ncbi") {
         // Assuming you want to send the message to all tabs for demonstration purposes
         chrome.tabs.query({}, function(tabs) {
           tabs.forEach(tab => {
             //if (tab.id !== sender.tab.id) {
               if (tab.id == sender_tab_id) {
-              chrome.tabs.sendMessage(tab.id, { action: "receiveText", text: request.text });
-              chrome.tabs.sendMessage(tab.id, { message: "Hello from background script", text: request.text });
-              console.log(tab.id," tab id going to receive the message", request.text);
+                
+              //chrome.tabs.sendMessage(tab.id, { action: "input_element_from_ncbi", text: message.text });
+              chrome.tabs.sendMessage(tab.id, { message: "input_element_from_ncbi", text: message.text });
+              console.log(tab.id," tab id going to receive the input_element_from_ncbi ", message.text);
+              sendResponse({ status: "Message sent to chatGPT tabs" });
             }
           });
         });
-        sendResponse({ status: "Message sent to other tabs" });
+        
       }
     });
 
-    chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
-      if (request.action === "receiveText") {
-        console.log("Received text:", request.text, " from ", sender.tab.id );
-        // You can now do something with the received text
-      }
-    });
+    // chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
+    //   if (request.action === "receiveText") {
+    //     console.log("Received text:", request.text, " from ", sender.tab.id );
+    //     // You can now do something with the received text
+    //   }
+    // });
     
+    // Establish connection with the background script
+    // let sidePanelPort;
 
+    // chrome.runtime.onConnect.addListener((port) => {
+    //     if (port.name === "sidePanel") {
+    //         sidePanelPort = port;
+    //         console.log('Side panel connected');
+    
+    //         sidePanelPort.onDisconnect.addListener(() => {
+    //             console.log('Side panel disconnected');
+    //             sidePanelPort = null;
+    //         });
+    
+    //         sidePanelPort.onMessage.addListener((message) => {
+    //             console.log('Message from side panel:', message.data);
+    //         });
+    //     }
+    // });
+    
+    // // Function to send a message to the side panel
+    // function sendMessageToSidePanel(message) {
+    //     if (sidePanelPort) {
+    //         console.log('Sending message to side panel:', message);
+    //         sidePanelPort.postMessage({ type: 'send message to sidePanel FROM_BACKGROUND', data: message });
+    //     } else {
+    //         console.warn('Side panel is not connected');
+    //     }
+    // }
+     function sendMessageToSidePanelx(message) {
 
+      for (let key in ports) 
+      {
+        console.log('Sending message to side panel:', message);
+        ports[key].postMessage({ type: 'send message to sidePanel FROM_BACKGROUND', data: message });
+      }
+
+    }   
+    // // Example usage: Try to send a message to the side panel after 5 seconds
+    // setTimeout(() => {
+    //     sendMessageToSidePanel('Hello from the background script!');
+    // }, 5000);
+    
+    let ports = {};
+
+    // Listen for incoming connections
+chrome.runtime.onConnect.addListener((port) => {
+  console.log(`Connected to port: ${port.name}`);
+  ports[port.name] = port;
+
+  // port.onDisconnect.addListener(() => {
+  //   delete ports[port.name];
+  // });
+
+  port.onMessage.addListener((message) => {
+    if (message.type === 'test') {
+      for (let key in ports) {
+        ports[key].postMessage({ action: 'updatePanel', data: message.data });
+      }
+    }
+  });
+});

@@ -1,72 +1,41 @@
-// top level await is available in ES modules loaded from script tags
-// const [tab] = await chrome.tabs.query({
-//     active: true,
-//     lastFocusedWindow: true
-//   });
-  
-//   const tabId = tab.id;
-//   const button = document.getElementById('education_demo');
-//   button.addEventListener('click', async () => {
-//     await chrome.sidePanel.open({ tabId });
-//     await chrome.sidePanel.setOptions({
-//       tabId,
-//       path: 'sidepanel-tab.html',
-//       enabled: true
-//     });
-//   });
+document.getElementById('messageForm').addEventListener('submit', function(event) {
+  event.preventDefault();
 
-  document.getElementById('messageForm').addEventListener('submit', function(event) {
-    event.preventDefault();
+  const messageInput = document.getElementById('messageInput');
+  const messageLog = document.getElementById('messageLog');
 
-    const messageInput = document.getElementById('messageInput');
-    const messageLog = document.getElementById('messageLog');
+  const message = messageInput.value.trim();
+  if (message) {
+      const messageElement = document.createElement('div');
+      messageElement.className = 'message';
+      messageElement.textContent = message;
 
-    const message = messageInput.value.trim();
-    if (message) {
-        const messageElement = document.createElement('div');
-        messageElement.className = 'message';
-        messageElement.textContent = message;
+      messageLog.appendChild(messageElement);
 
-        messageLog.appendChild(messageElement);
+      messageInput.value = '';
+  }
 
-        messageInput.value = '';
-    }
+
+
+// Send a message to the background script
+port.postMessage({ type: 'send message to background FROM_SIDE_PANEL', data: 'Hello from the side panel!' });
+console.log('Message sent to background script');
 });
 
-function update_function(message)
-{
-  const messageLog = document.getElementById('messageLog');
-  if (message) {
+  // Establish connection with the background script
+  const port = chrome.runtime.connect({ name: "sidePanel" });
 
+  port.onMessage.addListener((message) => {
+      console.log('Message from background script:', message);
+      const messageLog = document.getElementById('messageLog');
     const messageElement = document.createElement('div');
     messageElement.className = 'message';
-    messageElement.textContent = message;
+    messageElement.textContent = message.data;
+
     messageLog.appendChild(messageElement);
-
-    messageInput.value = '';
-  }
-}
-chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName === 'local' && changes.myData) {
-    console.log('Data changed:', changes.myData.newValue);
-    // Use the updated data as needed
-    // Initial retrieval (optional)
-     // Verify that data is correctly set
-     chrome.storage.local.get(['myData'], (result) => {
-      if (result.myData) {
-        update_function(result.myData['data-message-author-role-assistant']);
-      } else {
-        alert('No data found during verification');
-      }
-    });
-
-
-    
-
-
-
-
-   
-  }
-});
+  });
+  
+  port.onDisconnect.addListener(() => {
+      console.log('Disconnected from background script');
+  });
 

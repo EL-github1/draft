@@ -7,7 +7,7 @@ import Browser from 'webextension-polyfill'
 import Dropdown from './dropdown'
 import { getTranslation, localizationKeys, setLocaleLanguage } from '../tools/regionspecific'
 import Footer from './footer'
-import {onPCR_Designer_Declare} from '../content-scripts/mainUI'
+import {onPCR_Designer_Declare,onPCR_Designer_Declare_Education } from '../content-scripts/mainUI'
 import React from 'react';
 type DropdownItem = {
     target: {
@@ -85,6 +85,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
             setEducation(userConfig.education)
             setUUID(userConfig.uuid)
             setLocaleLanguage(userConfig.language)
+            setIsChecked(userConfig.education_mode)
         })
 
     }, [])
@@ -124,16 +125,34 @@ const Controlbar = ({ textarea }: ControlProps) => {
         updateConfig({ education: e.target.value })
     }
 
+    const handleEducationButtonClick2 = () => {
 
+        console.log('controlbar: Education Demo Button 2clicked!');
+        Browser.runtime.sendMessage({ type: 'test' , message : 'execise'});
+
+    };
     const handleEducationButtonClick = () => {
+        onPCR_Designer_Declare_Education();
         console.log('controlbar: Education Demo Button clicked!');
         Browser.runtime.sendMessage("education_demo");
         chrome.runtime.sendMessage({ type: 'open_side_panel' });
     };
     const handleToggle = () => {
+
         setIsChecked(!isChecked);
-        updateConfig({ education_mode: isChecked })
-        handleEducationButtonClick();
+        if(!isChecked)
+        {
+            updateConfig({ education_mode: true })
+            //onPCR_Designer_Declare_Education();
+            handleEducationButtonClick();
+            updateConfig({ education_mode: true })
+        }
+        else{
+            updateConfig({ education_mode: false })
+        }
+
+
+
     };
 
 const webAccessMenu =
@@ -168,7 +187,7 @@ const webAccessMenu =
                 </label>
                 
                 
-                <button id="education_demo" onClick={handleEducationButtonClick}>Education Model</button>
+                <button id="education_demo" onClick={handleEducationButtonClick2}>Education Model</button>
                 <script src="script.js" type="module"></script>
                     <label style={{ marginBottom: '0' }}>Role</label>
                     <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center" style={{ marginBottom: '0' }}>

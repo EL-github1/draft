@@ -47,7 +47,7 @@ export const compilePrompt_primer_designer= async () => {
 export const compilePrompt_primer_designer_education= async () => {
 
     const currentPrompt = await getDefaulPCRDesignerPromptEducation()
-
+    
    // alert("in compilePrompt_primer_designer "+getCurrentLanguageName()+" "+currentPrompt.text)
     currentPrompt.text = currentPrompt.text //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '')
     
@@ -55,8 +55,8 @@ export const compilePrompt_primer_designer_education= async () => {
         '{web_results}': '',
         '{current_date}': ''
     })
-
-    return prompt
+    console.log("current "+currentPrompt.text )
+    return currentPrompt.text
 }
 
 export const pubMedCompilePrompt = async (results: PubMedSearchResult[] | undefined, query: string, education: string, language: string ) => {

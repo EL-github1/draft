@@ -53,16 +53,16 @@ export async function onPCR_Designer_Declare() {
  export async function onPCR_Designer_Declare_Education() {
 
   const userConfig = await getConfig();
-  var query = (await compilePrompt_primer_designer_education()).toString()
-
-  textArea = getTextArea()
-  submitButton = getSubmitButton()
+  var query = (await compilePrompt_primer_designer_education()).toString();
+  textArea = getTextArea();
+  submitButton = getSubmitButton();
   
   //await handleSubmit(query)
 
   if (textArea && submitButton) {
 
       textArea.value = query;
+      textArea.style.backgroundColor="pink"
       const inputEvent = new Event("input", { bubbles: true });
       textArea.dispatchEvent(inputEvent);
 
@@ -136,9 +136,6 @@ async function renderControlbar() {
 
       render(<Controlbar textarea={textArea} />, insertionRoot)
       //render(<MyComponent />,  insertionRootDiv)
-
-      
-      
       console.log("renderControlbar() is just triggered")
   } catch (e) 
   {
@@ -230,17 +227,13 @@ async function upDateInterface() {
     
     await renderControlbar()
 
-
-    
- 
-
     submitButton?.addEventListener("click", onSubmit)
 
     textArea?.addEventListener("keydown", onSubmit)
     
     updatingInterface = false
     
-  //elijia note
+//elijia note
 // //renderSidePanel2()
 // let textArea=document.querySelector('textarea')
 if(textArea)
@@ -263,14 +256,16 @@ if(textArea)
 //data-message-author-role="user"
 function retrieve_user_attribute(element : HTMLElement)
 {
-    
+
     // Get all attributes of the element
     var attributes = element.attributes;
-    if(element.outerHTML.search("data-message-author-role") ==1)
+    if(element.outerHTML.search("data-message-author-role")>0 && Array.from(element.classList).join("_").toString()=="flex_flex-col_text-sm_pb-9")
     {
+
     // Loop through the attributes
          for (var i = 0; i < attributes.length; i++) 
          {
+
           if(element.childElementCount>2)
             {
                    
@@ -278,14 +273,15 @@ function retrieve_user_attribute(element : HTMLElement)
                 var text_content = element.children[2].textContent;
                 console.log( attributes[i].name+ ": " + attributes[i].value);
                 console.log("poor ");                
-                console.log( text_content);
+               
                 console.log("test..")
                 console.log( Array.from(element.classList).join("_").toString() );
-          
+
                 if(text_content!="")
                   {
                     const data = { 'data-message-author-role-assistant': text_content };
                     chrome.storage.local.set({ myData: data }, () => {
+                      alert( 'Data is saved');
                       console.log('Data is saved');
                     });
                   }
@@ -315,6 +311,8 @@ function observeMutations(targetNode: HTMLElement)
           const targetElement = mutation.target as HTMLElement;
         
           retrieve_user_attribute(targetElement)
+
+          
           if (
             targetElement.textContent?.match(/@[^@]+@/) &&
             targetElement.nodeName.toString() === "DIV" //&&
@@ -576,21 +574,18 @@ async function handleSubmit(query: string) {
 
 
 
-  if (userConfig.webAccess == 2) {
+  if (userConfig.webAccess == 2  &&  !userConfig.education_mode) {
 
       textArea.value = query
       pressEnter()
       console.log("in handleSubmit: userConfig.webAccess: "+userConfig.webAccess +" and the query is: "+query)
-
-      
-
   }
   else{
-    
+       // alert(userConfig.education_mode)
     try {
         let results: PubMedSearchResult[] | undefined
         let compiledPrompt: string = ""
-        if(userConfig.webAccess == 3)
+        if(userConfig.webAccess == 3 &&  !userConfig.education_mode)
         {
            results = await processQuery_litvar(query, userConfig)
            for (const result of results) {
@@ -602,18 +597,24 @@ async function handleSubmit(query: string) {
           }
            compiledPrompt = await varCompilePrompt(results,query, userConfig.education, userConfig.language)
         }
-         if(userConfig.webAccess == 1)
+         if(userConfig.webAccess == 1  &&  !userConfig.education_mode)
         {
            results = await processQuery_medline(query, userConfig)
            //alert(" number of public medline search results "+results.length)
            compiledPrompt = await pubMedCompilePrompt(results,query, userConfig.education, userConfig.language)
         }
-  
-        console.log("in handleSubmit, "+results?.toString())
+
+        if(!userConfig.education_mode)
+        {
+            console.log("in handleSubmit, "+results?.toString())
         
-        textArea.value = compiledPrompt
-        
-        console.log("in handleSubmit, prior to pressEnter")
+            textArea.value = compiledPrompt
+            
+            console.log("in handleSubmit, prior to pressEnter")
+
+        }
+        // toggle switch status: alert(userConfig.education_mode)
+
   
         pressEnter()
       
@@ -652,11 +653,11 @@ function pressEnter() {
 
 }
 //====================================================================
-// Function to handle mouse hover over input elements
+// code below is for ncbi page: Function to handle mouse hover over input elements
 
 function sendMessageToBackground(text) {
 
-  chrome.runtime.sendMessage({ action: "sendText", text: text }, function(response) {
+  chrome.runtime.sendMessage({ message: "input_element_from_ncbi", text: text }, function(response) {
     console.log("Response from background:", response);
   });
 }
@@ -667,9 +668,8 @@ function handleMouseOver(event: MouseEvent) {
   if (target.tagName.toLowerCase() === 'input')// && target.id)
   {
 
-    if (target) {
-      
-      sendMessageToBackground(target.tagName)
+    if (target) { 
+      sendMessageToBackground(target.id)
       addHoverEffect(target);
       //sendMessageToBackground(target.tagName);
     }
@@ -739,9 +739,9 @@ if (window.location.href.includes('https://www.ncbi.nlm.nih.gov/tools/primer-bla
   enableMouseOverDetection();
 }
 
-// content.ts
+// content.ts --receiving message sent from step 3. - chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.message) {
+  if (request.message=="input_element_from_ncbi") {
     // Create a new div element
     // alert(request.text);
     // const messageDiv = document.createElement('div');
@@ -765,6 +765,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     // }, 3000);
 
     // sendResponse({ status: "Message received and displayed" });
-    onPCR_Designer_Declare_Education_Element_Conversation(request.text)
+    // working with this but tigger at leat twice: onPCR_Designer_Declare_Education();
+    onPCR_Designer_Declare_Education_Element_Conversation(request.text);
   }
 });

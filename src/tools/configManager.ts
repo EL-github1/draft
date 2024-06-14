@@ -113,6 +113,7 @@ export const getDefaultConfigs = () => {
         numWebResults: 3,
         webAccess: 1,
         language: getSystemLanguage(),
+        education_mode: false,
         region: 'wt-wt',
         education: 'high school',
         timePeriod: '',
