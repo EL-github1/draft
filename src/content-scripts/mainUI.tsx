@@ -26,9 +26,7 @@ let rootEl = getRootElement()
 let submitButton: HTMLButtonElement | null | undefined
 let textArea: HTMLTextAreaElement | null
 let controlbar: HTMLElement | null
-
-// a"listening function" when a mouse is clicked or keyboard enter is pressed-> it will trigger handleSubmit function
-  
+ // main.1
 export async function onPCR_Designer_Declare() {
 
   const userConfig = await getConfig();
@@ -50,6 +48,9 @@ export async function onPCR_Designer_Declare() {
   } 
  }
 
+ 
+// a"listening function" when a mouse is clicked or keyboard enter is pressed-> it will trigger handleSubmit function
+ // main.2
  export async function onPCR_Designer_Declare_Education() {
 
   const userConfig = await getConfig();
@@ -72,16 +73,12 @@ export async function onPCR_Designer_Declare() {
   } 
  } 
 
-
+//main.3 
  export async function onPCR_Designer_Declare_Education_Element_Conversation(query) {
 
-  // const userConfig = await getConfig();
-  // var query = (await compilePrompt_primer_designer_education()).toString()
  
   textArea = getTextArea()
   submitButton = getSubmitButton()
-
-  //await handleSubmit(query)
 
   if (textArea && submitButton) {
 
@@ -96,8 +93,14 @@ export async function onPCR_Designer_Declare() {
           
   } 
  } 
-// elijia note
 
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+//@@@@@@@@ BELOW Makeup session for the control bar BELOW  @@@@@@@@
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+// elijia note
+// making Jia button to ensure the these custom control bar can be properly placed 
+// Jia Button has a simpler makeup and easiler to debug
+// usage : replace renderControlbar with renderJiabutton to ensure the source of problem not from ChatGPT page
 // function MyComponent() {
 //   return (
 //     <div>
@@ -109,7 +112,6 @@ export async function onPCR_Designer_Declare() {
 // };
 
 // function renderJiabutton() {
-
 //   let div = document.querySelector('div.test')
 //   if (div) div.remove()
 
@@ -124,7 +126,7 @@ export async function onPCR_Designer_Declare() {
 // }
 
 // elijia note
-
+// main.4
 async function renderControlbar() {
   try {
      
@@ -146,10 +148,13 @@ async function renderControlbar() {
   }
 }
 
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+//@@@@@@@@ ABOVE Makeup session for the control bar ABOVE  @@@@@@@@
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
-//@@@@@@@@@@@@@@@@@@@@ tool bar session above @@@@@@@@@@@@@@@@@@@@@@@
+
 // take the query from chatGPT textarea and return a download primer file 
-
+//main.5
 async function processQuery_primer(query: string | undefined , userConfig: Config) {
 
    console.log("in processQuery_primer, query "+query)
@@ -203,9 +208,11 @@ async function processQuery_primer(query: string | undefined , userConfig: Confi
 //     render(<ErrorMessage message={error.message} />, div)
 // }
 
-
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+//@@@@@@@@ BELOW User Interface Update function BELOW  @@@@@@@@
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 // A User interface update function, when triggered, the web page will change
-
+//main.6
 async function upDateInterface() {
 
     if (updatingInterface)  return  
@@ -252,53 +259,16 @@ if(textArea)
    
 }
 
-
-//data-message-author-role="user"
-function retrieve_user_attribute(element : HTMLElement)
-{
-
-    // Get all attributes of the element
-    var attributes = element.attributes;
-    if(element.outerHTML.search("data-message-author-role")>0 && Array.from(element.classList).join("_").toString()=="flex_flex-col_text-sm_pb-9")
-    {
-
-    // Loop through the attributes
-         for (var i = 0; i < attributes.length; i++) 
-         {
-
-          if(element.childElementCount>2)
-            {
-                   
-              {
-                var text_content = element.children[2].textContent;
-                console.log( attributes[i].name+ ": " + attributes[i].value);
-                console.log("poor ");                
-               
-                console.log("test..")
-                console.log( Array.from(element.classList).join("_").toString() );
-
-                if(text_content!="")
-                  {
-                    const data = { 'data-message-author-role-assistant': text_content };
-                    chrome.storage.local.set({ myData: data }, () => {
-                      alert( 'Data is saved');
-                      console.log('Data is saved');
-                    });
-                  }
-
-              }
-
-
-            }
-         }
-
-    }
-
-  
-}
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+//@@@@@@@@ ABOVE User Interface Update function ABOVE  @@@@@@@@
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
 
 
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+//@@@@@@@@ BELOW Web Page monitoring function BELOW  @@@@@@@@
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+// monitor any change event from web page
 function observeMutations(targetNode: HTMLElement) 
 {
  
@@ -310,8 +280,22 @@ function observeMutations(targetNode: HTMLElement)
         for (const mutation of mutationsList) {
           const targetElement = mutation.target as HTMLElement;
         
-          retrieve_user_attribute(targetElement)
-
+          if (targetElement.hasAttribute("data-message-author-role")) {  
+            let GPTs_reply = targetElement.firstChild?.textContent;
+    
+            if(GPTs_reply !="")
+              {
+                GPTs_reply =Math.random().toString();
+                 alert(GPTs_reply)
+                  // temporary disable 6/15 7:22pm
+                  //sendMessageToBackground(GPTs_reply )
+                  //const data = { 'data-message-author-role-assistant': GPTs_reply  };
+                  chrome.storage.local.set({ messageFrom_ChatGPT_via_Background: GPTs_reply }, () => {
+                  //alert( "data-message-author-role-assistant's  reply saved");
+                  console.log("data-message-author-role-assistant's  reply saved");
+                });
+              }
+            }
           
           if (
             targetElement.textContent?.match(/@[^@]+@/) &&
@@ -396,13 +380,14 @@ function observeMutations(targetNode: HTMLElement)
             }
           }
 
-          if (targetElement.nodeName.toString() === "DIV" && targetElement.hasAttribute("data-message-author-role")) {
-            const text = targetElement.textContent;
+          //if (targetElement.nodeName.toString() === "DIV" && targetElement.hasAttribute("data-message-author-role")) {
+          //  {  
+          // const text = targetElement.firstChild?.textContent;
   
-            {
-              console.log(text)
-            }
-          }
+          //   {
+          //     alert(text)
+          //   }
+          // }
         }
         resolve(); // Resolve the promise when done processing mutations.
       });
@@ -416,11 +401,14 @@ function observeMutations(targetNode: HTMLElement)
     });
 }
   
- 
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+//@@@@@@@@ ABOVE Web Page monitoring function ABOVE  @@@@@@@@
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ 
 
-// Add event listener for mouseover event on the document
 
-
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+//@@@@@@@@ BELOW Everything from Here Main Entrance of Extension BELOW  @@@@@@
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ 
   window.onload = function () {
 
       
@@ -445,7 +433,131 @@ function observeMutations(targetNode: HTMLElement)
 
 
   };
+
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+//@@@@@@@@ ABOVE Everything from Here Main Entrance of Extension ABOVE  @@@@@@
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ 
+
+  async function onSubmit(event: MouseEvent | KeyboardEvent) {
+
+    if (!textArea) return
   
+    const isKeyEvent = event instanceof KeyboardEvent
+  
+    if (isKeyEvent && event.shiftKey && event.key === 'Enter') return
+  
+    if (isKeyEvent && event.key === 'Enter' && event.isComposing) return
+  
+    if (!isProcessing && (event.type === "click" || (isKeyEvent && event.key === 'Enter'))) {
+  
+        event.preventDefault();
+        event.stopPropagation();
+        const query = textArea?.value.trim()
+  
+        if (!query) return
+  
+        isProcessing = true
+        //textArea.style.background = "#F9EE01"
+        textArea.value=''
+  
+        textArea.innerHTML=''
+        textArea.readOnly=true
+        await handleSubmit(query)
+        textArea.readOnly=false
+        //textArea.style.background = "#FF5733"
+        isProcessing = false
+    }
+  }
+  
+  
+  
+  async function handleSubmit(query: string) {
+  
+    if (!textArea) return
+  
+    const userConfig = await getConfig()
+  
+  
+  
+    if (userConfig.webAccess == 2  &&  !userConfig.education_mode) {
+  
+        textArea.value = query
+        pressEnter()
+        console.log("in handleSubmit: userConfig.webAccess: "+userConfig.webAccess +" and the query is: "+query)
+    }
+    else{
+         // alert(userConfig.education_mode)
+      try {
+          let results: PubMedSearchResult[] | undefined
+          let compiledPrompt: string = ""
+          if(userConfig.webAccess == 3 &&  !userConfig.education_mode)
+          {
+             results = await processQuery_litvar(query, userConfig)
+             for (const result of results) {
+              // Access properties of each result
+              console.log("Title:", result.title);
+              ///console.log("Body:", result.body);
+              console.log("URL:", result.url);
+              console.log("--------");
+            }
+             compiledPrompt = await varCompilePrompt(results,query, userConfig.education, userConfig.language)
+          }
+           if(userConfig.webAccess == 1  &&  !userConfig.education_mode)
+          {
+             results = await processQuery_medline(query, userConfig)
+             //alert(" number of public medline search results "+results.length)
+             compiledPrompt = await pubMedCompilePrompt(results,query, userConfig.education, userConfig.language)
+          }
+  
+          if(!userConfig.education_mode)
+          {
+              console.log("in handleSubmit, "+results?.toString())
+          
+              textArea.value = compiledPrompt
+              
+              console.log("in handleSubmit, prior to pressEnter")
+  
+          }
+          // toggle switch status: alert(userConfig.education_mode)
+  
+    
+          pressEnter()
+        
+  
+    } catch (error) {
+        if (error instanceof Error) {
+  
+            //showErrorMessage(error)
+  
+        }
+    }
+  
+    }
+  }
+  
+  function pressEnter() {
+  
+    console.log("in pressEnter, pressEnter is triggerred")
+    
+    if (!textArea)
+    {
+        console.log("in pressEnter,textarea is not captured")
+        textArea = getTextArea()
+    }
+    if (textArea)
+    {
+        textArea = getTextArea()
+        submitButton = getSubmitButton()
+        console.log("in pressEnter, textarea is captured"+textArea.value)
+        const inputEvent = new Event("input", { bubbles: true });
+        textArea.dispatchEvent(inputEvent);
+        submitButton.click();
+        textArea.value = ''
+        console.log("in pressEnter, the textarea shows :"+textArea.value);
+    }
+  
+  }
+
 
 async function processQuery_medline(query: string|undefined, userConfig: Config) {
 
@@ -533,125 +645,7 @@ async function processPmcids(pmcids: string[], userConfig: any) {
 
 
 
-async function onSubmit(event: MouseEvent | KeyboardEvent) {
 
-  if (!textArea) return
-
-  const isKeyEvent = event instanceof KeyboardEvent
-
-  if (isKeyEvent && event.shiftKey && event.key === 'Enter') return
-
-  if (isKeyEvent && event.key === 'Enter' && event.isComposing) return
-
-  if (!isProcessing && (event.type === "click" || (isKeyEvent && event.key === 'Enter'))) {
-
-      event.preventDefault();
-      event.stopPropagation();
-      const query = textArea?.value.trim()
-
-      if (!query) return
-
-      isProcessing = true
-      //textArea.style.background = "#F9EE01"
-      textArea.value=''
-
-      textArea.innerHTML=''
-      textArea.readOnly=true
-      await handleSubmit(query)
-      textArea.readOnly=false
-      //textArea.style.background = "#FF5733"
-      isProcessing = false
-  }
-}
-
-
-
-async function handleSubmit(query: string) {
-
-  if (!textArea) return
-
-  const userConfig = await getConfig()
-
-
-
-  if (userConfig.webAccess == 2  &&  !userConfig.education_mode) {
-
-      textArea.value = query
-      pressEnter()
-      console.log("in handleSubmit: userConfig.webAccess: "+userConfig.webAccess +" and the query is: "+query)
-  }
-  else{
-       // alert(userConfig.education_mode)
-    try {
-        let results: PubMedSearchResult[] | undefined
-        let compiledPrompt: string = ""
-        if(userConfig.webAccess == 3 &&  !userConfig.education_mode)
-        {
-           results = await processQuery_litvar(query, userConfig)
-           for (const result of results) {
-            // Access properties of each result
-            console.log("Title:", result.title);
-            ///console.log("Body:", result.body);
-            console.log("URL:", result.url);
-            console.log("--------");
-          }
-           compiledPrompt = await varCompilePrompt(results,query, userConfig.education, userConfig.language)
-        }
-         if(userConfig.webAccess == 1  &&  !userConfig.education_mode)
-        {
-           results = await processQuery_medline(query, userConfig)
-           //alert(" number of public medline search results "+results.length)
-           compiledPrompt = await pubMedCompilePrompt(results,query, userConfig.education, userConfig.language)
-        }
-
-        if(!userConfig.education_mode)
-        {
-            console.log("in handleSubmit, "+results?.toString())
-        
-            textArea.value = compiledPrompt
-            
-            console.log("in handleSubmit, prior to pressEnter")
-
-        }
-        // toggle switch status: alert(userConfig.education_mode)
-
-  
-        pressEnter()
-      
-
-  } catch (error) {
-      if (error instanceof Error) {
-
-          //showErrorMessage(error)
-
-      }
-  }
-
-  }
-}
-
-function pressEnter() {
-
-  console.log("in pressEnter, pressEnter is triggerred")
-  
-  if (!textArea)
-  {
-      console.log("in pressEnter,textarea is not captured")
-      textArea = getTextArea()
-  }
-  if (textArea)
-  {
-      textArea = getTextArea()
-      submitButton = getSubmitButton()
-      console.log("in pressEnter, textarea is captured"+textArea.value)
-      const inputEvent = new Event("input", { bubbles: true });
-      textArea.dispatchEvent(inputEvent);
-      submitButton.click();
-      textArea.value = ''
-      console.log("in pressEnter, the textarea shows :"+textArea.value);
-  }
-
-}
 //====================================================================
 // code below is for ncbi page: Function to handle mouse hover over input elements
 
@@ -665,15 +659,17 @@ function sendMessageToBackground(text) {
 function handleMouseOver(event: MouseEvent) {
 
   const target = event.target as HTMLElement;
-  if (target.tagName.toLowerCase() === 'input')// && target.id)
+  if (target.tagName.toLowerCase() === 'input')
   {
 
     if (target) { 
-      sendMessageToBackground(target.id)
+      //temporary disable 6/15/7:17pm
+      //sendMessageToBackground(target.id)
+      sendMessageToSidePanel(target.id);
       addHoverEffect(target);
-      //sendMessageToBackground(target.tagName);
+      
     }
-    //storeElementId(target.id);
+    
   }
   
 
@@ -698,20 +694,12 @@ function addHoverEffect(element: HTMLElement): void {
   });
 }
 
-
-// Function to store element ID in Chrome storage
-function storeElementId(elementId: string) {
-  chrome.storage.sync.get({ inputElementIds: [] }, (result) => {
-    const inputElementIds: string[] = result.inputElementIds;
-    if (!inputElementIds.includes(elementId)) {
-      inputElementIds.push(elementId);
-      alert(elementId)
-      chrome.storage.sync.set({ inputElementIds }, () => {
-        console.log(`Input element ID ${elementId} has been stored in Chrome storage.`);
-      });
-    }
+function sendMessageToSidePanel(message) {
+  chrome.storage.local.set({ messageFrom_ChatGPT_via_Background: message }, () => {
+    console.log("Message sent to side panel from ncbi via storage:", message);
   });
 }
+
 
 // Function to enable mouseover detection
 function enableMouseOverDetection() {
@@ -719,20 +707,20 @@ function enableMouseOverDetection() {
 
 }
 
-// Function to disable mouseover detection
-function disableMouseOverDetection() {
-  document.removeEventListener('mouseover', handleMouseOver);
-}
+// // Function to disable mouseover detection
+// function disableMouseOverDetection() {
+//   document.removeEventListener('mouseover', handleMouseOver);
+// }
 
 // Listener for messages from the background script
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.action === 'enableMouseOverDetection') {
-    enableMouseOverDetection();
+// chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+//   if (message.action === 'enableMouseOverDetection') {
+//     enableMouseOverDetection();
 
-  } else if (message.action === 'disableMouseOverDetection') {
-    disableMouseOverDetection();
-  }
-});
+//   } else if (message.action === 'disableMouseOverDetection') {
+//     disableMouseOverDetection();
+//   }
+// });
 
 // Check the current page URL to set the initial state
 if (window.location.href.includes('https://www.ncbi.nlm.nih.gov/tools/primer-blast/')) {
@@ -742,11 +730,15 @@ if (window.location.href.includes('https://www.ncbi.nlm.nih.gov/tools/primer-bla
 // content.ts --receiving message sent from step 3. - chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.message=="input_element_from_ncbi") {
+    //Following is a debug session for NCBI primer design page
+    // In case, the mouse hover doesn't trigger a message for chatGPT conversation input
+    // this blocked session can be used for debugging
+
     // Create a new div element
     // alert(request.text);
     // const messageDiv = document.createElement('div');
     // messageDiv.textContent = request.message;
-    
+
     // // Style the div (optional)
     // messageDiv.style.position = 'fixed';
     // messageDiv.style.top = '10px';
@@ -765,7 +757,10 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     // }, 3000);
 
     // sendResponse({ status: "Message received and displayed" });
-    // working with this but tigger at leat twice: onPCR_Designer_Declare_Education();
+
+    // the following function will be triggered when each time it receives
+    // request message- input_element_from_ncbi- from background 
     onPCR_Designer_Declare_Education_Element_Conversation(request.text);
   }
 });
+
