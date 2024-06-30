@@ -5,16 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Message Log</title>
     <link rel="stylesheet" href="sidepanel_styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"></link>
 </head>
 <body>
     
     <div class="container">
         <h1>Message Log</h1>
         <div id="messageLog"></div>
-        <button id="sendMessage">Send Message</button>
         <form id="messageForm">
             <textarea id="messageInput" placeholder="Enter your message here" required></textarea>
-            <button type="submit">Post Message</button>
+            <button type="submit"  class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded">
+                Post Message
+            </button>
         </form>
 
     </div>

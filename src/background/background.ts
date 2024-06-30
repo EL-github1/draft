@@ -23,12 +23,7 @@ chrome.runtime.onInstalled.addListener(() => {
  // chrome.tabs.create({ url: 'page.html' });
 });
 
-// chrome.contextMenus.onClicked.addListener((info, tab) => {
-//   if (info.menuItemId === 'openSidePanel') {
-//     // This will open the panel in all the pages on the current window.
-//     chrome.sidePanel.open({ windowId: tab.windowId });
-//   }
-// });
+
 
 // step 2. below (NCBI page sending back to chatGPT) listener for open_side_panel message, if got the message, open the side panel 
 // and retrieve the tab id from sender and save as sender_tab_id
@@ -133,6 +128,7 @@ Browser.runtime.onMessage.addListener((request) =>
     if (request === "education_demo") 
       {
         openTabWithSidePanel("https://www.ncbi.nlm.nih.gov/tools/primer-blast/")
+
       }
   })
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -157,17 +153,41 @@ Browser.runtime.onMessage.addListener((request) =>
     // the request.txt is the info foer the imput elements, the info will be sent back to the original chatGPT tab
     chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
       if (message.message === "input_element_from_ncbi") {
+        console.log(" successfully receiving message at bg which is sent from NCBI webpage", message.text);
         // hovering input elements of NCBI page triggers sending the message to the ChatGPT page( which is identified via sender_tab_id)
         chrome.tabs.query({}, function(tabs) {
+          
           tabs.forEach(tab => {
               if (tab.id == sender_tab_id) {
-              chrome.tabs.sendMessage(tab.id, { message: "input_element_from_ncbi", text: message.text });
+              chrome.tabs.sendMessage(tab.id, { message: "input_element_from_ncbi_B", text: message.text });
               console.log(tab.id," tab id going to receive the input_element_from_ncbi ", message.text);
               //enable this will allow side panel to tape message sended to ChatGPT:  sendMessageToSidePanel(message.text)
             }
           });
         });
         
+      }
+      if (message.message === "input_element_from_chatgpt") {
+        console.log(" successfully receiving message at bg which is sent from chatGPT webpage", message.text);
+        // hovering input elements of NCBI page triggers sending the message to the ChatGPT page( which is identified via sender_tab_id)
+        //chrome.tabs.sendMessage(tab.id, { message: "input_element_from_ncbi", text: message.text });
+        sendMessageToSidePanel(message.text)
+        
+      }
+      if (message.type === "FROM_SIDE_PANEL") {
+        console.log("Message from side panel:", message.data);
+    
+        chrome.tabs.query({}, function(tabs) {
+          
+          tabs.forEach(tab => {
+              if (tab.id == sender_tab_id) {
+              chrome.tabs.sendMessage(tab.id, { message: "input_inquery_from_side_panel_B", text: message.data });
+              console.log(tab.id," tab id going to receive the input_inquery_from_side_panel ", message.data);
+              sendResponse({ response: "Data stored by background" });
+              //enable this will allow side panel to tape message sended to ChatGPT:  sendMessageToSidePanel(message.text)
+            }
+          });
+        });
       }
     });
     // step 3. above
@@ -196,8 +216,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 // Simulate sending a message to the side panel
 function sendMessageToSidePanel(message) {
-  chrome.storage.local.set({ messageFrom_ChatGPT_via_Background: message }, () => {
-    console.log("Message sent to side panel:", message);
+  chrome.storage.local.set({ messageFrom_ChatGPT_store_B: message }, () => {
+    console.log("Message sent to side panel: x", message);
   });
 }
 

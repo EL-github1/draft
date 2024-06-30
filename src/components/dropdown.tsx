@@ -8,13 +8,13 @@ function Dropdown(props: {
 }): JSX.Element {
 
     return (
-        <select className="wcg-block wcg-max-w-[9.5rem] wcg-border-0 wcg-p-2.5 wcg-pr-2 wcg-text-sm focus:wcg-ring-0 dark:wcg-bg-neutral"
+        <select className="cba-block cba-max-w-[9.5rem] cba-border-0 cba-p-2.5 cba-pr-2 cba-text-sm focus:cba-ring-0 dark:cba-bg-neutral"
             value={props.value}
             onChange={props.onChange}
             onClick={props.onClick}
         >
             {props.options.map(({ value, label }) => (
-                <option className="wcg-bg-[#343541] wcg-text-white"
+                <option className="cba-bg-[#343541] cba-text-white"
                  key={value} value={value}>{label}</option>
             ))}
         </select>
