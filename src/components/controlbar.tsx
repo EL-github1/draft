@@ -233,62 +233,55 @@ const webAccessMenu =
 
     return(
         
-<div className="cba-group cba-relative cba-flex">
-<div><link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"></link></div>
-    <div className="cba-flex cba-gap-0 w-[10px]">
-        <div className="cba-toolbar cba-flex cba-items-center cba-gap-2 cba-rounded-md">
-            <div>
-                <h5 >AIChatBio By EL</h5>
-            </div>
-            <div className="cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between cba-gap-2 cba-overflow-x-scroll lg:cba-overflow-x-hidden">
+<div >
+    <div><link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"></link></div>
+    <div >
+        <div>
+            <label >AIChatBio By EL</label>
+            <div className="w-screen cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between  ">
                 <div className="cba-group cba-relative cba-flex" style={{ marginBottom: 0 }}>
-                    
 
+                        <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
+                            <input
+                                type="checkbox"
+                                id="switch-toggle"
+                                className="peer sr-only"
+                                title="Theme toggle"
+                                checked={isDarkmode}
+                                onChange={handleToggle}
+                        />
+                        <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
+                            {isDarkmode ? darkIcon : lightIcon}
+                        </div>
+                        <span className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center ml-1 pl-1 text-sm font-semibold after:content-['Toggle'] md:after:content-['Theme_toggle']" style="inline-size: max-content;"></span>
+                        </label>
+                        <span className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center absolute left-1/2 m-4 mx-auto -translate-x-6 translate-y-3 rounded-md bg-gray-800 p-1 text-xs text-gray-100 opacity-0 transition-opacity group-hover:opacity-100">Alt+W</span>
 
-
-<div className="group relative flex">
-            <label className="relative inline-flex cursor-pointer items-center">
-                <input
-                    type="checkbox"
-                    id="switch-toggle"
-                    className="peer sr-only"
-                    title="Theme toggle"
-                    checked={isDarkmode}
-                    onChange={handleToggle}
-                />
-                <div className="peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
-                    {isDarkmode ? darkIcon : lightIcon}
-                </div>
-                <span className="ml-1 pl-1 text-sm font-semibold after:content-['Toggle'] md:after:content-['Theme_toggle']" style="inline-size: max-content;"></span>
-            </label>
-            <span className="absolute left-1/2 m-4 mx-auto -translate-x-6 translate-y-3 rounded-md bg-gray-800 p-1 text-xs text-gray-100 opacity-0 transition-opacity group-hover:opacity-100">Alt+W</span>
-        </div>
-
-        <script src="script.js" type="module"></script>
-                    
-                    <label style={{ marginBottom: 0 }}>Role</label>
+                    <script src="script.js" type="module"></script> 
+                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Role</label>
                     <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center" style={{ marginBottom: 0 }}>
-                    <Dropdown
+                        <Dropdown
                             value={webAccess}
                             onChange={handleWebAccessChange}
                             options={functionalOptions}
                         />
                     </label>
                     
-                    <label style={{ marginBottom: 0 }}>Easy Level</label>
-                    <Dropdown
-                        value={education}
-                        onChange={handleEducationChange}
-                        options={educationOptions}
-                    />
+                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Easy Level</label>
+                        <Dropdown
+                            value={education}
+                            onChange={handleEducationChange}
+                            options={educationOptions}
+                        />
                     
-                    <label style={{ marginBottom: 0 }}>Language</label>
-                    <Dropdown
-                        value={language}
-                        onChange={handleLanguageChange}
-                        options={languageOptions}
-                    />
+                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Language</label>
+                        <Dropdown
+                            value={language}
+                            onChange={handleLanguageChange}
+                            options={languageOptions}
+                        />
                 </div>
+
             </div>
         </div>
     </div>

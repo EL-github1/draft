@@ -23,6 +23,7 @@ async function runEsbuild() {
     entryPoints: [
       "src/content-scripts/mainUI.tsx",
       "src/background/background.ts",
+      "src/scripts.ts",
    //   "src/options/options.tsx",
     ],
     outdir: buildDir,
@@ -56,11 +57,6 @@ async function runEsbuild() {
       }),
       copyStaticFilesPlugin({
         source: ["src/_locales/"],
-        target: buildDir,
-        copyWithFolder: true,
-      }),
-      copyStaticFilesPlugin({
-        source: ["src/scripts.js"],
         target: buildDir,
         copyWithFolder: true,
       }),

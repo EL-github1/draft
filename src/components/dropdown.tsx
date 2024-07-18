@@ -8,7 +8,7 @@ function Dropdown(props: {
 }): JSX.Element {
 
     return (
-        <select className="cba-block cba-max-w-[9.5rem] cba-border-0 cba-p-2.5 cba-pr-2 cba-text-sm focus:cba-ring-0 dark:cba-bg-neutral"
+        <select className="cba-block cba-max-w-[9.5rem] cba-border-0 cba-p-2.5 cba-pr-2 cba-text-sm focus:cba-ring-0 dark:cba-bg-neutral "
             value={props.value}
             onChange={props.onChange}
             onClick={props.onClick}
