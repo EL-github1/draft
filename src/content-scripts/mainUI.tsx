@@ -22,9 +22,6 @@ let updatingInterface = false
 //   }
 // capture the root element of html documents
 let rootEl = getRootElement()
-//### subject ###
-let channel = new BroadcastChannel('text-content-channel');
-//### subject ###
 let submitButton: HTMLButtonElement | null | undefined
 let textArea: HTMLTextAreaElement | null
 let controlbar: HTMLElement | null
@@ -79,7 +76,6 @@ export async function onPCR_Designer_Declare() {
 //main.3 
  export async function onPCR_Designer_Declare_Education_Element_Conversation(query) {
 
- 
   textArea = getTextArea()
   submitButton = getSubmitButton()
 
@@ -194,22 +190,6 @@ async function processQuery_primer(query: string | undefined , userConfig: Confi
 }
 
 
-
-// a error message showing function
-
-
-// function showErrorMessage(error: Error) 
-// {
-
-//     console.info("ChatbioGPT error --> API error: ", error)
-    
-//     const div = document.createElement('div')
-
-//     document.body.appendChild(div)
-    
-//     render(<ErrorMessage message={error.message} />, div)
-// }
-
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 //@@@@@@@@ BELOW User Interface Update function BELOW  @@@@@@@@
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -243,7 +223,6 @@ async function upDateInterface() {
     updatingInterface = false
     
 //elijia note
-// //renderSidePanel2()
 // let textArea=document.querySelector('textarea')
 if(textArea)
    {
@@ -275,8 +254,6 @@ function observeMutations(targetNode: HTMLElement)
 {
  
    textArea = getTextArea()
-   let GPTs_reply =Math.random().toString();
-   channel.postMessage(GPTs_reply);
   //textArea.style.background = "#FF5733"
     return new Promise<void>((resolve) => {
 
@@ -286,42 +263,6 @@ function observeMutations(targetNode: HTMLElement)
         
           if (targetElement.hasAttribute("data-message-author-role")) {  
             let GPTs_reply = targetElement.firstChild?.textContent?.toString().trim();
-    
-            if(GPTs_reply !="")
-              {
-                //alert(GPTs_reply)
-                GPTs_reply =Math.random().toString();
-                // sendMessageToSidePanel(GPTs_reply)
-                // sendMessageToBackground_C(GPTs_reply)
-                // Example usage:
-                //unblocked at7/2/2024 please
-                // const elements = getElementsByDataMessageAuthorRole();
-                // saveElements(elements);
-                 //unblocked  at7/2/2024 please             
-                //##########subject #################
-                channel.postMessage(GPTs_reply);
-                //##########subject##################
-                // console.log("following")
-                // console.log(elements.length-1);
-                // console.log(elements[elements.length-1].outerText);
-                // console.log("above")
-
-
-              
-
-                 //alert(GPTs_reply)
-                  // temporary disable 6/15 7:22pm
-                  //sendMessageToBackground(GPTs_reply )
-                  //const data = { 'data-message-author-role-assistant': GPTs_reply  };
-                //  working below
-                //   chrome.storage.local.set({ messageFrom_ChatGPT_via_Background: GPTs_reply }, () => {
-                //   //alert( "data-message-author-role-assistant's  reply saved");
-                //   console.log("data-message-author-role-assistant's  reply saved");
-                // });
-                
-  
-                
-              }
             }
           
           if (
@@ -335,7 +276,6 @@ function observeMutations(targetNode: HTMLElement)
             const match2 = text?.match(/&([^&]+)&/);
             const parsedOrg = match2 ? match2[1] : undefined;
             if ( Array.from(targetElement.classList).join("_").toString()=="flex_flex-grow_flex-col_max-w-full"){
-
 
               // const searchString = "#$%";
               // const regexPattern = new RegExp(searchString);
@@ -360,8 +300,6 @@ function observeMutations(targetNode: HTMLElement)
               // }
               
                 primer_design_link =await processQuery_primer(parsedOrg+" "+parsedGene, userConfig);
-
-
                 console.log("primer_design_link in Mutation Observer "+primer_design_link)
                 let compiledPrompt = ""
                 //"result-streaming markdown prose w-full break-words dark:prose-invert light"
@@ -382,7 +320,6 @@ function observeMutations(targetNode: HTMLElement)
                   else{
                     alert("sorry primer_design_link is an empty string")
                   }
-
                 }
                 
                 //textArea.value = compiledPrompt;
@@ -407,14 +344,6 @@ function observeMutations(targetNode: HTMLElement)
             }
           }
 
-          //if (targetElement.nodeName.toString() === "DIV" && targetElement.hasAttribute("data-message-author-role")) {
-          //  {  
-          // const text = targetElement.firstChild?.textContent;
-  
-          //   {
-          //     alert(text)
-          //   }
-          // }
         }
         resolve(); // Resolve the promise when done processing mutations.
       });
@@ -441,15 +370,11 @@ function observeMutations(targetNode: HTMLElement)
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ 
   window.onload = function () {
 
-      
   upDateInterface();
 
-  
   //Eli  noted
-
   if (window.location.href.startsWith("https://chatgpt.com/"))
     {
-
 
       observeMutations(rootEl)
       .then(() => {
@@ -681,17 +606,11 @@ async function processPmcids(pmcids: string[], userConfig: any) {
 // code below is for ncbi page: Function to handle mouse hover over input elements
 
 function sendMessageToBackground_N(text) {
-
   chrome.runtime.sendMessage({ message: "input_element_from_ncbi", text: text }, function(response) {
     console.log("Response from background:", response);
   });
 }
-function sendMessageToBackground_C(text) {
 
-  chrome.runtime.sendMessage({ message: "input_element_from_chatgpt", text: text }, function(response) {
-    console.log("Response from background:", response);
-  });
-}
 function handleMouseOver(event: MouseEvent) {
   //const elements = getElementsByDataMessageAuthorRole();
   //saveElements(elements);
@@ -709,7 +628,6 @@ function handleMouseOver(event: MouseEvent) {
       //not working 6/20 9:33 am
       //sendMessageToEveryOne(target.id+"2ChatGPT")
       addHoverEffect(target);
-      
     }
     
   }
@@ -722,9 +640,6 @@ function addHoverEffect(element: HTMLElement): void {
   
   
   element.addEventListener('mouseenter', () => {
-    // hoverTimer = window.setTimeout(() => {
-    //   element.classList.add('red-border');
-    // }, 1000);
     hoverTimer = setTimeout(() => sendMessageToBackground_N(element.id), 3000);
     element.classList.add('red-border');
   });
@@ -737,14 +652,7 @@ function addHoverEffect(element: HTMLElement): void {
     element.classList.remove('red-border');
   });
 
-  // element.addEventListener('mouseleave', () => {
-  //   if (hoverTimer !== null) {
-  //     clearTimeout(hoverTimer);
-  //     hoverTimer = null;
-      
-  //   }
-  //   element.classList.remove('red-border');
-  // });
+
 }
 
 
@@ -755,20 +663,7 @@ function enableMouseOverDetection() {
 
 }
 
-// // Function to disable mouseover detection
-// function disableMouseOverDetection() {
-//   document.removeEventListener('mouseover', handleMouseOver);
-// }
 
-// Listener for messages from the background script
-// chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-//   if (message.action === 'enableMouseOverDetection') {
-//     enableMouseOverDetection();
-
-//   } else if (message.action === 'disableMouseOverDetection') {
-//     disableMouseOverDetection();
-//   }
-// });
 
 // Check the current page URL to set the initial state
 if (window.location.href.includes('https://www.ncbi.nlm.nih.gov/tools/primer-blast/')) {
@@ -777,81 +672,18 @@ if (window.location.href.includes('https://www.ncbi.nlm.nih.gov/tools/primer-bla
 
 // content.ts --receiving message sent from step 3. - chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.message=="input_element_from_ncbi_B"  ) {
-    //alert("receiving")
-    //Following is a debug session for NCBI primer design page
-    // In case, the mouse hover doesn't trigger a message for chatGPT conversation input
-    // this blocked session can be used for debugging
-
-    // Create a new div element
-    // alert(request.text);
-    // const messageDiv = document.createElement('div');
-    // messageDiv.textContent = request.message;
-
-    // // Style the div (optional)
-    // messageDiv.style.position = 'fixed';
-    // messageDiv.style.top = '10px';
-    // messageDiv.style.right = '10px';
-    // messageDiv.style.backgroundColor = 'yellow';
-    // messageDiv.style.padding = '10px';
-    // messageDiv.style.zIndex = '1000';
-    // messageDiv.style.border = '1px solid black';
-
-    // // Append the div to the body
-    // document.body.appendChild(messageDiv);
-
-    // // Remove the message after a few seconds (optional)
-    // setTimeout(() => {
-    //   document.body.removeChild(messageDiv);
-    // }, 3000);
-
-    // sendResponse({ status: "Message received and displayed" });
-
-    // the following function will be triggered when each time it receives
-    // request message- input_element_from_ncbi- from background 
+  if (request.message=="input_element_from_ncbi_B") {
     onPCR_Designer_Declare_Education_Element_Conversation(request.text);
-
   }
 
-  if (request.message=="input_inquery_from_side_panel_B")
-  {
-      const elements = getElementsByDataMessageAuthorRole();
-      saveElements(elements);
-  }
+  // if (request.message=="input_inquery_from_side_panel_B")
+  // {
+  //     const elements = getElementsByDataMessageAuthorRole();
+  //     saveElements(elements);
+  // }
 });
 
-function sendMessageToSidePanel(message) {
-  chrome.storage.local.set({ messageFrom_ChatGPT_via_Background: message }, () => {
-    console.log("Message sent to side panel from ncbi via storage:", message);
-  });
-}
 
-// Not working  below becasue of Violation] Added non-passive event listener to a scroll-blocking <some> event. Consider marking event handler as 'passive' to make the page more responsive. See <URL>
-// function sendMessageToEveryOne(message) {
-//   chrome.storage.local.set({ messageToEveryOne: message }, () => {
-//     console.log("Message sent to Every One:", message);
-//   });
-// }
-
-// chrome.storage.onChanged.addListener((changes, namespace) => {
-//   //alert(changes.messageToEveryOne.newValue)
-//   //if (namespace === 'local') {
-//     {
-//       if (changes.messageToEveryOne) {
-
-//        if(changes.messageToEveryOne.newValue.containsString("_2ChatGPT"))
-//         {
-//           alert(changes.messageToEveryOne.newValue)
-//           //onPCR_Designer_Declare_Education_Element_Conversation("now my mouse hoves over "+changes.messageToEveryOne.newValue);
-//         }
-//       if(changes.messageToEveryOne.newValue.containsString("_2SidePanel"))
-//         {
-//             // enter to side panel
-//         }
-//     }
-//   }
-// });
-// Not working  above
 function getElementsByDataMessageAuthorRole(): HTMLElement[] {
   // Use querySelectorAll to find all elements with the specified attribute
   const elements = document.querySelectorAll('[data-message-author-role]');
@@ -870,35 +702,6 @@ function saveElements(elements) {
   });
 }
 
-// document.body.addEventListener('mousemove', function(event) {
-//   const elements = getElementsByDataMessageAuthorRole();
-//   saveElements(elements);
-// });
-//==============enhance trigger channel direct side panel to content script====================
-// chrome.runtime.onMessage.addListener(
-//     (request, sender, sendResponse) => 
-//   {
-
-//     if (request.message=="FROM_SIDE_PANEL_call_via_B2") 
-//     {
-//       console.log("Listener B2 in MainUI is triggered  by  FROM_SIDE_PANEL_call");
-//       let  result="cc";
-//       //working below:
-//      //const elements = getElementsByDataMessageAuthorRole();
-//      //saveElements(elements);
-//      //working above
-
-//      //sendResponse({ status: "Successfully save the update elements on MainUI- FROM_SIDE_PANEL_call_via_B2" });
-//      //alert("hit");
-//      //const result=getSingleElementsByDataMessageAuthorRole();
-//      //sendResponse({ status: "Message received and UI updated" });
-//     }
-//     //return true;
-//   }
-// );
-
-
-
 
 function getSingleElementsByDataMessageAuthorRole(): string {
   // Use querySelectorAll to find all elements with the specified attribute
@@ -914,19 +717,7 @@ function getSingleElementsByDataMessageAuthorRole(): string {
   }
 
 }
-//==============enhance trigger channel direct side panel to content script====================
 
-// Function to send a message to another tab
-
-
-// Listen for messages from other tabs
-// chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-//   if (request.message) {
-//     // Update the UI based on the received message
-//     console.log("get response...at UI")
-//     sendResponse({ status: "Message received and UI updated" });
-//   }
-// });
 
 
 

@@ -5,7 +5,7 @@ import { Config, getConfig, updateConfig,getSavedConfigs, getDefaultConfigs } fr
 import regionOptions from '../tools/regionOptions.json'
 import Browser from 'webextension-polyfill'
 import Dropdown from './dropdown'
-import { getTranslation, localizationKeys, setLocaleLanguage } from '../tools/regionspecific'
+import { getTranslation,  setLocaleLanguage } from '../tools/regionspecific'
 import Footer from './footer'
 import {onPCR_Designer_Declare,onPCR_Designer_Declare_Education } from '../content-scripts/mainUI'
 import React from 'react';
@@ -108,9 +108,6 @@ const Controlbar = ({ textarea }: ControlProps) => {
         
     }
 
-
-
-
     // const handleNumResultsChange = (e: DropdownItem) => {
     //     const value = parseInt(e.target.value, 10)
     //     setNumResults(value)
@@ -143,42 +140,42 @@ const Controlbar = ({ textarea }: ControlProps) => {
         chrome.runtime.sendMessage({ type: 'open_side_panel' });
     };
     const handleToggle = () => {
+        //handleEducationButtonClick();
         setIsDarkmode(!isDarkmode);
         setIsChecked(!isChecked);
         if(!isChecked)
         {
             updateConfig({ education_mode: true })
             //onPCR_Designer_Declare_Education();
-            handleEducationButtonClick();
-            updateConfig({ education_mode: true })
+            //handleEducationButtonClick();
+            //updateConfig({ education_mode: true })
         }
         else{
             updateConfig({ education_mode: false })
         }
-
-
-
     };
 
-
-
-    const darkIcon = (
+    const Education_con1 = (
         <svg height="40px" width="40px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17.211 17.211" xml:space="preserve" fill="#000000" stroke="#000000" stroke-width="0.00017211"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path style="fill:#fcfcfc;" d="M14.148,7.781l-5.579,3.327L3.097,7.781l-0.455,2.841c0.002-0.004,0.006-0.007,0.011-0.013 c-0.065,0.109-0.102,0.222-0.102,0.337c0,1.003,4.418,4.094,5.821,4.094c1.404,0,6.323-3.091,6.323-4.094 c0-0.109-0.036-0.214-0.092-0.532L14.148,7.781z"></path> <path style="fill:#fcfcfc;" d="M17.211,4.873L8.635,2.17l-7.66,2.443C0.867,4.63,0.765,4.658,0.684,4.706l0,0l0,0 c-0.098,0.058-0.165,0.142-0.17,0.266C0.473,5.468,0,11.17,0,11.17l0.514,1.708l0.477-1.708L0.789,5.294l7.823,4.813L17.211,4.873 z M8.015,5.118H0.783l0.756-0.413h6.385C8.007,4.56,8.203,4.458,8.431,4.458c0.304,0,0.55,0.181,0.55,0.403 c0,0.223-0.246,0.404-0.55,0.404C8.261,5.267,8.115,5.207,8.015,5.118z"></path> </g> </g> </g></svg>
 
- );
+                      );
 
+    const darkIcon = ( <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+        <g id="SVGRepo_iconCarrier">
+            <path clip-rule="evenodd" d="M15.5162 16.236C15.8424 15.9807 16.3137 16.0382 16.569 16.3644L20.6177 21.5377C20.873 21.8639 20.8155 22.3353 20.4893 22.5906C20.1631 22.8459 19.6918 22.7884 19.4365 22.4622L15.3878 17.2888C15.1325 16.9626 15.19 16.4913 15.5162 16.236Z" fill="#ffffff" fill-rule="evenodd"></path>
+            <path clip-rule="evenodd" d="M20.4472 10.7236C20.4472 15.5415 16.5415 19.4472 11.7236 19.4472C6.90568 19.4472 3 15.5415 3 10.7236C3 5.90568 6.90568 2 11.7236 2C16.5415 2 20.4472 5.90568 20.4472 10.7236Z" fill="#ffffff" fill-rule="evenodd"></path>
+        </g>
+    </svg>
+    );
+                  
     const lightIcon = (
-<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path clip-rule="evenodd" d="M15.5162 16.236C15.8424 15.9807 16.3137 16.0382 16.569 16.3644L20.6177 21.5377C20.873 21.8639 20.8155 22.3353 20.4893 22.5906C20.1631 22.8459 19.6918 22.7884 19.4365 22.4622L15.3878 17.2888C15.1325 16.9626 15.19 16.4913 15.5162 16.236Z" fill="#ffffff" fill-rule="evenodd"></path><path clip-rule="evenodd" d="M20.4472 10.7236C20.4472 15.5415 16.5415 19.4472 11.7236 19.4472C6.90568 19.4472 3 15.5415 3 10.7236C3 5.90568 6.90568 2 11.7236 2C16.5415 2 20.4472 5.90568 20.4472 10.7236ZM9.07196 8.07196C9.36486 7.77906 9.83973 7.77906 10.1326 8.07196L11.7236 9.66291L13.3145 8.07196C13.6074 7.77907 14.0823 7.77907 14.3752 8.07196C14.6681 8.36486 14.6681 8.83973 14.3752 9.13263L12.7842 10.7236L14.3753 12.3146C14.6682 12.6075 14.6682 13.0824 14.3753 13.3753C14.0824 13.6681 13.6075 13.6681 13.3146 13.3753L11.7236 11.7842L10.1325 13.3753C9.83965 13.6682 9.36478 13.6682 9.07189 13.3753C8.77899 13.0824 8.77899 12.6075 9.07189 12.3146L10.6629 10.7236L9.07196 9.13262C8.77907 8.83972 8.77907 8.36485 9.07196 8.07196Z" fill="#ffffff" fill-rule="evenodd"></path></g></svg>
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path clip-rule="evenodd" d="M15.5162 16.236C15.8424 15.9807 16.3137 16.0382 16.569 16.3644L20.6177 21.5377C20.873 21.8639 20.8155 22.3353 20.4893 22.5906C20.1631 22.8459 19.6918 22.7884 19.4365 22.4622L15.3878 17.2888C15.1325 16.9626 15.19 16.4913 15.5162 16.236Z" fill="#ffffff" fill-rule="evenodd"></path><path clip-rule="evenodd" d="M20.4472 10.7236C20.4472 15.5415 16.5415 19.4472 11.7236 19.4472C6.90568 19.4472 3 15.5415 3 10.7236C3 5.90568 6.90568 2 11.7236 2C16.5415 2 20.4472 5.90568 20.4472 10.7236ZM9.07196 8.07196C9.36486 7.77906 9.83973 7.77906 10.1326 8.07196L11.7236 9.66291L13.3145 8.07196C13.6074 7.77907 14.0823 7.77907 14.3752 8.07196C14.6681 8.36486 14.6681 8.83973 14.3752 9.13263L12.7842 10.7236L14.3753 12.3146C14.6682 12.6075 14.6682 13.0824 14.3753 13.3753C14.0824 13.6681 13.6075 13.6681 13.3146 13.3753L11.7236 11.7842L10.1325 13.3753C9.83965 13.6682 9.36478 13.6682 9.07189 13.3753C8.77899 13.0824 8.77899 12.6075 9.07189 12.3146L10.6629 10.7236L9.07196 9.13262C8.77907 8.83972 8.77907 8.36485 9.07196 8.07196Z" fill="#ffffff" fill-rule="evenodd"></path></g></svg>
    
     );
 
  
-    
-
-    
-    
-    
-    
 const webAccessMenu =
 
 <div className="cba-group cba-relative cba-flex">

@@ -29,7 +29,7 @@
     {
       "matches": [
         "https://chat.openai.com/*",
-        "https://blank.org/"
+        "https://www.ncbi.nlm.nih.gov/tools/primer-blast/*"
       ],
       "js": [
         "content-scripts/mainUI.js"

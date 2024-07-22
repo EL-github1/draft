@@ -1,7 +1,8 @@
 import Browser from 'webextension-polyfill'
 import { getHtmlAccessionNumberSearch, getHtmlPubMedSearch,getHtmlVariantSearch,getHtmlPMCSearch,getHtmlPubMedVarSearch } from '../content-scripts/triggerSearch'
 // step 1. below (NCBI page sending back to chatGPT)get the tab id from the original chatGPT tab , and have the tab id as sender_tab_id
-let sender_tab_id=""
+let sender_tab_id="";
+let  ncbitabId="";
 // step 1. above
 const manifest_version = Browser.runtime.getManifest().manifest_version
 
@@ -18,9 +19,9 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: 'openSidePanel',
     title: 'Open side panel',
-    contexts: ['all']
+    contexts: ['all'],
+    documentUrlPatterns: ["https://www.ncbi.nlm.nih.gov/tools/primer-blast/"]
   });
- // chrome.tabs.create({ url: 'page.html' });
 });
 
 
@@ -47,16 +48,12 @@ chrome.runtime.onMessage.addListener((message, sender) => {
 
 
 async function openTabWithSidePanel(url) {
+     
     Browser.tabs.create({ url: url }).then((tab) => {
-      const tabId = tab.id;
+       
       console.log("open")
       if (typeof tabId === 'number') 
-        {
-        // Browser.scripting.executeScript({
-        //   target: { tabId: tabId },
-        //   files: ['side_panel.js'] // Adjust the path here
-        // });//.catch(error => console.error(`Error executing script: ${error}`));
-
+      {
         Browser.scripting.insertCSS({
           target: { tabId: tabId },
           files: ['ncbi.css']
@@ -65,14 +62,45 @@ async function openTabWithSidePanel(url) {
         }).catch((error) => {
           console.error('Error injecting CSS:', error);
         });
-
-        console.log("inject css")
+        console.log("inject css");
       } 
-      else {
+      else 
+      {
         console.error('Failed to get tab ID');
       }
     })
   }
+
+  // chrome.tabs.onActivated.addListener(async ({ tabId }) => {
+    
+  //   if (tabId == ncbitabId) {
+  //     await chrome.sidePanel.setOptions({
+  //       tabId: tabId,//ncbitabId,
+  //       path: 'sidepanel-tab.html',
+  //       enabled: true
+  //     });
+  //   }
+  // });
+
+  // chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
+  //   if (!tab.url) return;
+  //   const url = new URL(tab.url);
+  //   // Enables the side panel on google.com
+  //   if (url.origin === "https://www.ncbi.nlm.nih.gov/tools/primer-blast/") {
+  //     await chrome.sidePanel.setOptions({
+  //       tabId,
+  //       path: 'sidepanel-tab.html',
+  //       enabled: true
+  //     });
+  //   } else {
+  //     // Disables the side panel on all other sites
+  //     await chrome.sidePanel.setOptions({
+  //       tabId,
+  //       enabled: false
+  //     });
+  //   }
+  // });
+  
 // step 2. above 
 
 if (manifest_version == 2) {
@@ -114,8 +142,6 @@ Browser.runtime.onMessage.addListener((message) => {
     }
 })
 // Example of sending a message to the side panel
-
-
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 //@@@@@@@@ BELOW Listener for page openning  BELOW  @@@@@@@@
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -127,26 +153,13 @@ Browser.runtime.onMessage.addListener((request) =>
     }
     if (request === "education_demo") 
     {
-        openTabWithSidePanel("https://www.ncbi.nlm.nih.gov/tools/primer-blast/")
+        openTabWithSidePanel("https://www.ncbi.nlm.nih.gov/tools/primer-blast/");
     }
   })
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 //@@@@@@@@ ABOVE  Listener for page openning  ABOVE        @@@@@@@@
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-    // Browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-    //   console.log(`Tab updated: ${tabId}, status: ${changeInfo.status}`);
-    //   if (changeInfo.status === 'complete') {
-    //     console.log(`Injecting CSS into tab: ${tabId}`);
-    //     Browser.scripting.insertCSS({
-    //       target: { tabId: tabId },
-    //       files: ['ncbi.css']
-    //     }).then(() => {
-    //       console.log('CSS injected.');
-    //     }).catch((error) => {
-    //       console.error('Error injecting CSS:', error);
-    //     });
-    //   }
-    // });
+
 
     // step 3. below (NCBI page sending back to chatGPT) Set up a listener to recieve the message sent from ncbi web page (sendMessageToBackground on mainUI)  when the mouse moves over input element
     // the request.txt is the info foer the imput elements, the info will be sent back to the original chatGPT tab
@@ -168,15 +181,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === "FROM_SIDE_PANEL") {
     console.log("Message from side panel:", message.data);
     sendResponse({ response: "Data receive by background" });
-    // // Store data in Chrome storage
-    // chrome.storage.local.set({ messageFromSidePanel: message.data }, () => {
-    //   console.log("Data stored in Chrome storage"+message.data);
-
-    //   // Optionally, send a response back to the side panel
-    //   sendResponse({ response: "Data receive by background" });
-    // });
-
-    // Return true to indicate you want to send a response asynchronously
     return true;
   }
 });
@@ -188,87 +192,7 @@ function sendMessageToSidePanel(message) {
   });
 }
 
-//07142024 Retired at French National Date below port communication with side panel
-//==============enhance trigger channel direct side panel to content script====================
-
-// let sidePanelPort;
-
-// // Listen for connections from the side panel
-// chrome.runtime.onConnect.addListener((port) => {
-//   if (port.name === "sidepanel") {
-//     sidePanelPort = port;
-//     console.log("Side panel connected");
-
-//     // Listen for messages from the side panel
-//     sidePanelPort.onMessage.addListener((msg) => {
-
-//       console.log("CALLMain UI from side panel-shown on bG", msg.CALL_MainUI);
-      
-//       if (msg.CALL_MainUI) {
-
-//         chrome.tabs.query({}, function(tabs) {
-          
-//           tabs.forEach(tab => {
-//               if (tab.id == sender_tab_id) {
-//                 console.log(sender_tab_id)
-//                 focusTab(sender_tab_id)
-//                 console.log("Sending  FROM_SIDE_PANEL_call_via_B2 to  MainUI by tab_id is triggered");
-//                 chrome.tabs.sendMessage(tab.id, { message: "input_inquery_from_side_panel_B", text: "how to eat healthly" });
-//                 console.log("Response from MainUI after FROM_SIDE_PANEL_call_via_B2:")
-//               //   chrome.runtime.sendMessage({  message: "FROM_SIDE_PANEL_call_via_B2", tabId: tab.id }, (response) => {
-//               //    console.log("Response from MainUI after FROM_SIDE_PANEL_call_via_B2:", response);
-//               //  });
-
-
-      
-           
-//               //enable this will allow side panel to tape message sended to ChatGPT:  sendMessageToSidePanel(message.text)
-//             }
-//           });
-//         });
-
-//         //sidePanelPort.postMessage({ response: "Hello from background script!" });
-//         sendMessageToSidePanel_viaSend("Hello from background script!...triggering from sidepanel")
-//       }
-//     });
-
-//     // Handle disconnect
-//     sidePanelPort.onDisconnect.addListener(() => {
-//       console.log("Side panel disconnected");
-//       sidePanelPort = null;
-//     });
-//   }
-// });
-
-// // Example function to send a message to the side panel
-// function sendMessageToSidePanel_viaSend(message) {
-//   if (sidePanelPort) 
-//   {
-//     sidePanelPort.postMessage(message);
-//   } 
-//   else 
-//   {
-//     console.log("Side panel is not connected");
-//   }
-// }
-// 07142024 Retired at French National Date above port communication with side panel 
 
 
 
 
-//==============enhance trigger channel direct side panel to content script====================
-
-
-// Function to focus a tab by its ID
-function focusTab(tabId) {
-  //chrome.tabs.update(tabId, { active: true });
-  chrome.windows.update(tabId, { focused: true });
-}
-
-// Listener for messages to focus a tab
-// chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-//   if (request.type === 'focusTab' && request.tabId) {
-//     focusTab(request.tabId);
-//     sendResponse({ status: 'success' });
-//   }
-// });
