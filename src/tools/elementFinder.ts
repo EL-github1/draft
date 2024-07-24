@@ -26,7 +26,7 @@ export function getSubmitButton(): HTMLButtonElement {
     if (!textarea) {
         return null
     }
-    return textarea.parentNode.querySelector("button")
+    return textarea.parentNode.parentNode.querySelector("button")
 }
 
 export function getForm(): HTMLFormElement {

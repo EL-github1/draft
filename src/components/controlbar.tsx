@@ -76,10 +76,10 @@ const Controlbar = ({ textarea }: ControlProps) => {
     const [education, setEducation] = useState('high school')
     const [uuid, setUUID] = useState<string>('default_uuid')
     const [configs, setConfigs] = useState(getDefaultConfigs())
-    const [isChecked, setIsChecked] = useState(false);
+    //const [isChecked, setIsChecked] = useState(false);
     useEffect(() => {
         getConfig().then((userConfig) => {
-            setIsDarkmode(true)
+            setIsDarkmode(false)
             setWebAccess(userConfig.webAccess)
             setNumResults(userConfig.numWebResults)
             setTimePeriod(userConfig.timePeriod)
@@ -88,7 +88,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
             setEducation(userConfig.education)
             setUUID(userConfig.uuid)
             setLocaleLanguage(userConfig.language)
-            setIsChecked(userConfig.education_mode)
+            //setIsChecked(userConfig.education_mode)
         })
 
     }, [])
@@ -134,28 +134,28 @@ const Controlbar = ({ textarea }: ControlProps) => {
 
     };
     const handleEducationButtonClick = () => {
+
         onPCR_Designer_Declare_Education();
         console.log('controlbar: Education Demo Button clicked!');
         Browser.runtime.sendMessage("education_demo");
         chrome.runtime.sendMessage({ type: 'open_side_panel' });
     };
     const handleToggle = () => {
-        //handleEducationButtonClick();
+
         setIsDarkmode(!isDarkmode);
-        setIsChecked(!isChecked);
-        if(!isChecked)
+        
+        if(!isDarkmode)
         {
             updateConfig({ education_mode: true })
-            //onPCR_Designer_Declare_Education();
-            //handleEducationButtonClick();
-            //updateConfig({ education_mode: true })
+
         }
         else{
             updateConfig({ education_mode: false })
         }
     };
-
-    const Education_con1 = (
+    const SleepLabel=(<label>Sleep Mode</label>)
+    const SearchLabel=(<label>Search Mode</label>)
+    const Education_Icon = (
         <svg height="40px" width="40px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17.211 17.211" xml:space="preserve" fill="#000000" stroke="#000000" stroke-width="0.00017211"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path style="fill:#fcfcfc;" d="M14.148,7.781l-5.579,3.327L3.097,7.781l-0.455,2.841c0.002-0.004,0.006-0.007,0.011-0.013 c-0.065,0.109-0.102,0.222-0.102,0.337c0,1.003,4.418,4.094,5.821,4.094c1.404,0,6.323-3.091,6.323-4.094 c0-0.109-0.036-0.214-0.092-0.532L14.148,7.781z"></path> <path style="fill:#fcfcfc;" d="M17.211,4.873L8.635,2.17l-7.66,2.443C0.867,4.63,0.765,4.658,0.684,4.706l0,0l0,0 c-0.098,0.058-0.165,0.142-0.17,0.266C0.473,5.468,0,11.17,0,11.17l0.514,1.708l0.477-1.708L0.789,5.294l7.823,4.813L17.211,4.873 z M8.015,5.118H0.783l0.756-0.413h6.385C8.007,4.56,8.203,4.458,8.431,4.458c0.304,0,0.55,0.181,0.55,0.403 c0,0.223-0.246,0.404-0.55,0.404C8.261,5.267,8.115,5.207,8.015,5.118z"></path> </g> </g> </g></svg>
 
                       );
@@ -234,10 +234,23 @@ const webAccessMenu =
     <div><link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"></link></div>
     <div >
         <div>
-            <label >AIChatBio By EL</label>
-            <div className="w-screen cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between  ">
-                <div className="cba-group cba-relative cba-flex" style={{ marginBottom: 0 }}>
+         {isDarkmode ?  SearchLabel : SleepLabel }
+            <div className="cba-w-screen cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between  " style={{ marginBottom: 0 }}>
+            <div className="cba-group cba-relative cba-flex" style={{ marginBottom: 0 }}>
 
+                        <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
+                            <input
+                                type="button"
+                                id="switch-education"
+                                className="peer sr-only"
+                                title="Theme toggle"
+                                onClick={handleEducationButtonClick}
+                            />
+                            <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
+                                {Education_Icon}
+                            </div>
+                        </label>
+                        <span className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center ml-1 pl-1 text-sm font-semibold after:content-['Toggle'] md:after:content-['Theme_toggle']" style="inline-size: max-content;"></span>
                         <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
                             <input
                                 type="checkbox"
@@ -246,15 +259,12 @@ const webAccessMenu =
                                 title="Theme toggle"
                                 checked={isDarkmode}
                                 onChange={handleToggle}
-                        />
+                            />
                         <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
                             {isDarkmode ? darkIcon : lightIcon}
                         </div>
-                        <span className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center ml-1 pl-1 text-sm font-semibold after:content-['Toggle'] md:after:content-['Theme_toggle']" style="inline-size: max-content;"></span>
                         </label>
                         <span className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center absolute left-1/2 m-4 mx-auto -translate-x-6 translate-y-3 rounded-md bg-gray-800 p-1 text-xs text-gray-100 opacity-0 transition-opacity group-hover:opacity-100">Alt+W</span>
-
-                    <script src="script.js" type="module"></script> 
                     <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Role</label>
                     <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center" style={{ marginBottom: 0 }}>
                         <Dropdown
@@ -278,7 +288,7 @@ const webAccessMenu =
                             options={languageOptions}
                         />
                 </div>
-
+                <label >AIChatBio By EL</label> 
             </div>
         </div>
     </div>

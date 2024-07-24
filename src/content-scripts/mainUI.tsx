@@ -2,7 +2,7 @@
 //npm run build-prod
 import '../style/base.css'
 import { h, render } from 'preact'
-import {  getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo } from '../tools/elementFinder'
+import {  getFooter,getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo } from '../tools/elementFinder'
 import React from 'react';
 import Controlbar from '../components/controlbar'
 import SidePanel from '../components/sidepanel'
@@ -15,6 +15,7 @@ import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, 
 let GPT_complete=false
 let isProcessing = false
 let updatingInterface = false
+let chatGptFooter: HTMLDivElement | null
 // const textarea=document.querySelector('textarea')
 // if(textarea)
 //   {
@@ -215,6 +216,12 @@ async function upDateInterface() {
     if (controlbar) return
     
     await renderControlbar()
+    
+    chatGptFooter = getFooter()
+    if (chatGptFooter) {
+        const lastChild = chatGptFooter.lastElementChild as HTMLElement
+        if (lastChild) lastChild.style.padding = '0 0 0.5em 0'
+    }
 
     submitButton?.addEventListener("click", onSubmit)
 
@@ -395,23 +402,25 @@ function observeMutations(targetNode: HTMLElement)
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ 
 
   async function onSubmit(event: MouseEvent | KeyboardEvent) {
+    
 
-    if (!textArea) return
-  
     const isKeyEvent = event instanceof KeyboardEvent
+    console.log(`Event detected: type=${event.type}, key=${isKeyEvent ? event.key : 'N/A'}, shiftKey=${isKeyEvent ? event.shiftKey : 'N/A'}, isComposing=${isKeyEvent ? event.isComposing : 'N/A'}`);
+    if (!textArea) return
   
     if (isKeyEvent && event.shiftKey && event.key === 'Enter') return
   
     if (isKeyEvent && event.key === 'Enter' && event.isComposing) return
-  
+
+    
     if (!isProcessing && (event.type === "click" || (isKeyEvent && event.key === 'Enter'))) {
-  
+      
         event.preventDefault();
         event.stopPropagation();
         const query = textArea?.value.trim()
   
         if (!query) return
-  
+
         isProcessing = true
         //textArea.style.background = "#F9EE01"
         textArea.value=''
@@ -433,7 +442,7 @@ function observeMutations(targetNode: HTMLElement)
   
     const userConfig = await getConfig()
   
-  
+    alert("handleSubmit "+userConfig.education_mode)
   
     if (userConfig.webAccess == 2  &&  !userConfig.education_mode) {
   
@@ -467,12 +476,15 @@ function observeMutations(targetNode: HTMLElement)
   
           if(!userConfig.education_mode)
           {
-              console.log("in handleSubmit, "+results?.toString())
+              console.log("in handleSubmit, "+results?.toString());
           
-              textArea.value = compiledPrompt
+              textArea.value = compiledPrompt;
               
-              console.log("in handleSubmit, prior to pressEnter")
+              console.log("in handleSubmit, prior to pressEnter");
   
+          }else{
+            textArea.value =  query;
+
           }
           // toggle switch status: alert(userConfig.education_mode)
   
@@ -494,21 +506,22 @@ function observeMutations(targetNode: HTMLElement)
   function pressEnter() {
   
     console.log("in pressEnter, pressEnter is triggerred")
-    
+    textArea = getTextArea()
+    submitButton = getSubmitButton()
     if (!textArea)
     {
         console.log("in pressEnter,textarea is not captured")
         textArea = getTextArea()
     }
-    if (textArea)
+    if (textArea && submitButton)
     {
-        textArea = getTextArea()
-        submitButton = getSubmitButton()
-        console.log("in pressEnter, textarea is captured"+textArea.value)
+
+        console.log("in pressEnter, textarea is captured")
+        alert(textArea.value)
         const inputEvent = new Event("input", { bubbles: true });
         textArea.dispatchEvent(inputEvent);
         submitButton.click();
-        textArea.value = ''
+        //textArea.value = ''
         console.log("in pressEnter, the textarea shows :"+textArea.value);
     }
   
