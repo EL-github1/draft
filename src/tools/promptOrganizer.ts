@@ -59,6 +59,20 @@ export const compilePrompt_primer_designer_education= async () => {
     return currentPrompt.text
 }
 
+export const compilePrompt_primer_designer_educationUCSD= async () => {
+
+    const currentPrompt = await getDefaulPCRDesignerPromptEducationUCSD()
+    
+   // alert("in compilePrompt_primer_designer "+getCurrentLanguageName()+" "+currentPrompt.text)
+    currentPrompt.text = currentPrompt.text //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '')
+    
+    const prompt = replaceVariables(currentPrompt.text, {
+        '{web_results}': '',
+        '{current_date}': ''
+    })
+    console.log("current "+currentPrompt.text )
+    return currentPrompt.text
+}
 export const pubMedCompilePrompt = async (results: PubMedSearchResult[] | undefined, query: string, education: string, language: string ) => {
     const currentPrompt = await getDefaultPubMedPrompt()
 
@@ -151,6 +165,13 @@ export const getDefaulPCRDesignerPromptEducation = () => {
     return {
         name: 'default_pcr_designer_prompt_education',
         text: getTranslation('default_pcr_designer_prompt_education', 'en') ,//+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
+        uuid: 'defaultpcredu'
+    }
+}
+export const getDefaulPCRDesignerPromptEducationUCSD = () => {
+    return {
+        name: 'default_pcr_designer_prompt_educationUCSD',
+        text: getTranslation('default_pcr_designer_prompt_educationUCSD', 'en') ,//+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
         uuid: 'defaultpcredu'
     }
 }

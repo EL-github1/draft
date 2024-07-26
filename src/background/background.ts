@@ -32,7 +32,7 @@ chrome.runtime.onInstalled.addListener(() => {
 chrome.runtime.onMessage.addListener((message, sender) => {
   // The callback for runtime.onMessage must return falsy if we're not sending a response
   (async () => {
-    if (message.type === 'open_side_panel') {
+    if (message.type === 'open_side_panel' || message.type === 'open_side_panelUCSD') {
       sender_tab_id=sender.tab.id;
       console.log("this is sender id: "+sender.tab.id);
       // This will open a tab-specific side panel only on the current tab.
@@ -155,6 +155,10 @@ Browser.runtime.onMessage.addListener((request) =>
     {
         openTabWithSidePanel("https://www.ncbi.nlm.nih.gov/tools/primer-blast/");
     }
+    if (request === "education_demoUCSD") 
+      {
+          openTabWithSidePanel("https://genome.ucsc.edu/cgi-bin/hgPcr");
+      }
   })
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 //@@@@@@@@ ABOVE  Listener for page openning  ABOVE        @@@@@@@@

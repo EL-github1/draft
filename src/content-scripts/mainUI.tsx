@@ -8,7 +8,7 @@ import Footer from '../components/footer'
 import { getConfig, Config } from '../tools/configManager'
 import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
 import createInsertionRoot from '../tools/createInsertionRoot'
-import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer , compilePrompt_primer_designer_education} from '../tools/promptOrganizer'
+import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer , compilePrompt_primer_designer_education, compilePrompt_primer_designer_educationUCSD} from '../tools/promptOrganizer'
 let isProcessing = false
 let updatingInterface = false
 let chatGptFooter: HTMLDivElement | null
@@ -69,25 +69,46 @@ export async function onPCR_Designer_Declare() {
 
   } 
  } 
+ export async function onPCR_Designer_Declare_EducationUCSD() {
 
-//main.3 
- export async function onPCR_Designer_Declare_Education_Element_Conversation(query) {
-
-  textArea = getTextArea()
-  submitButton = getSubmitButton()
+  const userConfig = await getConfig();
+  var query = (await compilePrompt_primer_designer_education()).toString();
+  textArea = getTextArea();
+  submitButton = getSubmitButton();
+  
+  //await handleSubmit(query)
 
   if (textArea && submitButton) {
+
       textArea.value = query;
-      textArea.innerText =query;
-      //alert(textArea.value)
+      textArea.style.backgroundColor="light blue"
       const inputEvent = new Event("input", { bubbles: true });
       textArea.dispatchEvent(inputEvent);
-      textArea.style.backgroundColor="green"
-      submitButton.disabled = false;
-      submitButton.click();
+
+          submitButton.disabled = false;
+          submitButton.click();
 
   } 
  } 
+
+//main.3 
+//  export async function onPCR_Designer_Declare_Education_Element_Conversation(query) {
+
+//   textArea = getTextArea()
+//   submitButton = getSubmitButton()
+
+//   if (textArea && submitButton) {
+//       textArea.value = query;
+//       textArea.innerText =query;
+//       //alert(textArea.value)
+//       const inputEvent = new Event("input", { bubbles: true });
+//       textArea.dispatchEvent(inputEvent);
+//       textArea.style.backgroundColor="green"
+//       submitButton.disabled = false;
+//       submitButton.click();
+
+//   } 
+//  } 
 
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 //@@@@@@@@ BELOW Makeup session for the control bar BELOW  @@@@@@@@
@@ -650,7 +671,7 @@ function addHoverEffect(element: HTMLElement): void {
   
   
   element.addEventListener('mouseenter', () => {
-    hoverTimer = setTimeout(() => sendMessageToBackground_N(element.id), 3000);
+    hoverTimer = setTimeout(() => sendMessageToBackground_N(element.id), 1000);
     element.classList.add('red-border');
     //element.style.setProperty('border', '5px solid RED', 'important');
   });
@@ -677,22 +698,22 @@ function enableMouseOverDetection() {
 
 
 // Check the current page URL to set the initial state
-if (window.location.href.includes('https://www.ncbi.nlm.nih.gov/tools/primer-blast/')) {
+if (window.location.href.includes('https://genome.ucsc.edu/cgi-bin/hgPcr') || window.location.href.includes('https://www.ncbi.nlm.nih.gov/tools/primer-blast/' )) {
   enableMouseOverDetection();
 }
 
 // content.ts --receiving message sent from step 3. - chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.message=="input_element_from_ncbi_B") {
-    onPCR_Designer_Declare_Education_Element_Conversation(request.text);
-  }
+// chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+//   if (request.message=="input_element_from_ncbi_B") {
+//     onPCR_Designer_Declare_Education_Element_Conversation(request.text);
+//   }
 
   // if (request.message=="input_inquery_from_side_panel_B")
   // {
   //     const elements = getElementsByDataMessageAuthorRole();
   //     saveElements(elements);
   // }
-});
+// });
 
 
 function getElementsByDataMessageAuthorRole(): HTMLElement[] {

@@ -7,7 +7,7 @@ import Browser from 'webextension-polyfill'
 import Dropdown from './dropdown'
 import { getTranslation,  setLocaleLanguage } from '../tools/regionspecific'
 import Footer from './footer'
-import {onPCR_Designer_Declare,onPCR_Designer_Declare_Education } from '../content-scripts/mainUI'
+import {onPCR_Designer_Declare,onPCR_Designer_Declare_Education,onPCR_Designer_Declare_EducationUCSD  } from '../content-scripts/mainUI'
 import React from 'react';
 
 type DropdownItem = {
@@ -140,6 +140,13 @@ const Controlbar = ({ textarea }: ControlProps) => {
         Browser.runtime.sendMessage("education_demo");
         chrome.runtime.sendMessage({ type: 'open_side_panel' });
     };
+    const handleEducationButtonClickUCSD= () => {
+
+        onPCR_Designer_Declare_EducationUCSD();
+        console.log('controlbar: Education Demo Button clicked!');
+        Browser.runtime.sendMessage("education_demoUCSD");
+        chrome.runtime.sendMessage({ type: 'open_side_panelUCSD' });
+    };
     const handleToggle = () => {
 
         setisSearchmode(!isSearchmode);
@@ -228,78 +235,88 @@ const webAccessMenu =
 
 //<button id="education_demo" onClick={handleEducationButtonClick}>Education Model</button>
 
-    return(
-        
-<div >
-    <div><link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"></link></div>
-    <div >
+return (
+    <div>
+      <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"></link>
+      <div>
         <div>
-         {isSearchmode ?   SleepLabel:SearchLabel  }
-            <div className="cba-w-screen cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between  " style={{ marginBottom: 0 }}>
-            <div className="cba-group cba-relative cba-flex" style={{ marginBottom: 0 }}>
+          {isSearchmode ? SleepLabel : SearchLabel}
+          <div className="cba-w-screen cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between" style={{ marginBottom: 0 }}>
+            <div className="cba-group cba-relative cba-flex items-center justify-between w-auto" style={{ marginBottom: 0 }}>
 
-                        <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
-                            <input
-                                type="button"
-                                id="switch-education"
-                                className="peer sr-only"
-                                title="Theme toggle"
-                                onClick={handleEducationButtonClick}
-                            />
-                            <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
-                                {Education_Icon}
-                            </div>
-                        </label>
-                        <span className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center ml-1 pl-1 text-sm font-semibold after:content-['Toggle'] md:after:content-['Theme_toggle']" style="inline-size: max-content;"></span>
-                        <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
-                            <input
-                                type="checkbox"
-                                id="switch-toggle"
-                                className="peer sr-only"
-                                title="Theme toggle"
-                                checked={isSearchmode}
-                                onChange={handleToggle}
-                            />
-                        <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
-                            {isSearchmode ?  SleepIcon: SearchIcon }
-                        </div>
-                        </label>
-                        <span className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center absolute left-1/2 m-4 mx-auto -translate-x-6 translate-y-3 rounded-md bg-gray-800 p-1 text-xs text-gray-100 opacity-0 transition-opacity group-hover:opacity-100">Alt+W</span>
-                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Role</label>
-                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center" style={{ marginBottom: 0 }}>
-                        <Dropdown
-                            value={webAccess}
-                            onChange={handleWebAccessChange}
-                            options={functionalOptions}
-                        />
-                    </label>
-                    
-                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Easy Level</label>
-                        <Dropdown
-                            value={education}
-                            onChange={handleEducationChange}
-                            options={educationOptions}
-                        />
-                    
-                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Language</label>
-                        <Dropdown
-                            value={language}
-                            onChange={handleLanguageChange}
-                            options={languageOptions}
-                        />
-                </div>
+                <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
+                  <input
+                    type="button"
+                    id="switch-education"
+                    className="peer sr-only"
+                    title="Theme toggle"
+                    onClick={handleEducationButtonClick}
+                  />
+                  <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
+                    {Education_Icon}
+                  </div>
+                </label>
+                <span className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center ml-1 pl-1 text-sm font-semibold after:content-['Toggle'] md:after:content-['Theme_toggle']" style={{ inlineSize: 'max-content' }}></span>
+
+                <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
+                  <input
+                    type="button"
+                    id="switch-education"
+                    className="peer sr-only"
+                    title="Theme toggle"
+                    onClick={handleEducationButtonClickUCSD}
+                  />
+                  <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
+                    {Education_Icon}
+                  </div>
+                </label>
+
+
+
+
+              <div className="flex items-center space-x-4">
+                <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Role</label>
+                <Dropdown
+                  value={webAccess}
+                  onChange={handleWebAccessChange}
+                  options={functionalOptions}
+                />
+                <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Easy Level</label>
+                <Dropdown
+                  value={education}
+                  onChange={handleEducationChange}
+                  options={educationOptions}
+                />
+                <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Language</label>
+                <Dropdown
+                  value={language}
+                  onChange={handleLanguageChange}
+                  options={languageOptions}
+                />
+              </div>
+              <div className="flex items-center">
+                <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
+                  <input
+                    type="checkbox"
+                    id="switch-toggle"
+                    className="peer sr-only"
+                    title="Theme toggle"
+                    checked={isSearchmode}
+                    onChange={handleToggle}
+                  />
+                  <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
+                    {isSearchmode ? SleepIcon : SearchIcon}
+                  </div>
+                </label>
+                <span className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center absolute left-1/2 m-4 mx-auto -translate-x-6 translate-y-3 rounded-md bg-gray-800 p-1 text-xs text-gray-100 opacity-0 transition-opacity group-hover:opacity-100">Alt+W</span>
+              </div>
             </div>
-            
+          </div>
         </div>
-         
+      </div>
+      <label>AIChatBio By EL</label>
     </div>
-                               <label >AIChatBio By EL</label>
-</div>
+  );
+}
 
-
-
-    )}
-
-
-
-export default Controlbar
+export default Controlbar;
