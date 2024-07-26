@@ -67,7 +67,7 @@ interface ControlProps {
 
 
 const Controlbar = ({ textarea }: ControlProps) => {
-    const [isDarkmode, setIsDarkmode] = useState(false)
+    const [isSearchmode, setisSearchmode] = useState(false)
     const [webAccess, setWebAccess] = useState(1)
     const [numResults, setNumResults] = useState(3)
     const [timePeriod, setTimePeriod] = useState('')
@@ -79,7 +79,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
     //const [isChecked, setIsChecked] = useState(false);
     useEffect(() => {
         getConfig().then((userConfig) => {
-            setIsDarkmode(false)
+            setisSearchmode(false)
             setWebAccess(userConfig.webAccess)
             setNumResults(userConfig.numWebResults)
             setTimePeriod(userConfig.timePeriod)
@@ -142,9 +142,9 @@ const Controlbar = ({ textarea }: ControlProps) => {
     };
     const handleToggle = () => {
 
-        setIsDarkmode(!isDarkmode);
+        setisSearchmode(!isSearchmode);
         
-        if(!isDarkmode)
+        if(!isSearchmode)
         {
             updateConfig({ education_mode: true })
 
@@ -160,7 +160,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
 
                       );
 
-    const darkIcon = ( <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    const SearchIcon = ( <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
         <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
         <g id="SVGRepo_iconCarrier">
@@ -170,7 +170,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
     </svg>
     );
                   
-    const lightIcon = (
+    const SleepIcon = (
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path clip-rule="evenodd" d="M15.5162 16.236C15.8424 15.9807 16.3137 16.0382 16.569 16.3644L20.6177 21.5377C20.873 21.8639 20.8155 22.3353 20.4893 22.5906C20.1631 22.8459 19.6918 22.7884 19.4365 22.4622L15.3878 17.2888C15.1325 16.9626 15.19 16.4913 15.5162 16.236Z" fill="#ffffff" fill-rule="evenodd"></path><path clip-rule="evenodd" d="M20.4472 10.7236C20.4472 15.5415 16.5415 19.4472 11.7236 19.4472C6.90568 19.4472 3 15.5415 3 10.7236C3 5.90568 6.90568 2 11.7236 2C16.5415 2 20.4472 5.90568 20.4472 10.7236ZM9.07196 8.07196C9.36486 7.77906 9.83973 7.77906 10.1326 8.07196L11.7236 9.66291L13.3145 8.07196C13.6074 7.77907 14.0823 7.77907 14.3752 8.07196C14.6681 8.36486 14.6681 8.83973 14.3752 9.13263L12.7842 10.7236L14.3753 12.3146C14.6682 12.6075 14.6682 13.0824 14.3753 13.3753C14.0824 13.6681 13.6075 13.6681 13.3146 13.3753L11.7236 11.7842L10.1325 13.3753C9.83965 13.6682 9.36478 13.6682 9.07189 13.3753C8.77899 13.0824 8.77899 12.6075 9.07189 12.3146L10.6629 10.7236L9.07196 9.13262C8.77907 8.83972 8.77907 8.36485 9.07196 8.07196Z" fill="#ffffff" fill-rule="evenodd"></path></g></svg>
    
     );
@@ -234,7 +234,7 @@ const webAccessMenu =
     <div><link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"></link></div>
     <div >
         <div>
-         {isDarkmode ?  SearchLabel : SleepLabel }
+         {isSearchmode ?   SleepLabel:SearchLabel  }
             <div className="cba-w-screen cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between  " style={{ marginBottom: 0 }}>
             <div className="cba-group cba-relative cba-flex" style={{ marginBottom: 0 }}>
 
@@ -257,11 +257,11 @@ const webAccessMenu =
                                 id="switch-toggle"
                                 className="peer sr-only"
                                 title="Theme toggle"
-                                checked={isDarkmode}
+                                checked={isSearchmode}
                                 onChange={handleToggle}
                             />
                         <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
-                            {isDarkmode ? darkIcon : lightIcon}
+                            {isSearchmode ?  SleepIcon: SearchIcon }
                         </div>
                         </label>
                         <span className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center absolute left-1/2 m-4 mx-auto -translate-x-6 translate-y-3 rounded-md bg-gray-800 p-1 text-xs text-gray-100 opacity-0 transition-opacity group-hover:opacity-100">Alt+W</span>
@@ -288,10 +288,12 @@ const webAccessMenu =
                             options={languageOptions}
                         />
                 </div>
-                <label >AIChatBio By EL</label> 
             </div>
+            
         </div>
+         
     </div>
+                               <label >AIChatBio By EL</label>
 </div>
 
 

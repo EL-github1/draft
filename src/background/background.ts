@@ -52,10 +52,10 @@ async function openTabWithSidePanel(url) {
     Browser.tabs.create({ url: url }).then((tab) => {
        
       console.log("open")
-      if (typeof tabId === 'number') 
+      if (typeof tab.id === 'number') 
       {
         Browser.scripting.insertCSS({
-          target: { tabId: tabId },
+          target: { tabId: tab.id },
           files: ['ncbi.css']
         }).then(() => {
           console.log('CSS injected.');
@@ -66,7 +66,7 @@ async function openTabWithSidePanel(url) {
       } 
       else 
       {
-        console.error('Failed to get tab ID');
+        //console.error('Failed to get tab ID');
       }
     })
   }

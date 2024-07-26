@@ -2,17 +2,13 @@
 //npm run build-prod
 import '../style/base.css'
 import { h, render } from 'preact'
-import {  getFooter,getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo } from '../tools/elementFinder'
-import React from 'react';
+import {  getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo } from '../tools/elementFinder'
 import Controlbar from '../components/controlbar'
-import SidePanel from '../components/sidepanel'
-//import ErrorMessage from 'src/components/errorMessage'
+import Footer from '../components/footer'
 import { getConfig, Config } from '../tools/configManager'
 import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
 import createInsertionRoot from '../tools/createInsertionRoot'
-import createInsertionRootPanel from '../tools/createInsertionRootPanel'
 import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer , compilePrompt_primer_designer_education} from '../tools/promptOrganizer'
-let GPT_complete=false
 let isProcessing = false
 let updatingInterface = false
 let chatGptFooter: HTMLDivElement | null
@@ -174,6 +170,7 @@ async function processQuery_primer(query: string | undefined , userConfig: Confi
             console.log("accession_search_results.length "+accession_search_results.length)
             console.log("accession_search_results body   "+accession_search_results[0].body)
             primer_design_link = await submitPrimerBLAST_link_return(accession_search_results[0].body);
+            alert(primer_design_link)
             console.log("in processQuery_primer, primer_design_link :"+primer_design_link);
             if(primer_design_link == "None")
             {
@@ -216,12 +213,8 @@ async function upDateInterface() {
     if (controlbar) return
     
     await renderControlbar()
-    
-    chatGptFooter = getFooter()
-    if (chatGptFooter) {
-        const lastChild = chatGptFooter.lastElementChild as HTMLElement
-        if (lastChild) lastChild.style.padding = '0 0 0.5em 0'
-    }
+
+
 
     submitButton?.addEventListener("click", onSubmit)
 
@@ -631,7 +624,7 @@ function handleMouseOver(event: MouseEvent) {
   const target = event.target as HTMLElement;
   if (target.tagName.toLowerCase() === 'input')
   {
-
+    target.classList.add('red-border')
     if (target) { 
       
       //temporary disable 6/15/7:17pm 
@@ -644,6 +637,10 @@ function handleMouseOver(event: MouseEvent) {
     }
     
   }
+  // if (target.tagName.toLowerCase() === 'th')
+  // {
+  //   addHoverEffect(target);
+  // }
   
 
 }
@@ -655,6 +652,7 @@ function addHoverEffect(element: HTMLElement): void {
   element.addEventListener('mouseenter', () => {
     hoverTimer = setTimeout(() => sendMessageToBackground_N(element.id), 3000);
     element.classList.add('red-border');
+    //element.style.setProperty('border', '5px solid RED', 'important');
   });
 
   element?.addEventListener('mouseout', function() {

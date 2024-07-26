@@ -15,7 +15,7 @@ const initialMessages = [
 ];
 
 let openai = new OpenAI({
-  apiKey: "sk-None-KKpp00S8E9nGi6Xe9ITiT3BlbkFJCZvI0tl478b8FuSLOtl4xxx", 
+  apiKey: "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", 
   dangerouslyAllowBrowser: true
 });
 
