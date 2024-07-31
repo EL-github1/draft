@@ -632,10 +632,15 @@ async function processPmcids(pmcids: string[], userConfig: any) {
 //====================================================================
 // code below is for ncbi page: Function to handle mouse hover over input elements
 
-function sendMessageToBackground_N(text) {
-  chrome.runtime.sendMessage({ message: "input_element_from_ncbi", text: text }, function(response) {
+function sendMessageToBackground_N(element_id) {
+  alert(element_id)
+  chrome.runtime.sendMessage({ message: "input_element_from_ncbi", text: element_id }, function(response) {
     console.log("Response from background:", response);
   });
+  //extra adding 7/26 2024
+  // chrome.storage.local.set({ messageFrom_NCBI_B: text }, () => {
+  //   console.log("Message sent to side panel via storage in sendMessageToBackground_N : ", text);
+  // });
 }
 
 function handleMouseOver(event: MouseEvent) {
@@ -671,7 +676,7 @@ function addHoverEffect(element: HTMLElement): void {
   
   
   element.addEventListener('mouseenter', () => {
-    hoverTimer = setTimeout(() => sendMessageToBackground_N(element.id), 1000);
+    hoverTimer = setTimeout(() => sendMessageToBackground_N(element.id), 500);
     element.classList.add('red-border');
     //element.style.setProperty('border', '5px solid RED', 'important');
   });
@@ -752,5 +757,89 @@ function getSingleElementsByDataMessageAuthorRole(): string {
 
 
 
+//=======================color elements==========
+chrome.storage.onChanged.addListener((changes, namespace) => {
 
+  chrome.storage.local.get('savedIndices', function(result) {
+    if (result.savedIndices) {
+      removeColorBorders();
+      const indices = result.savedIndices;
+      console.log('Retrieved indices:', indices);
+      const colorInfo = getColorInfo(indices);
+       applyBorderColor(colorInfo);
+      // indices.forEach(index => {
+      // alert(index)
+      // });
+    } else {
+      console.log('No indices found in storage');
+    }
 
+});
+})
+const color_map= [
+  {"index": 1, "name": "getURL", "id": "getURL", "color": "#FF5733"},
+  {"index": 2, "name": "resetlink", "id": "resetlink", "color": "#33FF57"},
+  {"index": 3, "name": "INPUT_SEQUENCE", "id": "seq", "color": "#5733FF"},
+  {"index": 4, "name": "PRIMER5_START", "id": "PRIMER5_START", "color": "#FF33A1"},
+  {"index": 5, "name": "PRIMER5_END", "id": "PRIMER5_END", "color": "#33FFF7"},
+  {"index": 6, "name": "PRIMER3_START", "id": "PRIMER3_START", "color": "#A133FF"},
+  {"index": 7, "name": "PRIMER3_END", "id": "PRIMER3_END", "color": "#FF8F33"},
+  {"index": 8, "name": "SEQFILE", "id": "upl", "color": "#33FF8F"},
+  {"index": 9, "name": "EXCLUDE_XM_QUERY", "id": "EXCLUDE_XM_QUERY", "color": "#8F33FF"},
+  {"index": 10, "name": "PRIMER_LEFT_INPUT", "id": "PRIMER_LEFT_INPUT", "color": "#FF3333"},
+  {"index": 11, "name": "PRIMER_RIGHT_INPUT", "id": "PRIMER_RIGHT_INPUT", "color": "#33FF33"},
+  {"index": 12, "name": "PRIMER_PRODUCT_MIN", "id": "PRIMER_PRODUCT_MIN", "color": "#3333FF"},
+  {"index": 13, "name": "PRIMER_PRODUCT_MAX", "id": "PRIMER_PRODUCT_MAX", "color": "#FF33FF"},
+  {"index": 14, "name": "PRIMER_NUM_RETURN", "id": "PRIMER_NUM_RETURN", "color": "#33FFFF"},
+  {"index": 15, "name": "PRIMER_OPT_TM", "id": "PRIMER_OPT_TM", "color": "#A1FF33"},
+  {"index": 16, "name": "PRIMER_MAX_TM", "id": "PRIMER_MAX_TM", "color": "#FF8FFF"},
+  {"index": 17, "name": "PRIMER_MAX_DIFF_TM", "id": "PRIMER_MAX_DIFF_TM", "color": "#FF8F8F"},
+  {"index": 18, "name": "PRIMER_ON_SPLICE_SITE", "id": "PRIMER_ON_SPLICE_SITE", "color": "#8FFF8F"},
+  {"index": 19, "name": "SPLICE_SITE_OVERLAP_5END", "id": "SPLICE_SITE_OVERLAP_5END", "color": "#8F8FFF"},
+  {"index": 20, "name": "SPLICE_SITE_OVERLAP_3END", "id": "SPLICE_SITE_OVERLAP_3END", "color": "#FF8FA1"},
+  {"index": 21, "name": "SPLICE_SITE_OVERLAP_3END_MAX", "id": "SPLICE_SITE_OVERLAP_3END_MAX", "color": "#8FFFF7"},
+  {"index": 22, "name": "MIN_INTRON_SIZE", "id": "MIN_INTRON_SIZE", "color": "#A18FFF"},
+  {"index": 23, "name": "MAX_INTRON_SIZE", "id": "MAX_INTRON_SIZE", "color": "#FF8F57"},
+  {"index": 24, "name": "SEARCH_SPECIFIC_PRIMER", "id": "SEARCH_SPECIFIC_PRIMER", "color": "#8FFF57"},
+  {"index": 25, "name": "SEARCHMODE", "id": "SEARCHMODE", "color": "#5733A1"},
+  {"index": 26, "name": "PRIMER_SPECIFICITY_DATABASE", "id": "PRIMER_SPECIFICITY_DATABASE", "color": "#A1FF8F"},
+  {"index": 27, "name": "EXCLUDE_XM", "id": "EXCLUDE_XM", "color": "#FF5733"},
+  {"index": 28, "name": "EXCLUDE_ENV", "id": "EXCLUDE_ENV", "color": "#33A1FF"},
+  {"index": 29, "name": "ORGANISM", "id": "ORGANISM", "color": "#FFA1FF"},
+  {"index": 30, "name": "ENTREZ_QUERY", "id": "ENTREZ_QUERY", "color": "#A1FFA1"},
+  {"index": 31, "name": "TOTAL_PRIMER_SPECIFICITY_MISMATCH", "id": "PRIMER_SPECIFICITY_MISMATCH", "color": "#8F5733"},
+  {"index": 32, "name": "PRIMER_3END_SPECIFICITY_MISMATCH", "id": "PRIMER_3END_SPECIFICITY_MISMATCH", "color": "#57A1FF"},
+  {"index": 33, "name": "MISMATCH_REGION_LENGTH", "id": "MISMATCH_REGION_LENGTH", "color": "#A1FF57"},
+  {"index": 34, "name": "TOTAL_MISMATCH_IGNORE", "id": "TOTAL_MISMATCH_IGNORE", "color": "#5733FF"},
+  {"index": 35, "name": "MAX_TARGET_SIZE", "id": "MAX_TARGET_SIZE", "color": "#A157FF"},
+  {"index": 36, "name": "NEWWIN", "id": "nw1", "color": "#A1A1FF"},
+  {"index": 37, "name": "SHOW_SVIEWER", "id": "show_sviewer1", "color": "#33A157"},
+  {"index": 38, "name": "HITSIZE", "id": "HITSIZE", "color": "#FFA157"},
+  {"index": 39, "name": "EVALUE", "id": "EVALUE", "color": "#A1FF33"},
+  {"index": 40, "name": "WORD_SIZE", "id": "WORD_SIZE", "color": "#FF5733"}
+]
+
+function getColorInfo(inputList) {
+  return inputList.map(num => {
+    const colorInfo = color_map.find(item => item.index === num);
+    return colorInfo ? { id: colorInfo.id, color: colorInfo.color } : null;
+  }).filter(item => item !== null);
+}
+
+function applyBorderColor(elementsInfo) {
+  elementsInfo.forEach(info => {
+    const element = document.getElementById(info.id);
+    if (element) {
+      element.style.setProperty('border', `2px solid ${info.color}`, 'important');
+    }
+  });
+}
+
+function removeColorBorders() {
+  color_map.forEach(item => {
+      const element = document.getElementById(item.id);
+      if (element) {
+          element.style.borderColor = 'transparent';
+      }
+  });
+}

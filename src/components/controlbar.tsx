@@ -135,7 +135,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
     };
     const handleEducationButtonClick = () => {
 
-        onPCR_Designer_Declare_Education();
+        //onPCR_Designer_Declare_Education();
         console.log('controlbar: Education Demo Button clicked!');
         Browser.runtime.sendMessage("education_demo");
         chrome.runtime.sendMessage({ type: 'open_side_panel' });
