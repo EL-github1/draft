@@ -179,11 +179,16 @@ function sini(initialMessages){
    
     let content = message.content;
 
-    // if (index >= initialMessages.length - 2)
+    //if (index >= initialMessages.length - 2)
+    let i=0;
        {
       color_map.forEach(colorInfo => {
-        const regex = new RegExp(`\\b${colorInfo.name}\\b`, 'g');
-        content = content.replace(regex, `<span style="background-color: ${colorInfo.color};">${colorInfo.name}</span>`);
+        i=i+1;
+        if (i >= initialMessages.length - 2)
+        {
+          const regex = new RegExp(`\\b${colorInfo.name}\\b`, 'g');
+          content = content.replace(regex, `<span style="background-color: ${colorInfo.color};">${colorInfo.name}</span>`);
+        } 
       });
     }
 
@@ -211,24 +216,7 @@ document.getElementById('EnterAPI')?.addEventListener('click', function() {
   alert("API updated successfully!")
 });
 
-function convertMessagesToHTML(messages) {
-  const container = document.createElement('div');
-  
-  messages.forEach(message => {
-    const messageDiv = document.createElement('div');
-    const roleSpan = document.createElement('span');
-    const contentParagraph = document.createElement('p');
 
-    roleSpan.textContent = `role: ${message.role}`;
-    contentParagraph.textContent = message.content;
-
-    messageDiv.appendChild(roleSpan);
-    messageDiv.appendChild(contentParagraph);
-    container.appendChild(messageDiv);
-  });
-
-  return container;
-}
 
 //====== color elements=====
 const color_map= [
