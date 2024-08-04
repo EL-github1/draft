@@ -97,7 +97,7 @@ async function handleChatCompletion(messages: any) {
          const completion = await openai.chat.completions.create(
         {
            messages: messages,
-           model: "gpt-4-turbo"
+           model: "gpt-4o-mini"
         });
          console.log(completion);
          return completion.choices[0].message.content;
@@ -179,16 +179,11 @@ function sini(initialMessages){
    
     let content = message.content;
 
-    //if (index >= initialMessages.length - 2)
-    let i=0;
+    // if (index >= initialMessages.length - 2)
        {
       color_map.forEach(colorInfo => {
-        i=i+1;
-        if (i >= initialMessages.length - 2)
-        {
-          const regex = new RegExp(`\\b${colorInfo.name}\\b`, 'g');
-          content = content.replace(regex, `<span style="background-color: ${colorInfo.color};">${colorInfo.name}</span>`);
-        } 
+        const regex = new RegExp(`\\b${colorInfo.name}\\b`, 'g');
+        content = content.replace(regex, `<span style="background-color: ${colorInfo.color};">${colorInfo.name}</span>`);
       });
     }
 

@@ -238,84 +238,83 @@ const webAccessMenu =
 return (
     <div>
       <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"></link>
-      <div>
+      <div class="max-w-screen-lg w-full px-4">
         <div>
-          {isSearchmode ? SleepLabel : SearchLabel}
-          <div className="cba-w-screen cba-scrollbar-hidden cba-flex cba-items-center cba-justify-between" style={{ marginBottom: 0 }}>
-            <div className="cba-group cba-relative cba-flex items-center justify-between w-auto" style={{ marginBottom: 0 }}>
+            {isSearchmode ? SleepLabel : SearchLabel}
+            <div className="w-full scrollbar-hidden flex items-center justify-between space-x-2" style={{ marginBottom: 0 }}>
+                <div className="cba-group cba-relative cba-flex items-center justify-between space-x-2 w-auto scrollbar-hidden" style={{ marginBottom: 0 }}>
+                    
 
-                <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
-                  <input
-                    type="button"
-                    id="switch-education"
-                    className="peer sr-only"
-                    title="Theme toggle"
-                    onClick={handleEducationButtonClick}
-                  />
-                  <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
-                    {Education_Icon}
-                  </div>
-                </label>
-                <span className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center ml-1 pl-1 text-sm font-semibold after:content-['Toggle'] md:after:content-['Theme_toggle']" style={{ inlineSize: 'max-content' }}></span>
-
-                <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
-                  <input
-                    type="button"
-                    id="switch-education"
-                    className="peer sr-only"
-                    title="Theme toggle"
-                    onClick={handleEducationButtonClickUCSD}
-                  />
-                  <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
-                    {Education_Icon}
-                  </div>
-                </label>
+   
+                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
+                            <input
+                                type="checkbox"
+                                id="switch-toggle"
+                                className="peer sr-only"
+                                title="Theme toggle"
+                                checked={isSearchmode}
+                                onChange={handleToggle}
+                            />
+                            <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-8 w-8 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-1 p-0.5 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
+                                {isSearchmode ? SleepIcon : SearchIcon}
+                            </div>
+                        </label>
+                    </div>
 
 
 
-
-              <div className="flex items-center space-x-4">
-                <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Role</label>
-                <Dropdown
-                  value={webAccess}
-                  onChange={handleWebAccessChange}
-                  options={functionalOptions}
-                />
-                <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Easy Level</label>
-                <Dropdown
-                  value={education}
-                  onChange={handleEducationChange}
-                  options={educationOptions}
-                />
-                <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown" style={{ marginBottom: 0 }}>Language</label>
-                <Dropdown
-                  value={language}
-                  onChange={handleLanguageChange}
-                  options={languageOptions}
-                />
-              </div>
-              <div className="flex items-center">
-                <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center">
-                  <input
-                    type="checkbox"
-                    id="switch-toggle"
-                    className="peer sr-only"
-                    title="Theme toggle"
-                    checked={isSearchmode}
-                    onChange={handleToggle}
-                  />
-                  <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-12 w-12 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-2 p-1 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
-                    {isSearchmode ? SleepIcon : SearchIcon}
-                  </div>
-                </label>
-                <span className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center absolute left-1/2 m-4 mx-auto -translate-x-6 translate-y-3 rounded-md bg-gray-800 p-1 text-xs text-gray-100 opacity-0 transition-opacity group-hover:opacity-100">Alt+W</span>
-              </div>
+                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown text-sm mr-2">Role</label>
+                    <Dropdown
+                        value={webAccess}
+                        onChange={handleWebAccessChange}
+                        options={functionalOptions}
+                        className="small-dropdown mr-2"
+                    />
+                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown cba-text-sm cba-mr-2">Easy Level</label>
+                    <Dropdown
+                        value={education}
+                        onChange={handleEducationChange}
+                        options={educationOptions}
+                        className="small-dropdown mr-2"
+                    />
+                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown text-sm mr-2">Language</label>
+                    <Dropdown
+                        value={language}
+                        onChange={handleLanguageChange}
+                        options={languageOptions}
+                        className="small-dropdown mr-2"
+                    />
+                   <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center mr-2">
+                        <input
+                            type="button"
+                            id="switch-education"
+                            className="peer sr-only"
+                            title="Theme toggle"
+                            onClick={handleEducationButtonClick}
+                        />
+                        <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-8 w-8 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-1 p-0.5 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
+                            {Education_Icon}
+                        </div>
+                    </label>
+                    
+                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center mr-2">
+                        <input
+                            type="button"
+                            id="switch-education"
+                            className="peer sr-only"
+                            title="Theme toggle"
+                            onClick={handleEducationButtonClickUCSD}
+                        />
+                        <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-8 w-8 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-1 p-0.5 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
+                            {Education_Icon}
+                        </div>
+                    </label>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
-      <label>AIChatBio By EL</label>
+        <label class="text-sm mt-2">AIChatBio By EL</label>
     </div>
+
   );
 }
 

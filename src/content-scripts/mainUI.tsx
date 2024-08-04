@@ -233,7 +233,11 @@ async function upDateInterface() {
 
     if (controlbar) return
     
-    await renderControlbar()
+    if (window.location.href.startsWith("https://chatgpt.com/"))
+    {
+      await renderControlbar();
+    }
+
 
 
 
