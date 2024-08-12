@@ -191,9 +191,9 @@ async function processQuery_primer(query: string | undefined , userConfig: Confi
             console.log("accession_search_results.length "+accession_search_results.length)
             console.log("accession_search_results body   "+accession_search_results[0].body)
             primer_design_link = await submitPrimerBLAST_link_return(accession_search_results[0].body);
-            alert(primer_design_link)
+            
             console.log("in processQuery_primer, primer_design_link :"+primer_design_link);
-            if(primer_design_link == "None")
+            if(primer_design_link == "None" )
             {
               alert("primer design link is null")
             }
@@ -332,7 +332,7 @@ function observeMutations(targetNode: HTMLElement)
                 {
                    console.log("primer_design_link is null when used at observeMutations")
                 }
-                else if(primer_design_link =="Zero_accessionSearch"){
+                else if(primer_design_link =="Zero_accessionSearch" || primer_design_link.replace(/^\s+|\s+$/g, '') ==""){
                   //alert("accession Search return no accession: "+ primer_design_link)
                   compiledPrompt =" Sorry, given the gene and organism, within a reasonable range of DNA template can not be found! "
                 }

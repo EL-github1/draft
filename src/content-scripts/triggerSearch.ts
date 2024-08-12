@@ -62,10 +62,13 @@ export async function getHtmlAccessionNumberSearch({ query, userConfig }: Search
 
     const params = new URLSearchParams();
     params.set('term', query || ''); // Set query if it's defined, otherwise set an empty string
-    params.set('slen', `${sequenceLengthLow}:${sequenceLengthUp}`);
+    //params.set('slen', `${sequenceLengthLow}:${sequenceLengthUp}`);
+    params.set('slen', `500:50000`);
     params.set('EntrezSystem2.PEntrez.Nuccore.Sequence_ResultsPanel.Sequence_DisplayBar.PageSize', numberGene.toString());
     params.set('EntrezSystem2.PEntrez.Nuccore.Sequence_ResultsPanel.Sequence_DisplayBar.sSort', 'SLEN');
+    console.log(`getHtmlAccessionNumberSearch`)
     console.log(`${BASE_URL}?${params.toString()}`)
+    console.log(`getHtmlAccessionNumberSearch`)
     const response = await fetch(`${BASE_URL}?${params.toString()}`);
 
     if (!response.ok) {

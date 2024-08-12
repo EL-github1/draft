@@ -9,7 +9,7 @@ const initialMessages = [
     role: 'system',
     //content: 'Personality: You are an individual who is highly experienced in using the NCBI Primer Design website and your goal is to teach a beginner how to use it. Instructions: In doing so, when the user needs help on explaining a specific element, the id of the element will be sent to you. Then, you will match the corresponding id to the list of elements below and explain what the element is with the definitions provided. You are free to add on to these definitions.\n\nList of elements:\nTextarea::-This button is for the user to copy and paste the DNA sequence or accession number into this box\n<textarea id="seq" class="reset" rows="5" cols="80" name="INPUT_SEQUENCE"></textarea>\n\nButton for file type:-This button for the file type is for the user to submit the DNA sequence as a file\n<input type="file" id="upl" name="SEQFILE">\n\nForward primer textbox 1-from:-This textbox is for the user to enter the forward primer, but it starts at the "from"\n<input type="text" name="PRIMER5_START" value="" size="5" id="PRIMER5_START" class="reset"> Forward primer textbox 2-to:-This textbox is for the user to enter the forward primer, but it is the to <input type="text" name="PRIMER5_END" value="" size="5" id="PRIMER5_END" class="reset">Reverse primer textbox 1-from: This textbox is for the user to enter the reverse primer, but it is the from <input type="text" size="5" class="reset" name="PRIMER3_START" value="" id="PRIMER3_START">Reverse primer textbox 2-to: This textbox is for the user to enter the reverse primer, but it is the "to"<input type="text" size="5" class="reset" name="PRIMER3_END" id="PRIMER3_END" value="">'
     // content:' Introduction:This is the code for an NCBI Primer Design Database, and you will teach the user on how to use the website to create a PCR primer.Rules: 1. When the user hovers over a particular element, that element will be entered into the textbox. Then, you will explain how the user can utilize that element (e.g. submit a DNA sequence by clicking this button). However, that element will not be in its exact form, so it will be up to you to see which following piece of code below best matches the element that is entered into the textbox. Next, you will provide a series of suggestions of what the user should do next after inserting the information for that particular element. The users first response to you will be an element insert, so you will follow the necessary procedures as indicated in step 1. DO NOT MENTION ANY OTHER ELEMENTS ONCE THE USER CHOSE ANOTHER ELEMENT. 3. Your response to this prompt should be, “What can I help you with?” When the user asks for a more thorough explanation about a particular feature that you mentioned in your explanation, and asks about specific vocabulary you used in your explanation, keep in mind that it is in the context of creating a PCR primer, so have a scientific mindset This is the HTML": "<a href="primerinfo.html" target="helpWin" class="pagelinks">Publication</a>\\n<a href="search_tips.html" id="tips" target="helpWin">Tips for finding specific primers</a>\\n<button class="usa-button-secondary" name="getURL" id="getURL">Save search parameters</button>\\n<button class="usa-button-secondary" id="resetlink" resetform="searchForm">Reset page</button>\\n<textarea id="seq" class="reset" rows="5" cols="80" name="INPUT_SEQUENCE"></textarea>\\n<button class="usa-button-secondary clearlink" fieldtoclear="seq" id="clearseq">Clear</button>\\n<button class="usa-button-secondary clearlink" fieldtoclear="PRIMER5_START,PRIMER5_END,PRIMER3_START,PRIMER3_END" id="clearRange">Clear</button>\\n<input type="text" name="PRIMER5_START" value="" size="5" id="PRIMER5_START" class="reset">\\n<input type="text" name="PRIMER5_END" value="" size="5" id="PRIMER5_END" class="reset">\\n<input type="text" size="5" class="reset" name="PRIMER3_START" value="" id="PRIMER3_START">\\n<input type="text" size="5" class="reset" name="PRIMER3_END" id="PRIMER3_END" value="">\\n<input type="file" id="upl" name="SEQFILE">\\n<input type="checkbox" name="EXCLUDE_XM_QUERY" id="EXCLUDE_XM_QUERY" class="checkDef" defval="unchecked">\\n<input class="reset" size="36" name="PRIMER_LEFT_INPUT" value="" type="text" id="PRIMER_LEFT_INPUT">\\n<button class="usa-button-secondary clearlink" fieldtoclear="PRIMER_LEFT_INPUT" id="clearprimer_left">Clear</button>\\n<input size="36" name="PRIM'
-    content :'Introduction:This is the code for an NCBI Primer Design Database, and you will teach the user on how to use the website to create a PCR primer.Rules: 1. When the user hovers over a particular element, that element will be entered into the textbox. Then, you will explain how the user can utilize that element (e.g. submit a DNA sequence by clicking this button). However, that element will not be in its exact form, so it will be up to you to see which following piece of code below best matches the element that is entered into the textbox. Next, you will provide a series of suggestions of what the user should do next after inserting the information for that particular element. The users first response to you will be an element insert, so you will follow the necessary procedures as indicated in step 1. DO NOT MENTION ANY OTHER ELEMENTS ONCE THE USER CHOSE ANOTHER ELEMENT. 3. Your response to this prompt should be, “What can I help you with?” When the user asks for a more thorough explanation about a particular feature that you mentioned in your explanation, and asks about specific vocabulary you used in your explanation, keep in mind that it is in the context of creating a PCR primer, so have a scientific mindset This is the HTML":"Publication link",  "Tips for finding specific primers" with id="tips", "Save search parameters button" with id="getURL", "Reset page button"  with id="resetlink","textarea" with id="seq","Clear button" with id="clearseq","Clear button" with id="clearRange","PRIMER5 START box" with id="PRIMER5_START","PRIMER5 END box" with id="PRIMER5_END" ,"PRIMER3 START box" with id="PRIMER3_START","PRIMER3 END box" with id="PRIMER3_END" ,"EXCLUDE XM_QUERY" check box with id="EXCLUDE_XM_QUERY" ,"PRIMER LEFT INPUT box" id="PRIMER_LEFT_INPUT","Clear button" with id="clearprimer_left"'
+    content :'Introduction: This is the code for an NCBI Primer Design Database, and you will teach the user on how to use the website to create a PCR primer.Rules: 1. When the user hovers over a particular element, that element will be entered into the textbox. Then, you will explain how the user can utilize that element (e.g. submit a DNA sequence by clicking this button). However, that element will not be in its exact form, so it will be up to you to see which following piece of code below best matches the element that is entered into the textbox. Next, you will provide a series of suggestions of what the user should do next after inserting the information for that particular element. The users first response to you will be an element insert, so you will follow the necessary procedures as indicated in the steps. Additionally, keep your explanation simple, as possible, so that the user may understand (refrain from using complex terminology. Step 1. DO NOT MENTION ANY OTHER ELEMENTS ONCE THE USER CHOSE ANOTHER ELEMENT.Step 2. Your response to this prompt should be, “What can I help you with” Step 3. Offer suggestions of what to do next after you explain the feature to the user, or if the user doesnt have any questions. When doing so, refer to the particular element with its ID, and not by the features name. This is the HTML":"Publication link",  "Tips for finding specific primers" with id="tips", "Save search parameters button" with id="getURL", "Reset page button"  with id="resetlink","textarea" with id="seq","Clear button" with id="clearseq","Clear button" with id="clearRange","PRIMER5 START box" with id="PRIMER5_START","PRIMER5 END box" with id="PRIMER5_END" ,"PRIMER3 START box" with id="PRIMER3_START","PRIMER3 END box" with id="PRIMER3_END" ,"EXCLUDE XM_QUERY" check box with id="EXCLUDE_XM_QUERY" ,"PRIMER LEFT INPUT box" id="PRIMER_LEFT_INPUT","Clear button" with id="clearprimer_left"'
   }
   //,
   //{ role: 'user', 
@@ -73,7 +73,7 @@ function updateSidePanel(message:string) {
 
 //D.  Listen for storage changes
 chrome.storage.onChanged.addListener((changes, namespace) => {
-alert("change happen");
+//alert("change happen");
     if (changes.messageFrom_NCBI_B) {
       continueConversation(changes.messageFrom_NCBI_B.newValue)
     }
@@ -93,7 +93,7 @@ async function inquiry(query:string) {
 
 async function handleChatCompletion(messages: any) {
   try {
-         alert("asked chatGPT")
+         //alert("asked chatGPT")
          const completion = await openai.chat.completions.create(
         {
            messages: messages,
@@ -128,9 +128,9 @@ async function continueConversation(userMessage) {
         initialMessages.push({ role: 'user', content: userMessage });
         //alert(initialMessages[initialMessages.length-1]['userMessage']);
         const response = await handleChatCompletion(initialMessages);
-        alert("got response")
+        //alert("got response")
         const indices = findIndicesByIdSubstring(response);
-        alert("got index")
+        //alert("got index")
         saveElements(indices);
         initialMessages.push({ role: 'assistant', content: response });
         sini(initialMessages)
@@ -148,12 +148,16 @@ async function continueConversationF(userMessage) {
   //updateSidePanel(response);
 
 }
+function handleClick() {
+  console.log(`Button with id  was clicked.`);
+}
+
 function sini(initialMessages){
 
   const messageLog = document.getElementById('messageLog');
   messageLog.innerHTML = ''; 
   let n=0;
-  alert("sini")
+  //alert("sini")
   for (const message of initialMessages) {
     const messageDiv = document.createElement('div');
     const roleSpan = document.createElement('span');
@@ -178,15 +182,16 @@ function sini(initialMessages){
     // });
    
     let content = message.content;
-
+    let id =0;
     // if (index >= initialMessages.length - 2)
        {
       color_map.forEach(colorInfo => {
+        id= id +1;
         const regex = new RegExp(`\\b${colorInfo.name}\\b`, 'g');
-        content = content.replace(regex, `<span style="background-color: ${colorInfo.color};">${colorInfo.name}</span>`);
+        content = content.replace(regex, `<button onclick=alert("ccc"); style="background-color: ${colorInfo.color};">${colorInfo.name}</button>`);
       });
     }
-
+    //`<button onclick="paint('${colorInfo.index}')" id="${id}" style="background-color: ${colorInfo.color};">${colorInfo.name}</button>`
     contentParagraph.innerHTML = content;
     messageDiv.appendChild(roleSpan);
     messageDiv.appendChild(contentParagraph);
@@ -200,6 +205,29 @@ function sini(initialMessages){
 
 
 }
+
+function paintx(id) {
+  // Assuming indices is a global or previously defined variable
+  // Modify or use the id as necessary
+  const indices = [];
+  indices.push(color_map[i].index);
+  chrome.storage.local.set({ savedIndices: indices }, function() {
+    console.log('Indices saved to chrome.storage for element ID:', id);
+  });
+}
+
+function paint() {
+  alert("tee");
+  // const item = color_map.find(entry => entry.id === id);
+  // const indices = [];
+  // indices.push(item.index);
+  // if (item) {
+  //   chrome.storage.local.set({ savedIndices: indices }, function() {
+  //     console.log('Indices saved to chrome.storage for element ID:', id);
+  //   });
+  // } 
+}
+
 document.getElementById('EnterAPI')?.addEventListener('click', function() {
 
   var apiKey = document.getElementById('apikey')?.value;
@@ -259,7 +287,7 @@ const color_map= [
 
 function findIndicesByIdSubstring(inputString) {
   const indices = [];
-  alert(inputString);
+  //alert(inputString);
   for (let i = 0; i < color_map.length; i++) {
     // if (inputString.includes(color_map[i].id)) {
     //   indices.push(color_map[i].index);
@@ -270,7 +298,7 @@ function findIndicesByIdSubstring(inputString) {
    if(exactMatch(color_map[i].id, inputString))
     {
          indices.push(color_map[i].index);
-         alert(color_map[i].name);
+         //alert(color_map[i].name);
     }
   }
   return indices;
@@ -278,9 +306,9 @@ function findIndicesByIdSubstring(inputString) {
 
 function saveElements(indices) {
 
-  indices.forEach(index => {
-    alert(index)
-    });
+  //indices.forEach(index => {
+    //alert(index)
+    //});
   chrome.storage.local.set({ savedIndices: indices }, function() {
     console.log('Indices saved to chrome.storage');
   });
