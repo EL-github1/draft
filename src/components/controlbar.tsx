@@ -7,7 +7,8 @@ import Browser from 'webextension-polyfill'
 import Dropdown from './dropdown'
 import { getTranslation,  setLocaleLanguage } from '../tools/regionspecific'
 import Footer from './footer'
-import {onPCR_Designer_Declare,onPCR_Designer_Declare_Education,onPCR_Designer_Declare_EducationUCSD  } from '../content-scripts/mainUI'
+//import {onPCR_Designer_Declare,onPCR_Designer_Declare_Education,onPCR_Designer_Declare_EducationUCSD  } from '../content-scripts/mainUI'
+import {onPCR_Designer_Declare  } from '../content-scripts/mainUI'
 import React from 'react';
 
 type DropdownItem = {
@@ -135,18 +136,12 @@ const Controlbar = ({ textarea }: ControlProps) => {
     };
     const handleEducationButtonClick = () => {
 
-        //onPCR_Designer_Declare_Education();
+
         console.log('controlbar: Education Demo Button clicked!');
         Browser.runtime.sendMessage("education_demo");
         chrome.runtime.sendMessage({ type: 'open_side_panel' });
     };
-    const handleEducationButtonClickUCSD= () => {
 
-        onPCR_Designer_Declare_EducationUCSD();
-        console.log('controlbar: Education Demo Button clicked!');
-        Browser.runtime.sendMessage("education_demoUCSD");
-        chrome.runtime.sendMessage({ type: 'open_side_panelUCSD' });
-    };
     const handleToggle = () => {
 
         setisSearchmode(!isSearchmode);
@@ -166,7 +161,9 @@ const Controlbar = ({ textarea }: ControlProps) => {
         <svg height="40px" width="40px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17.211 17.211" xml:space="preserve" fill="#000000" stroke="#000000" stroke-width="0.00017211"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path style="fill:#fcfcfc;" d="M14.148,7.781l-5.579,3.327L3.097,7.781l-0.455,2.841c0.002-0.004,0.006-0.007,0.011-0.013 c-0.065,0.109-0.102,0.222-0.102,0.337c0,1.003,4.418,4.094,5.821,4.094c1.404,0,6.323-3.091,6.323-4.094 c0-0.109-0.036-0.214-0.092-0.532L14.148,7.781z"></path> <path style="fill:#fcfcfc;" d="M17.211,4.873L8.635,2.17l-7.66,2.443C0.867,4.63,0.765,4.658,0.684,4.706l0,0l0,0 c-0.098,0.058-0.165,0.142-0.17,0.266C0.473,5.468,0,11.17,0,11.17l0.514,1.708l0.477-1.708L0.789,5.294l7.823,4.813L17.211,4.873 z M8.015,5.118H0.783l0.756-0.413h6.385C8.007,4.56,8.203,4.458,8.431,4.458c0.304,0,0.55,0.181,0.55,0.403 c0,0.223-0.246,0.404-0.55,0.404C8.261,5.267,8.115,5.207,8.015,5.118z"></path> </g> </g> </g></svg>
 
                       );
-
+    const DNA_Icon = (
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M19 21C19 20.663 18.9818 20.3293 18.9463 20M5 3C5 3.33701 5.01817 3.67071 5.0537 4M5 21C5 16.8566 7.74671 13.2152 11.7307 12.077L12.2693 11.923C16.2533 10.7848 19 7.14339 19 3M15 4H5.0537M12.5 8H6.46206M9 20H18.9463M11.5 16H17.5379M18.9463 20C18.7899 18.5509 18.2974 17.187 17.5379 16M17.5379 16C16.3482 14.1405 14.5033 12.7152 12.2693 12.077L11.7307 11.923C9.49674 11.2848 7.65184 9.8595 6.46206 8M5.0537 4C5.21006 5.44909 5.70259 6.81301 6.46206 8" stroke="#fafafa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                                      );
     const SearchIcon = ( <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
         <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -293,22 +290,10 @@ return (
                             onClick={handleEducationButtonClick}
                         />
                         <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-8 w-8 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-1 p-0.5 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
-                            {Education_Icon}
+                            {DNA_Icon}
                         </div>
                     </label>
                     
-                    <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center mr-2">
-                        <input
-                            type="button"
-                            id="switch-education"
-                            className="peer sr-only"
-                            title="Theme toggle"
-                            onClick={handleEducationButtonClickUCSD}
-                        />
-                        <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-8 w-8 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-1 p-0.5 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
-                            {Education_Icon}
-                        </div>
-                    </label>
                 </div>
             </div>
         </div>
