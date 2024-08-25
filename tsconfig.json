@@ -12,7 +12,6 @@
 		"checkJs": true,
 		"skipLibCheck": true,
 		"baseUrl": "./",//duo add below
-		"target": "ESNext", // Target ESNext to enable ES2021 features
         "lib": ["ES2021", "DOM"],  //duo add above 
 		"paths": {
 			"react": ["./node_modules/preact/compat"],

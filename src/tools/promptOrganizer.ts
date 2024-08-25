@@ -13,7 +13,7 @@ export interface Prompt {
 }
 
 
-export const compilePrompt_primer_design_link = async (pimer_design_link: string) => {
+export const compilePrompt_primer_design_linkX = async ( pimer_design_link: string) => {
 
     const currentPrompt = await getCurrentPrompt()
 
@@ -26,6 +26,28 @@ export const compilePrompt_primer_design_link = async (pimer_design_link: string
     })
 
     return prompt
+}
+
+export const compilePrompt_primer_design_link = async ({ accession_number, primer_design_link }) => {
+    try {
+        // Fetch the current prompt
+        const currentPrompt = await getCurrentPrompt();
+
+        // Optional: Add language-specific message if needed
+        // currentPrompt.text += getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '';
+
+        // Replace variables in the prompt text
+        const prompt = replaceVariables(currentPrompt.text, {
+            '{web_results}': primer_design_link,
+            '{accession_number}': accession_number,
+            '{current_date}': new Date().toLocaleDateString()
+        });
+
+        return prompt;
+    } catch (error) {
+        console.error('Error in compilePromptPrimerDesignLink:', error);
+        throw error; // Optionally rethrow the error if needed
+    }
 }
 
 export const compilePrompt_primer_designer= async () => {
@@ -59,20 +81,7 @@ export const compilePrompt_primer_designer_education= async () => {
     return currentPrompt.text
 }
 
-export const compilePrompt_primer_designer_educationUCSD= async () => {
 
-    const currentPrompt = await getDefaulPCRDesignerPromptEducationUCSD()
-    
-   // alert("in compilePrompt_primer_designer "+getCurrentLanguageName()+" "+currentPrompt.text)
-    currentPrompt.text = currentPrompt.text //+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : '')
-    
-    const prompt = replaceVariables(currentPrompt.text, {
-        '{web_results}': '',
-        '{current_date}': ''
-    })
-    console.log("current "+currentPrompt.text )
-    return currentPrompt.text
-}
 export const pubMedCompilePrompt = async (results: PubMedSearchResult[] | undefined, query: string, education: string, language: string ) => {
     const currentPrompt = await getDefaultPubMedPrompt()
 
@@ -168,13 +177,7 @@ export const getDefaulPCRDesignerPromptEducation = () => {
         uuid: 'defaultpcredu'
     }
 }
-export const getDefaulPCRDesignerPromptEducationUCSD = () => {
-    return {
-        name: 'default_pcr_designer_prompt_educationUCSD',
-        text: getTranslation('default_pcr_designer_prompt_educationUCSD', 'en') ,//+ (getLocaleLanguage() !== 'en' ? `\nReply in ${getCurrentLanguageName()}` : ''),
-        uuid: 'defaultpcredu'
-    }
-}
+
 export const getCurrentPrompt = async () => {
     return getDefaultPrompt()
 }

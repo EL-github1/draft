@@ -8,7 +8,7 @@ import Footer from '../components/footer'
 import { getConfig, Config } from '../tools/configManager'
 import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
 import createInsertionRoot from '../tools/createInsertionRoot'
-import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer , compilePrompt_primer_designer_education, compilePrompt_primer_designer_educationUCSD} from '../tools/promptOrganizer'
+import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer , compilePrompt_primer_designer_education, } from '../tools/promptOrganizer'
 let isProcessing = false
 let updatingInterface = false
 let chatGptFooter: HTMLDivElement | null
@@ -191,9 +191,9 @@ async function processQuery_primer(query: string | undefined , userConfig: Confi
             console.log("accession_search_results.length "+accession_search_results.length)
             console.log("accession_search_results body   "+accession_search_results[0].body)
             primer_design_link = await submitPrimerBLAST_link_return(accession_search_results[0].body);
-            alert(primer_design_link)
+            
             console.log("in processQuery_primer, primer_design_link :"+primer_design_link);
-            if(primer_design_link == "None")
+            if(primer_design_link == "None" )
             {
               alert("primer design link is null")
             }
@@ -205,7 +205,7 @@ async function processQuery_primer(query: string | undefined , userConfig: Confi
       console.log("accessionSearch returns no result as indicated on carring out processQuery_primer function")
     }
     
-    return primer_design_link
+    return [accession_search_results[0].body, primer_design_link]
 }
 
 
@@ -314,7 +314,8 @@ function observeMutations(targetNode: HTMLElement)
               // }
 
             }
-             let primer_design_link = ""
+             let primer_design_link = "";
+             let accession_number = "";
             if ( Array.from(targetElement.classList).join("_").toString()=="markdown_prose_w-full_break-words_dark:prose-invert_light"){
              // console.log("parse string with Mutation Observer "+parsedOrg+" "+parsedGene);
               
@@ -324,7 +325,7 @@ function observeMutations(targetNode: HTMLElement)
               //     console.log(`Key: ${key}, Value: ${value}`);
               // }
               
-                primer_design_link =await processQuery_primer(parsedOrg+" "+parsedGene, userConfig);
+                [accession_number, primer_design_link] =await processQuery_primer(parsedOrg+" "+parsedGene, userConfig);
                 console.log("primer_design_link in Mutation Observer "+primer_design_link)
                 let compiledPrompt = ""
                 //"result-streaming markdown prose w-full break-words dark:prose-invert light"
@@ -332,7 +333,7 @@ function observeMutations(targetNode: HTMLElement)
                 {
                    console.log("primer_design_link is null when used at observeMutations")
                 }
-                else if(primer_design_link =="Zero_accessionSearch"){
+                else if(primer_design_link =="Zero_accessionSearch" || primer_design_link.replace(/^\s+|\s+$/g, '') ==""){
                   //alert("accession Search return no accession: "+ primer_design_link)
                   compiledPrompt =" Sorry, given the gene and organism, within a reasonable range of DNA template can not be found! "
                 }
@@ -340,7 +341,7 @@ function observeMutations(targetNode: HTMLElement)
                 {
                   if (primer_design_link != "Zero_accessionSearch") {
                     //alert("ncbi link,"+primer_design_link+",")
-                  compiledPrompt = await compilePrompt_primer_design_link(primer_design_link);
+                  compiledPrompt = await compilePrompt_primer_design_link(accession_number,primer_design_link);
                   }
                   else{
                     alert("sorry primer_design_link is an empty string")
