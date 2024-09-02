@@ -54,6 +54,63 @@ export interface SearchResult {
 //  a function take the query (usually gene name) and inquery the gene seqeunces from ncbi nuccore, which will return whole html document
 // AccessionSearchRequest feed the getHtml
 
+export async function getAccessionNumbersByOrganismAndGene({ query, userConfig }: SearchRequest): Promise<AccessionSearchResult[]> {
+    const { sequenceLengthUp, sequenceLengthLow, numberGene } = userConfig;
+
+    // Split the query to get gene and organism (assuming query is in the format 'gene,organism')
+   // const [gene, organism] = query.split(',');
+
+    // Default page size
+    const pageSize = numberGene || 10;
+
+    try {
+        // Construct the search term with organism and gene
+        //const searchTerm = `${encodeURIComponent(gene)}[Gene] AND ${encodeURIComponent(organism)}[Organism]`;
+        const searchTerm = `${encodeURIComponent(query)}`;
+        // Search for sequences
+        const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nuccore&term=${searchTerm}&retmax=${pageSize}&retmode=xml`;
+        const searchResponse = await fetch(searchUrl);
+        const searchData = await searchResponse.text();
+        const searchParser = new DOMParser();
+        const searchXml = searchParser.parseFromString(searchData, 'text/xml');
+        const idList = Array.from(searchXml.querySelectorAll('Id')).map(id => id.textContent);
+
+        if (idList.length === 0) {
+            console.log('No sequences found.');
+            return [];
+        }
+
+        // Fetch detailed information including lengths
+        const ids = idList.slice(0,10).join(',');
+        const fetchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=${ids}&rettype=gb&retmode=xml`;
+        const fetchResponse = await fetch(fetchUrl);
+        const fetchData = await fetchResponse.text();
+        const fetchXml = searchParser.parseFromString(fetchData, 'text/xml');
+
+        // Extract accession numbers and lengths
+       // Fetch detailed information including lengths
+       for (const seq of fetchXml.querySelectorAll('GBSeq')) {
+        const accession = seq.querySelector('GBSeq_accession-version')?.textContent;
+        const length = parseInt(seq.querySelector('GBSeq_length')?.textContent, 10);
+        const title = seq.querySelector('GBSeq_definition')?.textContent || '';
+        const url = `https://www.ncbi.nlm.nih.gov/nuccore/${accession}`;
+       
+        if (accession && length > sequenceLengthLow && length < sequenceLengthUp) {
+            console.log("acc")
+            console.log(accession)
+            return [{'title': title,'body': accession,'nt_length': length,'url': url}];
+        }
+    }
+
+    // Return null if no result meets the criteria
+    return [];
+
+    } catch (error) {
+        console.error('Error fetching data:', error);
+        return [];
+    }
+}
+
 export async function getHtmlAccessionNumberSearch({ query, userConfig }: SearchRequest): Promise<SearchResponse> {
 
     let sequenceLengthUp = userConfig.sequenceLengthUp;
@@ -63,7 +120,7 @@ export async function getHtmlAccessionNumberSearch({ query, userConfig }: Search
     const params = new URLSearchParams();
     params.set('term', query || ''); // Set query if it's defined, otherwise set an empty string
     //params.set('slen', `${sequenceLengthLow}:${sequenceLengthUp}`);
-    params.set('slen', `500:50000`);
+    params.set('EntrezSystem2.PEntrez.Nuccore.Sequence_ResultsPanel.Sequence_DisplayBar.slen', `500:50000`);
     params.set('EntrezSystem2.PEntrez.Nuccore.Sequence_ResultsPanel.Sequence_DisplayBar.PageSize', numberGene.toString());
     params.set('EntrezSystem2.PEntrez.Nuccore.Sequence_ResultsPanel.Sequence_DisplayBar.sSort', 'SLEN');
     console.log(`getHtmlAccessionNumberSearch`)
@@ -77,7 +134,6 @@ export async function getHtmlAccessionNumberSearch({ query, userConfig }: Search
 
     return { status: response.status, html: await response.text(), url: response.url };
 }
-
 export async function getHtmlPubMedSearch({ query, userConfig }: SearchRequest): Promise<SearchResponse> {
     
     //const params = new URLSearchParams({ 'term': query, 'format': 'abstract'})

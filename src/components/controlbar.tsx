@@ -19,7 +19,7 @@ type DropdownItem = {
 
 
 const functionalOptions=[
-    { "value": 1, "label": "PubMed Reporter" },
+    { "value": 1, "label": "Research Reporter" },
     { "value": 2, "label": "PCR Designer" },
     { "value": 3, "label": "Genome Curator" }
 ]
@@ -81,7 +81,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
     useEffect(() => {
         getConfig().then((userConfig) => {
             setisSearchmode(false)
-            setWebAccess(userConfig.webAccess)
+            setWebAccess(1)//userConfig.webAccess
             setNumResults(userConfig.numWebResults)
             setTimePeriod(userConfig.timePeriod)
             setRegion(userConfig.region)
@@ -128,18 +128,12 @@ const Controlbar = ({ textarea }: ControlProps) => {
         updateConfig({ education: e.target.value })
     }
 
-    const handleEducationButtonClick2 = () => {
-
-        console.log('controlbar: Education Demo Button 2clicked!');
-        Browser.runtime.sendMessage({ type: 'test' , message : 'execise'});
-
-    };
     const handleEducationButtonClick = () => {
 
 
         console.log('controlbar: Education Demo Button clicked!');
         Browser.runtime.sendMessage("education_demo");
-        chrome.runtime.sendMessage({ type: 'open_side_panel' });
+        //chrome.runtime.sendMessage({ type: 'open_side_panel' });
     };
 
     const handleToggle = () => {
@@ -185,6 +179,7 @@ const webAccessMenu =
 <div className="cba-group cba-relative cba-flex">
 <label> Role</label>
 <button 
+    
     title="Toggle Theme" 
     className="
         w-12 
@@ -220,7 +215,8 @@ const webAccessMenu =
         ">
       </div>
 </button>
-  <Dropdown
+  <Dropdown 
+           id="role"
            value={webAccess}
            onChange={handleWebAccessChange}
            options={functionalOptions} />

@@ -2,11 +2,11 @@
 //npm run build-prod
 import '../style/base.css'
 import { h, render } from 'preact'
-import {  getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo } from '../tools/elementFinder'
+import {  getForm, getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo } from '../tools/elementFinder'
 import Controlbar from '../components/controlbar'
 import Footer from '../components/footer'
 import { getConfig, Config } from '../tools/configManager'
-import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
+import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getAccessionNumbersByOrganismAndGene, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
 import createInsertionRoot from '../tools/createInsertionRoot'
 import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer , compilePrompt_primer_designer_education, } from '../tools/promptOrganizer'
 let isProcessing = false
@@ -39,9 +39,8 @@ export async function onPCR_Designer_Declare() {
       textArea.value = query;
       const inputEvent = new Event("input", { bubbles: true });
       textArea.dispatchEvent(inputEvent);
-
-          submitButton.disabled = false;
-          submitButton.click();
+      submitButton.disabled = false;
+      submitButton.click();
   } 
  }
 
@@ -55,41 +54,38 @@ export async function onPCR_Designer_Declare() {
   textArea = getTextArea();
   submitButton = getSubmitButton();
   
-  //await handleSubmit(query)
+  await handleSubmit(query)
 
   if (textArea && submitButton) {
-
       textArea.value = query;
       textArea.style.backgroundColor="light blue"
       const inputEvent = new Event("input", { bubbles: true });
       textArea.dispatchEvent(inputEvent);
-
-          submitButton.disabled = false;
-          submitButton.click();
-
+      submitButton.disabled = false;
+      submitButton.click();
   } 
  } 
- export async function onPCR_Designer_Declare_EducationUCSD() {
+//  export async function onPCR_Designer_Declare_EducationUCSD() {
 
-  const userConfig = await getConfig();
-  var query = (await compilePrompt_primer_designer_education()).toString();
-  textArea = getTextArea();
-  submitButton = getSubmitButton();
+//   const userConfig = await getConfig();
+//   var query = (await compilePrompt_primer_designer_education()).toString();
+//   textArea = getTextArea();
+//   submitButton = getSubmitButton();
   
-  //await handleSubmit(query)
+//   //await handleSubmit(query)
 
-  if (textArea && submitButton) {
+//   if (textArea && submitButton) {
 
-      textArea.value = query;
-      textArea.style.backgroundColor="light blue"
-      const inputEvent = new Event("input", { bubbles: true });
-      textArea.dispatchEvent(inputEvent);
+//       textArea.value = query;
+//       textArea.style.backgroundColor="light blue"
+//       const inputEvent = new Event("input", { bubbles: true });
+//       textArea.dispatchEvent(inputEvent);
 
-          submitButton.disabled = false;
-          submitButton.click();
+//           submitButton.disabled = false;
+//           submitButton.click();
 
-  } 
- } 
+//   } 
+//  } 
 
 //main.3 
 //  export async function onPCR_Designer_Declare_Education_Element_Conversation(query) {
@@ -171,6 +167,7 @@ async function renderControlbar() {
 
 // take the query from chatGPT textarea and return a download primer file 
 //main.5
+
 async function processQuery_primer(query: string | undefined , userConfig: Config) {
 
    console.log("in processQuery_primer, query "+query)
@@ -183,15 +180,19 @@ async function processQuery_primer(query: string | undefined , userConfig: Confi
             query:query ||"",
             userConfig
     }
+    accession_search_results = await getAccessionNumbersByOrganismAndGene(searchRequest, userConfig);
 
-    accession_search_results = await accessionSearch(searchRequest, userConfig);
+    accession_search_results.forEach(result => {
+      console.log(result.body); // Access the 'body' attribute
+  });
+    //accession_search_results = await accessionSearch(searchRequest, userConfig);
+    //alert("accession url "+accession_search_results[0].url);
     console.log("accessionSearch result in processQuery_primer, number of results :"+accession_search_results[0].url)
     if(accession_search_results.length > 0 || accession_search_results[0].url!="")
     {
-            console.log("accession_search_results.length "+accession_search_results.length)
-            console.log("accession_search_results body   "+accession_search_results[0].body)
+            console.log("accession_search_results.length "+accession_search_results.length);
+            console.log("accession_search_results body   "+accession_search_results[0].body);
             primer_design_link = await submitPrimerBLAST_link_return(accession_search_results[0].body);
-            
             console.log("in processQuery_primer, primer_design_link :"+primer_design_link);
             if(primer_design_link == "None" )
             {
@@ -200,9 +201,9 @@ async function processQuery_primer(query: string | undefined , userConfig: Confi
     }
     else
     {
-      alert("Zero accession number")
-      primer_design_link="Zero_accessionSearch"
-      console.log("accessionSearch returns no result as indicated on carring out processQuery_primer function")
+      alert("Zero accession number");
+      primer_design_link="Zero_accessionSearch";
+      console.log("accessionSearch returns no result as indicated on carring out processQuery_primer function");
     }
     
     return [accession_search_results[0].body, primer_design_link]
@@ -218,16 +219,24 @@ async function upDateInterface() {
 
     if (updatingInterface)  return  
 
-        updatingInterface = true
+        updatingInterface = true;
+       
+        const textArea = getTextArea();
+        //const textArea_t = getTextArea();
+        //  textArea = textArea_t.cloneNode(false);
+        // textArea_t.parentNode.appendChild(textArea);
+        // textArea_t.remove();
 
-        textArea = getTextArea()
-
-        submitButton = getSubmitButton()
+         submitButton = getSubmitButton();
+        // const submitButton_t = getSubmitButton();
+        // const submitButton = submitButton_t.cloneNode(false);
+        // submitButton_t.parentNode.appendChild(submitButton);
+        // submitButton_t.remove();
 
             //@@@@@ medline search @@@@@@@@@
-            controlbar = getChatbioControlbar()
+            controlbar = getChatbioControlbar();
             if (!textArea) {
-                controlbar?.remove()
+                controlbar?.remove();
                 return
             }
 
@@ -236,22 +245,23 @@ async function upDateInterface() {
     if (window.location.href.startsWith("https://chatgpt.com/"))
     {
       await renderControlbar();
+      injectProcessingMessage();
+
     }
 
+    submitButton?.addEventListener("click", onSubmit, { capture: true });
 
-
-
-    submitButton?.addEventListener("click", onSubmit)
-
-    textArea?.addEventListener("keydown", onSubmit)
-    
+    textArea?.addEventListener("keydown", onSubmit, { capture: true });
+  
     updatingInterface = false
     
 //elijia note
 // let textArea=document.querySelector('textarea')
 if(textArea)
    {
-     textArea.style.backgroundColor="lightblue"
+     textArea.style.backgroundColor="lightblue";
+     //textArea.value="run a test";
+
     //await renderJiabutton()
     // Eli noted
     // const main = () => {
@@ -318,14 +328,14 @@ function observeMutations(targetNode: HTMLElement)
              let accession_number = "";
             if ( Array.from(targetElement.classList).join("_").toString()=="markdown_prose_w-full_break-words_dark:prose-invert_light"){
              // console.log("parse string with Mutation Observer "+parsedOrg+" "+parsedGene);
-              
+             showProcessingMessage();
               try {
                 const userConfig = await getConfig();
               //   for (const [key, value] of Object.entries(userConfig)) {
               //     console.log(`Key: ${key}, Value: ${value}`);
               // }
-              
-                [accession_number, primer_design_link] =await processQuery_primer(parsedOrg+" "+parsedGene, userConfig);
+               //
+                [accession_number, primer_design_link] =await processQuery_primer(parsedGene+"[Gene] AND "+parsedOrg+"[Organism]", userConfig);
                 console.log("primer_design_link in Mutation Observer "+primer_design_link)
                 let compiledPrompt = ""
                 //"result-streaming markdown prose w-full break-words dark:prose-invert light"
@@ -354,19 +364,21 @@ function observeMutations(targetNode: HTMLElement)
 
                 if (primer_design_link !== undefined) {
                       link.href=primer_design_link;
-                      link.textContent = compiledPrompt;
+                      link.textContent = `This organism: ${parsedOrg} and gene: ${parsedGene} are used in the primer design.; The NCBI accession number : ${accession_number} is used for the target sequence. `+compiledPrompt;
                       targetElement.appendChild(link);
                 } else {
                    // Handle the case where primer_design_link is undefined
                    targetElement.textContent="Sorry, I could not find any qualified PCR primers design with the criteria that you provided at this time";
                     console.error("The primer_design_link is undefined.");
                 }
-
+                 
               } catch (error) {
                 if (error instanceof Error) {
                   //showErrorMessage(error);
                 }
-              }
+              }finally {
+                hideProcessingMessage();
+            }
             }
           }
 
@@ -420,131 +432,134 @@ function observeMutations(targetNode: HTMLElement)
 //@@@@@@@@ ABOVE Everything from Here Main Entrance of Extension ABOVE  @@@@@@
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ 
 
-  async function onSubmit(event: MouseEvent | KeyboardEvent) {
-    
 
+
+
+async function handleSubmit(query) {
+  if (!textArea) return;
+
+  const userConfig = await getConfig();
+  //alert(userConfig.webAccess + " handleSubmit " + userConfig.education_mode);
+
+  if (userConfig.webAccess == 2 && !userConfig.education_mode) {
+      textArea.value = query;
+      pressEnter();
+  } else {
+      try {
+          let results;
+          let compiledPrompt = "";
+          
+          if (userConfig.webAccess == 3 && !userConfig.education_mode) {
+              results = await processQuery_litvar(query, userConfig);
+              compiledPrompt = await varCompilePrompt(results, query, userConfig.education, userConfig.language);
+          } else if (userConfig.webAccess == 1 && !userConfig.education_mode) {
+              results = await processQuery_medline(query, userConfig);
+              compiledPrompt = await pubMedCompilePrompt(results, query, userConfig.education, userConfig.language);
+          }
+
+          if (!userConfig.education_mode) {
+              textArea.value = compiledPrompt;
+          } else {
+              textArea.value = query;
+          }
+          pressEnter();
+      } catch (error) {
+          if (error instanceof Error) {
+              console.error(error);
+          }
+      }
+  }
+}
+
+  async function onSubmit(event) {
+
+    
     const isKeyEvent = event instanceof KeyboardEvent
-    console.log(`Event detected: type=${event.type}, key=${isKeyEvent ? event.key : 'N/A'}, shiftKey=${isKeyEvent ? event.shiftKey : 'N/A'}, isComposing=${isKeyEvent ? event.isComposing : 'N/A'}`);
-    if (!textArea) return
-  
-    if (isKeyEvent && event.shiftKey && event.key === 'Enter') return
-  
-    if (isKeyEvent && event.key === 'Enter' && event.isComposing) return
-
     
-    if (!isProcessing && (event.type === "click" || (isKeyEvent && event.key === 'Enter'))) {
-      
+    if (!textArea) return
+
+    if (isKeyEvent && event.shiftKey && event.key === 'Enter') return
+
+    if (isKeyEvent && event.key === 'Enter' && event.isComposing) return
+    if (isKeyEvent && event.key === 'Enter')
+    {
+      event.preventDefault();
+      event.stopPropagation();
+      console.log('blocking');
+    }
+
+    if (!isProcessing && (event.type === "click" || (isKeyEvent && event.key === 'Enter')))
+       {
+
+        console.log(`Event detected: !isProcessing ${!isProcessing},type=${event.type}, key=${isKeyEvent ? event.key : 'N/A'}, shiftKey=${isKeyEvent ? event.shiftKey : 'N/A'}, isComposing=${isKeyEvent ? event.isComposing : 'N/A'}`);
+
+
+        const query = textArea?.value.trim();
+        console.log(query);
         event.preventDefault();
         event.stopPropagation();
-        const query = textArea?.value.trim()
-  
+
+
         if (!query) return
 
         isProcessing = true
-        //textArea.style.background = "#F9EE01"
-        textArea.value=''
-  
-        textArea.innerHTML=''
         textArea.readOnly=true
+        const userConfig = await getConfig()
+        //alert(userConfig.webAccess+"handleSubmit "+userConfig.education_mode)
         await handleSubmit(query)
         textArea.readOnly=false
-        //textArea.style.background = "#FF5733"
         isProcessing = false
     }
   }
   
   
-  
-  async function handleSubmit(query: string) {
-  
-    if (!textArea) return
-  
-    const userConfig = await getConfig()
-  
-    alert("handleSubmit "+userConfig.education_mode)
-  
-    if (userConfig.webAccess == 2  &&  !userConfig.education_mode) {
-  
-        textArea.value = query
-        pressEnter()
-        console.log("in handleSubmit: userConfig.webAccess: "+userConfig.webAccess +" and the query is: "+query)
-    }
-    else{
-         // alert(userConfig.education_mode)
-      try {
-          let results: PubMedSearchResult[] | undefined
-          let compiledPrompt: string = ""
-          if(userConfig.webAccess == 3 &&  !userConfig.education_mode)
-          {
-             results = await processQuery_litvar(query, userConfig)
-             for (const result of results) {
-              // Access properties of each result
-              console.log("Title:", result.title);
-              ///console.log("Body:", result.body);
-              console.log("URL:", result.url);
-              console.log("--------");
-            }
-             compiledPrompt = await varCompilePrompt(results,query, userConfig.education, userConfig.language)
-          }
-           if(userConfig.webAccess == 1  &&  !userConfig.education_mode)
-          {
-             results = await processQuery_medline(query, userConfig)
-             //alert(" number of public medline search results "+results.length)
-             compiledPrompt = await pubMedCompilePrompt(results,query, userConfig.education, userConfig.language)
-          }
-  
-          if(!userConfig.education_mode)
-          {
-              console.log("in handleSubmit, "+results?.toString());
-          
-              textArea.value = compiledPrompt;
-              
-              console.log("in handleSubmit, prior to pressEnter");
-  
-          }else{
-            textArea.value =  query;
-
-          }
-          // toggle switch status: alert(userConfig.education_mode)
-  
-    
-          pressEnter()
-        
-  
-    } catch (error) {
-        if (error instanceof Error) {
-  
-            //showErrorMessage(error)
-  
-        }
-    }
-  
-    }
-  }
-  
   function pressEnter() {
-  
-    console.log("in pressEnter, pressEnter is triggerred")
-    textArea = getTextArea()
-    submitButton = getSubmitButton()
-    if (!textArea)
-    {
-        console.log("in pressEnter,textarea is not captured")
-        textArea = getTextArea()
-    }
-    if (textArea && submitButton)
-    {
+    console.log("in pressEnter, pressEnter is triggered");
 
-        console.log("in pressEnter, textarea is captured")
-        alert(textArea.value)
-        const inputEvent = new Event("input", { bubbles: true });
-        textArea.dispatchEvent(inputEvent);
-        submitButton.click();
-        //textArea.value = ''
-        console.log("in pressEnter, the textarea shows :"+textArea.value);
+    // Assuming these functions correctly return the textarea and button elements
+    textArea = getTextArea();
+    submitButton = getSubmitButton();
+    
+    if (!textArea) {
+        console.log("in pressEnter, textarea is not captured");
+        return;
     }
-  
+
+    if (!submitButton) {
+        console.log("in pressEnter, submit button is not captured");
+        return;
+    }
+
+    console.log("in pressEnter, textarea and submit button are captured");
+
+    // Simulate typing in the textarea
+    
+    
+    // Create and dispatch an input event
+    const inputEvent = new Event("input", { bubbles: true });
+    textArea.dispatchEvent(inputEvent);
+
+    // If you want to simulate a form submission, ensure the button is enabled
+    submitButton.disabled = false;
+    if (!textArea) {
+      console.log("TextArea not found.");
+      return;
   }
+  if (!submitButton) {
+      console.log("Submit Button not found.");
+      return;
+  }
+  if (!submitButton.disabled) {
+      console.log("Submit Button is disabled.");
+  }
+  console.log(textArea.value);
+    // Simulate a click event on the submit button
+    submitButton.click();
+
+    // Clear the textarea value
+    textArea.value = '';
+    console.log("in pressEnter, the textarea shows: " + textArea.value);
+}
 
 
 async function processQuery_medline(query: string|undefined, userConfig: Config) {
@@ -668,11 +683,7 @@ function handleMouseOver(event: MouseEvent) {
     }
     
   }
-  // if (target.tagName.toLowerCase() === 'th')
-  // {
-  //   addHoverEffect(target);
-  // }
-  
+
 
 }
 
@@ -708,7 +719,7 @@ function enableMouseOverDetection() {
 
 
 // Check the current page URL to set the initial state
-if (window.location.href.includes('https://genome.ucsc.edu/cgi-bin/hgPcr') || window.location.href.includes('https://www.ncbi.nlm.nih.gov/tools/primer-blast/' )) {
+if ( window.location.href.includes('https://www.ncbi.nlm.nih.gov/tools/primer-blast/' )) {
   enableMouseOverDetection();
 }
 
@@ -782,46 +793,106 @@ chrome.storage.onChanged.addListener((changes, namespace) => {
 });
 })
 const color_map= [
-  {"index": 1, "name": "getURL", "id": "getURL", "color": "#FF5733"},
-  {"index": 2, "name": "resetlink", "id": "resetlink", "color": "#33FF57"},
-  {"index": 3, "name": "INPUT_SEQUENCE", "id": "seq", "color": "#5733FF"},
-  {"index": 4, "name": "PRIMER5_START", "id": "PRIMER5_START", "color": "#FF33A1"},
-  {"index": 5, "name": "PRIMER5_END", "id": "PRIMER5_END", "color": "#33FFF7"},
-  {"index": 6, "name": "PRIMER3_START", "id": "PRIMER3_START", "color": "#A133FF"},
-  {"index": 7, "name": "PRIMER3_END", "id": "PRIMER3_END", "color": "#FF8F33"},
-  {"index": 8, "name": "SEQFILE", "id": "upl", "color": "#33FF8F"},
-  {"index": 9, "name": "EXCLUDE_XM_QUERY", "id": "EXCLUDE_XM_QUERY", "color": "#8F33FF"},
-  {"index": 10, "name": "PRIMER_LEFT_INPUT", "id": "PRIMER_LEFT_INPUT", "color": "#FF3333"},
-  {"index": 11, "name": "PRIMER_RIGHT_INPUT", "id": "PRIMER_RIGHT_INPUT", "color": "#33FF33"},
-  {"index": 12, "name": "PRIMER_PRODUCT_MIN", "id": "PRIMER_PRODUCT_MIN", "color": "#3333FF"},
-  {"index": 13, "name": "PRIMER_PRODUCT_MAX", "id": "PRIMER_PRODUCT_MAX", "color": "#FF33FF"},
-  {"index": 14, "name": "PRIMER_NUM_RETURN", "id": "PRIMER_NUM_RETURN", "color": "#33FFFF"},
-  {"index": 15, "name": "PRIMER_OPT_TM", "id": "PRIMER_OPT_TM", "color": "#A1FF33"},
-  {"index": 16, "name": "PRIMER_MAX_TM", "id": "PRIMER_MAX_TM", "color": "#FF8FFF"},
-  {"index": 17, "name": "PRIMER_MAX_DIFF_TM", "id": "PRIMER_MAX_DIFF_TM", "color": "#FF8F8F"},
-  {"index": 18, "name": "PRIMER_ON_SPLICE_SITE", "id": "PRIMER_ON_SPLICE_SITE", "color": "#8FFF8F"},
-  {"index": 19, "name": "SPLICE_SITE_OVERLAP_5END", "id": "SPLICE_SITE_OVERLAP_5END", "color": "#8F8FFF"},
-  {"index": 20, "name": "SPLICE_SITE_OVERLAP_3END", "id": "SPLICE_SITE_OVERLAP_3END", "color": "#FF8FA1"},
-  {"index": 21, "name": "SPLICE_SITE_OVERLAP_3END_MAX", "id": "SPLICE_SITE_OVERLAP_3END_MAX", "color": "#8FFFF7"},
-  {"index": 22, "name": "MIN_INTRON_SIZE", "id": "MIN_INTRON_SIZE", "color": "#A18FFF"},
-  {"index": 23, "name": "MAX_INTRON_SIZE", "id": "MAX_INTRON_SIZE", "color": "#FF8F57"},
-  {"index": 24, "name": "SEARCH_SPECIFIC_PRIMER", "id": "SEARCH_SPECIFIC_PRIMER", "color": "#8FFF57"},
-  {"index": 25, "name": "SEARCHMODE", "id": "SEARCHMODE", "color": "#5733A1"},
-  {"index": 26, "name": "PRIMER_SPECIFICITY_DATABASE", "id": "PRIMER_SPECIFICITY_DATABASE", "color": "#A1FF8F"},
-  {"index": 27, "name": "EXCLUDE_XM", "id": "EXCLUDE_XM", "color": "#FF5733"},
-  {"index": 28, "name": "EXCLUDE_ENV", "id": "EXCLUDE_ENV", "color": "#33A1FF"},
-  {"index": 29, "name": "ORGANISM", "id": "ORGANISM", "color": "#FFA1FF"},
-  {"index": 30, "name": "ENTREZ_QUERY", "id": "ENTREZ_QUERY", "color": "#A1FFA1"},
-  {"index": 31, "name": "TOTAL_PRIMER_SPECIFICITY_MISMATCH", "id": "PRIMER_SPECIFICITY_MISMATCH", "color": "#8F5733"},
-  {"index": 32, "name": "PRIMER_3END_SPECIFICITY_MISMATCH", "id": "PRIMER_3END_SPECIFICITY_MISMATCH", "color": "#57A1FF"},
-  {"index": 33, "name": "MISMATCH_REGION_LENGTH", "id": "MISMATCH_REGION_LENGTH", "color": "#A1FF57"},
-  {"index": 34, "name": "TOTAL_MISMATCH_IGNORE", "id": "TOTAL_MISMATCH_IGNORE", "color": "#5733FF"},
-  {"index": 35, "name": "MAX_TARGET_SIZE", "id": "MAX_TARGET_SIZE", "color": "#A157FF"},
-  {"index": 36, "name": "NEWWIN", "id": "nw1", "color": "#A1A1FF"},
-  {"index": 37, "name": "SHOW_SVIEWER", "id": "show_sviewer1", "color": "#33A157"},
-  {"index": 38, "name": "HITSIZE", "id": "HITSIZE", "color": "#FFA157"},
-  {"index": 39, "name": "EVALUE", "id": "EVALUE", "color": "#A1FF33"},
-  {"index": 40, "name": "WORD_SIZE", "id": "WORD_SIZE", "color": "#FF5733"}
+  { index:1, name:"N/A", id:"OneTargTab", color:"#010203"},
+{ index:2, name:"N/A", id:"GroupTagrTab", color:"#020406"},
+{ index:3, name:"SEQFILE", id:"upl", color:"#030609"},
+{ index:4, name:"PRIMER5_START", id:"PRIMER5_START", color:"#04080C"},
+{ index:5, name:"PRIMER5_END", id:"PRIMER5_END", color:"#050A0F"},
+{ index:6, name:"PRIMER3_START", id:"PRIMER3_START", color:"#060C12"},
+{ index:7, name:"PRIMER3_END", id:"PRIMER3_END", color:"#070E15"},
+{ index:8, name:"PRIMER_LEFT_INPUT", id:"PRIMER_LEFT_INPUT", color:"#081018"},
+{ index:9, name:"PRIMER_RIGHT_INPUT", id:"PRIMER_RIGHT_INPUT", color:"#09121B"},
+{ index:10, name:"PRIMER_PRODUCT_MIN", id:"PRIMER_PRODUCT_MIN", color:"#0A141E"},
+{ index:11, name:"PRIMER_PRODUCT_MAX", id:"PRIMER_PRODUCT_MAX", color:"#0B1621"},
+{ index:12, name:"PRIMER_NUM_RETURN", id:"PRIMER_NUM_RETURN", color:"#0C1824"},
+{ index:13, name:"PRIMER_MIN_TM", id:"PRIMER_MIN_TM", color:"#0D1A27"},
+{ index:14, name:"PRIMER_OPT_TM", id:"PRIMER_OPT_TM", color:"#0E1C2A"},
+{ index:15, name:"PRIMER_MAX_TM", id:"PRIMER_MAX_TM", color:"#0F1E2D"},
+{ index:16, name:"PRIMER_MAX_DIFF_TM", id:"PRIMER_MAX_DIFF_TM", color:"#102030"},
+{ index:17, name:"SPLICE_SITE_OVERLAP_5END", id:"SPLICE_SITE_OVERLAP_5END", color:"#112233"},
+{ index:18, name:"SPLICE_SITE_OVERLAP_3END", id:"SPLICE_SITE_OVERLAP_3END", color:"#122436"},
+{ index:19, name:"SPLICE_SITE_OVERLAP_3END_MAX", id:"SPLICE_SITE_OVERLAP_3END_MAX", color:"#132639"},
+{ index:20, name:"SPAN_INTRON", id:"SPAN_INTRON", color:"#14283C"},
+{ index:21, name:"MIN_INTRON_SIZE", id:"MIN_INTRON_SIZE", color:"#152A3F"},
+{ index:22, name:"MAX_INTRON_SIZE", id:"MAX_INTRON_SIZE", color:"#162C42"},
+{ index:23, name:"SEARCH_SPECIFIC_PRIMER", id:"SEARCH_SPECIFIC_PRIMER", color:"#172E45"},
+{ index:24, name:"CUSTOMSEQFILE", id:"N/A", color:"#183048"},
+{ index:25, name:"N/A", id:"primerSpecDBID", color:"#19324B"},
+{ index:26, name:"EXCLUDE_XM", id:"EXCLUDE_XM", color:"#1A344E"},
+{ index:27, name:"EXCLUDE_ENV", id:"EXCLUDE_ENV", color:"#1B3651"},
+{ index:28, name:"ORGANISM", id:"ORGANISM", color:"#1C3854"},
+{ index:29, name:"N/A", id:"AddOrg", color:"#1D3A57"},
+{ index:30, name:"ALLOW_NO_ORGANISM", id:"ALLOW_NO_ORGANISM", color:"#1E3C5A"},
+{ index:31, name:"N/A", id:"numOrg", color:"#1F3E5D"},
+{ index:32, name:"ORG_DBS", id:"orgDbs", color:"#204060"},
+{ index:33, name:"slctOrg", id:"slctOrg", color:"#214263"},
+{ index:34, name:"ENTREZ_QUERY", id:"ENTREZ_QUERY", color:"#224466"},
+{ index:35, name:"MAX_TARGET_SIZE", id:"MAX_TARGET_SIZE", color:"#234669"},
+{ index:36, name:"ALLOW_TRANSCRIPT_VARIANTS", id:"ALLOW_TRANSCRIPT_VARIANTS", color:"#24486C"},
+{ index:37, name:"N/A", id:"N/A", color:"#254A6F"},
+{ index:38, name:"NEWWIN", id:"nw1", color:"#264C72"},
+{ index:39, name:"SHOW_SVIEWER", id:"show_sviewer1", color:"#274E75"},
+{ index:40, name:"UNGAPPED_BLAST", id:"UNGAPPED_BLAST", color:"#285078"},
+{ index:41, name:"NUM_TARGETS", id:"NUM_TARGETS", color:"#29527B"},
+{ index:42, name:"NUM_TARGETS_WITH_PRIMERS", id:"NUM_TARGETS_WITH_PRIMERS", color:"#2A547E"},
+{ index:43, name:"MAX_TARGET_PER_TEMPLATE", id:"MAX_TARGET_PER_TEMPLATE", color:"#2B5681"},
+{ index:44, name:"PRODUCT_MIN_TM", id:"PRODUCT_MIN_TM", color:"#2C5884"},
+{ index:45, name:"PRODUCT_OPT_TM", id:"PRODUCT_OPT_TM", color:"#2D5A87"},
+{ index:46, name:"PRODUCT_MAX_TM", id:"PRODUCT_MAX_TM", color:"#2E5C8A"},
+{ index:47, name:"PRIMER_MIN_SIZE", id:"PRIMER_MIN_SIZE", color:"#2F5E8D"},
+{ index:48, name:"PRIMER_OPT_SIZE", id:"PRIMER_OPT_SIZE", color:"#306090"},
+{ index:49, name:"PRIMER_MAX_SIZE", id:"PRIMER_MAX_SIZE", color:"#316293"},
+{ index:50, name:"PRIMER_MIN_GC", id:"PRIMER_MIN_GC", color:"#326496"},
+{ index:51, name:"PRIMER_MAX_GC", id:"PRIMER_MAX_GC", color:"#336699"},
+{ index:52, name:"GC_CLAMP", id:"GC_CLAMP", color:"#34689C"},
+{ index:53, name:"POLYX", id:"POLYX", color:"#356A9F"},
+{ index:54, name:"PRIMER_MAX_END_STABILITY", id:"PRIMER_MAX_END_STABILITY", color:"#366CA2"},
+{ index:55, name:"PRIMER_MAX_END_GC", id:"PRIMER_MAX_END_GC", color:"#376EA5"},
+{ index:56, name:"TH_OLOGO_ALIGNMENT", id:"TH_OLOGO_ALIGNMENT", color:"#3870A8"},
+{ index:57, name:"TH_TEMPLATE_ALIGNMENT", id:"TH_TEMPLATE_ALIGNMENT", color:"#3972AB"},
+{ index:58, name:"PRIMER_MAX_TEMPLATE_MISPRIMING_TH", id:"PRIMER_MAX_TEMPLATE_MISPRIMING_TH", color:"#3A74AE"},
+{ index:59, name:"PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING_TH", id:"PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING_TH", color:"#3B76B1"},
+{ index:60, name:"PRIMER_MAX_SELF_ANY_TH", id:"PRIMER_MAX_SELF_ANY_TH", color:"#3C78B4"},
+{ index:61, name:"PRIMER_MAX_SELF_END_TH", id:"PRIMER_MAX_SELF_END_TH", color:"#3D7AB7"},
+{ index:62, name:"PRIMER_PAIR_MAX_COMPL_ANY_TH", id:"PRIMER_PAIR_MAX_COMPL_ANY_TH", color:"#3E7CBA"},
+{ index:63, name:"PRIMER_PAIR_MAX_COMPL_END_TH", id:"PRIMER_PAIR_MAX_COMPL_END_TH", color:"#3F7EBD"},
+{ index:64, name:"PRIMER_MAX_HAIRPIN_TH", id:"PRIMER_MAX_HAIRPIN_TH", color:"#4080C0"},
+{ index:65, name:"PRIMER_MAX_TEMPLATE_MISPRIMING", id:"PRIMER_MAX_TEMPLATE_MISPRIMING", color:"#4182C3"},
+{ index:66, name:"PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING", id:"PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING", color:"#4284C6"},
+{ index:67, name:"SELF_ANY", id:"SELF_ANY", color:"#4386C9"},
+{ index:68, name:"SELF_END", id:"SELF_END", color:"#4488CC"},
+{ index:69, name:"PRIMER_PAIR_MAX_COMPL_ANY", id:"PRIMER_PAIR_MAX_COMPL_ANY", color:"#458ACF"},
+{ index:70, name:"PRIMER_PAIR_MAX_COMPL_END", id:"PRIMER_PAIR_MAX_COMPL_END", color:"#468CD2"},
+{ index:71, name:"EXCLUDED_REGIONS", id:"EXCLUDED_REGIONS", color:"#478ED5"},
+{ index:72, name:"OVERLAP", id:"OVERLAP", color:"#4890D8"},
+{ index:73, name:"OVERLAP_5END", id:"OVERLAP_5END", color:"#4992DB"},
+{ index:74, name:"OVERLAP_3END", id:"OVERLAP_3END", color:"#4A94DE"},
+{ index:75, name:"MONO_CATIONS", id:"MONO_CATIONS", color:"#4B96E1"},
+{ index:76, name:"DIVA_CATIONS", id:"DIVA_CATIONS", color:"#4C98E4"},
+{ index:77, name:"CON_DNTPS", id:"CON_DNTPS", color:"#4D9AE7"},
+{ index:78, name:"CON_ANEAL_OLIGO", id:"CON_ANEAL_OLIGO", color:"#4E9CEA"},
+{ index:79, name:"NO_SNP", id:"NO_SNP", color:"#4F9EED"},
+{ index:80, name:"LOW_COMPLEXITY_FILTER", id:"LOW_COMPLEXITY_FILTER", color:"#50A0F0"},
+{ index:81, name:"PICK_HYB_PROBE", id:"PICK_HYB_PROBE", color:"#51A2F3"},
+{ index:82, name:"PRIMER_INTERNAL_OLIGO_MIN_SIZE", id:"PRIMER_INTERNAL_OLIGO_MIN_SIZE", color:"#52A4F6"},
+{ index:83, name:"PRIMER_INTERNAL_OLIGO_OPT_SIZE", id:"PRIMER_INTERNAL_OLIGO_OPT_SIZE", color:"#53A6F9"},
+{ index:84, name:"PRIMER_INTERNAL_OLIGO_MAX_SIZE", id:"PRIMER_INTERNAL_OLIGO_MAX_SIZE", color:"#54A8FC"},
+{ index:85, name:"PRIMER_INTERNAL_OLIGO_MIN_TM", id:"PRIMER_INTERNAL_OLIGO_MIN_TM", color:"#55AAFF"},
+{ index:86, name:"PRIMER_INTERNAL_OLIGO_OPT_TM", id:"PRIMER_INTERNAL_OLIGO_OPT_TM", color:"#56AC02"},
+{ index:87, name:"PRIMER_INTERNAL_OLIGO_MAX_TM", id:"PRIMER_INTERNAL_OLIGO_MAX_TM", color:"#57AE05"},
+{ index:88, name:"PRIMER_INTERNAL_OLIGO_MIN_GC", id:"PRIMER_INTERNAL_OLIGO_MIN_GC", color:"#58B008"},
+{ index:89, name:"PRIMER_INTERNAL_OLIGO_OPT_GC_PERCENT", id:"PRIMER_INTERNAL_OLIGO_OPT_GC_PERCENT", color:"#59B20B"},
+{ index:90, name:"PRIMER_INTERNAL_OLIGO_MAX_GC", id:"PRIMER_INTERNAL_OLIGO_MAX_GC", color:"#5AB40E"},
+{ index:91, name:"N/A", id:"N/A", color:"#5BB611"},
+{ index:92, name:"NEWWIN", id:"nw2", color:"#5CB814"},
+{ index:93, name:"SHOW_SVIEWER", id:"show_sviewer2", color:"#5DBA17"},
+{ index:94, name:"LINK_LOC", id:"LINK_LOC", color:"#5EBC1A"},
+{ index:95, name:"N/A", id:"show_sviewer_input", color:"#5FBE1D"},
+{ index:96, name:"SVIEWER_DATA_KEY", id:"SVIEWER_DATA_KEY", color:"#60C020"},
+{ index:97, name:"CMD", id:"cmd", color:"#61C223"},
+{ index:98, name:"NUM_DIFFS", id:"NUM_DIFFS", color:"#62C426"},
+{ index:99, name:"NUM_OPTS_DIFFS", id:"NUM_OPTS_DIFFS", color:"#63C629"},
+{ index:100, name:"N/A", id:"primerBlastSpec", color:"#64C82C"}
 ]
 
 function getColorInfo(inputList) {
@@ -848,3 +919,40 @@ function removeColorBorders() {
       }
   });
 }
+//====================makup processing message
+// Function to inject processing message into the page
+function injectProcessingMessage() {
+  const processingMessage = document.createElement('div');
+  processingMessage.id = 'processingMessage';
+  processingMessage.style.position = 'fixed';
+  processingMessage.style.top = '50%';
+  processingMessage.style.left = '50%';
+  processingMessage.style.transform = 'translate(-50%, -50%)';
+  processingMessage.style.backgroundColor = 'rgba(0,0,0,0.8)';
+  processingMessage.style.color = 'white';
+  processingMessage.style.padding = '10px';
+  processingMessage.style.borderRadius = '5px';
+  processingMessage.style.zIndex = '10000'; // Ensure it is on top
+  processingMessage.style.display = 'none'; // Hidden by default
+  processingMessage.textContent = 'Processing, please wait...';
+  document.body.appendChild(processingMessage);
+}
+
+// Function to show the processing message
+function showProcessingMessage() {
+  const processingMessage = document.getElementById('processingMessage');
+  if (processingMessage) {
+      processingMessage.style.display = 'block';
+  }
+}
+
+// Function to hide the processing message
+function hideProcessingMessage() {
+  const processingMessage = document.getElementById('processingMessage');
+  if (processingMessage) {
+      processingMessage.style.display = 'none';
+  }
+}
+
+// Inject processing message on script load
+injectProcessingMessage();

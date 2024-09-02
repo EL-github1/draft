@@ -180,8 +180,11 @@ function sini(initialMessages) {
     addEventListenersToButtons(contentParagraph);
     // message.Divstyle.width = "auto";
     // message.style.margin = "auto";
-    messageLog.appendChild(messageDiv);
-    messageLog.scrollTop = messageLog.scrollHeight;
+    if(n!=0){
+      messageLog.appendChild(messageDiv);
+      messageLog.scrollTop = messageLog.scrollHeight;
+    }
+
     n++;
   };
 }

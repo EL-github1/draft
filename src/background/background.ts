@@ -15,14 +15,14 @@ function launchChatGPTWebpage() {
 }
 
 //
-chrome.runtime.onInstalled.addListener(() => {
-  chrome.contextMenus.create({
-    id: 'openSidePanel',
-    title: 'Open side panel',
-    contexts: ['all'],
-    documentUrlPatterns: ["https://www.ncbi.nlm.nih.gov/tools/primer-blast/"]
-  });
-});
+// chrome.runtime.onInstalled.addListener(() => {
+//   chrome.contextMenus.create({
+//     id: 'openSidePanel',
+//     title: 'Open side panel',
+//     contexts: ['all'],
+//     documentUrlPatterns: ["https://www.ncbi.nlm.nih.gov/tools/primer-blast/"]
+//   });
+// });
 
 
 
