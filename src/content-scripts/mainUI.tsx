@@ -181,7 +181,7 @@ async function processQuery_primer(query: string | undefined , userConfig: Confi
             userConfig
     }
     accession_search_results = await getAccessionNumbersByOrganismAndGene(searchRequest, userConfig);
-
+    if(accession_search_results.length==0) return ["Null", "Zero_accessionSearch"];
     accession_search_results.forEach(result => {
       console.log(result.body); // Access the 'body' attribute
   });
@@ -198,15 +198,17 @@ async function processQuery_primer(query: string | undefined , userConfig: Confi
             {
               alert("primer design link is null")
             }
+            return [accession_search_results[0].body, primer_design_link]
     }
     else
     {
       alert("Zero accession number");
       primer_design_link="Zero_accessionSearch";
       console.log("accessionSearch returns no result as indicated on carring out processQuery_primer function");
+      return ["Null", "Zero_accessionSearch"]
     }
     
-    return [accession_search_results[0].body, primer_design_link]
+   
 }
 
 
@@ -345,7 +347,7 @@ function observeMutations(targetNode: HTMLElement)
                 }
                 else if(primer_design_link =="Zero_accessionSearch" || primer_design_link.replace(/^\s+|\s+$/g, '') ==""){
                   //alert("accession Search return no accession: "+ primer_design_link)
-                  compiledPrompt =" Sorry, given the gene and organism, within a reasonable range of DNA template can not be found! "
+                  compiledPrompt =" Sorry, given the gene and organism, within a reasonable range of DNA template size, the corresponding accession number can not be found in NCBI database. Please try a different query to have a different gene or specise!"
                 }
                 else
                 {
