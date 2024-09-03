@@ -61,7 +61,7 @@ export async function getAccessionNumbersByOrganismAndGene({ query, userConfig }
    // const [gene, organism] = query.split(',');
 
     // Default page size
-    const pageSize = numberGene || 10;
+    const pageSize = numberGene || 1;
 
     try {
         // Construct the search term with organism and gene
@@ -69,11 +69,13 @@ export async function getAccessionNumbersByOrganismAndGene({ query, userConfig }
         const searchTerm = `${encodeURIComponent(query)}`;
         // Search for sequences
         const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nuccore&term=${searchTerm}&retmax=${pageSize}&retmode=xml`;
+        console.log('searchUrl   '+searchUrl);
         const searchResponse = await fetch(searchUrl);
         const searchData = await searchResponse.text();
         const searchParser = new DOMParser();
         const searchXml = searchParser.parseFromString(searchData, 'text/xml');
         const idList = Array.from(searchXml.querySelectorAll('Id')).map(id => id.textContent);
+        console.log("idList length: " + idList.length.toString());
 
         if (idList.length === 0) {
             console.log('No sequences found.');
@@ -81,9 +83,10 @@ export async function getAccessionNumbersByOrganismAndGene({ query, userConfig }
         }
 
         // Fetch detailed information including lengths
-        const ids = idList.slice(0,10).join(',');
+        const ids = idList.slice(0,5).join(',');
         const fetchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=${ids}&rettype=gb&retmode=xml`;
         const fetchResponse = await fetch(fetchUrl);
+        console.log('searchUrl   '+fetchUrl);
         const fetchData = await fetchResponse.text();
         const fetchXml = searchParser.parseFromString(fetchData, 'text/xml');
 
@@ -94,8 +97,8 @@ export async function getAccessionNumbersByOrganismAndGene({ query, userConfig }
         const length = parseInt(seq.querySelector('GBSeq_length')?.textContent, 10);
         const title = seq.querySelector('GBSeq_definition')?.textContent || '';
         const url = `https://www.ncbi.nlm.nih.gov/nuccore/${accession}`;
-       
-        if (accession && length > sequenceLengthLow && length < sequenceLengthUp) {
+        console.log(length)
+        if (accession && length > 500 && length < 50000) {
             console.log("acc")
             console.log(accession)
             return [{'title': title,'body': accession,'nt_length': length,'url': url}];

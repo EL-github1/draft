@@ -11,8 +11,9 @@
   },
   "permissions": [
     "storage",
-    "https://*.ncbi.nlm.nih.gov/*",
-    "https://chat.openai.com/*"
+    "https://chatgpt.com/*",
+    "https://www.ncbi.nlm.nih.gov/tools/primer-blast/*",
+    "https://eutils.ncbi.nlm.nih.gov/*"
   ],
   "background": {
     "scripts": [
@@ -28,8 +29,9 @@
   "content_scripts": [
     {
       "matches": [
-        "https://chat.openai.com/*",
-        "https://www.ncbi.nlm.nih.gov/tools/primer-blast/*"
+        "https://chatgpt.com/*",
+        "https://www.ncbi.nlm.nih.gov/tools/primer-blast/*",
+        "https://eutils.ncbi.nlm.nih.gov/*"
       ],
       "js": [
         "content-scripts/mainUI.js"
