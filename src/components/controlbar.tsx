@@ -232,10 +232,12 @@ const webAccessMenu =
 return (
     <div>
       <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"></link>
-      <div class="max-w-screen-lg w-full px-4">
-        <div>
-            {isSearchmode ? SleepLabel : SearchLabel}
-            {NavigatorLabel}
+      <div class="max-w-screen-lg w-full px-4  ">
+        <div >
+            <div class="flex justify-between items-center">
+            <div>{isSearchmode ? SleepLabel : SearchLabel}</div>    <div>{NavigatorLabel}</div>
+            </div>
+
             <div className="w-full scrollbar-hidden flex items-center justify-between space-x-2" style={{ marginBottom: 0 }}>
                 <div className="cba-group cba-relative cba-flex items-center justify-between space-x-2 w-auto scrollbar-hidden" style={{ marginBottom: 0 }}>
                     
@@ -294,6 +296,7 @@ return (
                     
                 </div>
             </div>
+
         </div>
         <label class="text-sm mt-2">AIChatBio By EL</label>
     </div>
