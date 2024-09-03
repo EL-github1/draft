@@ -133,7 +133,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
 
         console.log('controlbar: Education Demo Button clicked!');
         Browser.runtime.sendMessage("education_demo");
-        //chrome.runtime.sendMessage({ type: 'open_side_panel' });
+        chrome.runtime.sendMessage({ type: 'open_side_panel' });
     };
 
     const handleToggle = () => {

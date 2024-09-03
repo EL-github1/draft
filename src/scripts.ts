@@ -202,7 +202,7 @@ function addEventListenersToButtons(contentParagraph) {
     if (buttonId) {
       // Add an event listener to the button
       button.addEventListener('click', function() {
-        alert(`Help button with ID ${buttonId} clicked!`);
+        //alert(`Help button with ID ${buttonId} clicked!`);
         const colorIndex = extractColorIndexFromButtonId(buttonId);
         saveElements([colorIndex]);
       });
@@ -232,7 +232,7 @@ function convertTextToButton(div) {
       const buttonId = `helpButton_${colorInfo.index}_${++occurrenceCount}`;
 
       // Create the button HTML with the unique ID
-      return `<button id="${buttonId}" type="button" onclick="alert('Hello world!')" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded">${colorInfo.name}</button>`;
+      return `<button id="${buttonId}" type="button"  class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded">${colorInfo.name}</button>`;
     });
   });
 
@@ -277,107 +277,108 @@ document.getElementById('EnterAPI')?.addEventListener('click', function () {
 
 //====== color elements=====
 const color_map = [
-{ index:1, name:"N/A", id:"OneTargTab", color:"#010203"},
-{ index:2, name:"N/A", id:"GroupTagrTab", color:"#020406"},
-{ index:3, name:"SEQFILE", id:"upl", color:"#030609"},
-{ index:4, name:"PRIMER5_START", id:"PRIMER5_START", color:"#04080C"},
-{ index:5, name:"PRIMER5_END", id:"PRIMER5_END", color:"#050A0F"},
-{ index:6, name:"PRIMER3_START", id:"PRIMER3_START", color:"#060C12"},
-{ index:7, name:"PRIMER3_END", id:"PRIMER3_END", color:"#070E15"},
-{ index:8, name:"PRIMER_LEFT_INPUT", id:"PRIMER_LEFT_INPUT", color:"#081018"},
-{ index:9, name:"PRIMER_RIGHT_INPUT", id:"PRIMER_RIGHT_INPUT", color:"#09121B"},
-{ index:10, name:"PRIMER_PRODUCT_MIN", id:"PRIMER_PRODUCT_MIN", color:"#0A141E"},
-{ index:11, name:"PRIMER_PRODUCT_MAX", id:"PRIMER_PRODUCT_MAX", color:"#0B1621"},
-{ index:12, name:"PRIMER_NUM_RETURN", id:"PRIMER_NUM_RETURN", color:"#0C1824"},
-{ index:13, name:"PRIMER_MIN_TM", id:"PRIMER_MIN_TM", color:"#0D1A27"},
-{ index:14, name:"PRIMER_OPT_TM", id:"PRIMER_OPT_TM", color:"#0E1C2A"},
-{ index:15, name:"PRIMER_MAX_TM", id:"PRIMER_MAX_TM", color:"#0F1E2D"},
-{ index:16, name:"PRIMER_MAX_DIFF_TM", id:"PRIMER_MAX_DIFF_TM", color:"#102030"},
-{ index:17, name:"SPLICE_SITE_OVERLAP_5END", id:"SPLICE_SITE_OVERLAP_5END", color:"#112233"},
-{ index:18, name:"SPLICE_SITE_OVERLAP_3END", id:"SPLICE_SITE_OVERLAP_3END", color:"#122436"},
-{ index:19, name:"SPLICE_SITE_OVERLAP_3END_MAX", id:"SPLICE_SITE_OVERLAP_3END_MAX", color:"#132639"},
-{ index:20, name:"SPAN_INTRON", id:"SPAN_INTRON", color:"#14283C"},
-{ index:21, name:"MIN_INTRON_SIZE", id:"MIN_INTRON_SIZE", color:"#152A3F"},
-{ index:22, name:"MAX_INTRON_SIZE", id:"MAX_INTRON_SIZE", color:"#162C42"},
-{ index:23, name:"SEARCH_SPECIFIC_PRIMER", id:"SEARCH_SPECIFIC_PRIMER", color:"#172E45"},
-{ index:24, name:"CUSTOMSEQFILE", id:"N/A", color:"#183048"},
-{ index:25, name:"N/A", id:"primerSpecDBID", color:"#19324B"},
-{ index:26, name:"EXCLUDE_XM", id:"EXCLUDE_XM", color:"#1A344E"},
-{ index:27, name:"EXCLUDE_ENV", id:"EXCLUDE_ENV", color:"#1B3651"},
-{ index:28, name:"ORGANISM", id:"ORGANISM", color:"#1C3854"},
-{ index:29, name:"N/A", id:"AddOrg", color:"#1D3A57"},
-{ index:30, name:"ALLOW_NO_ORGANISM", id:"ALLOW_NO_ORGANISM", color:"#1E3C5A"},
-{ index:31, name:"N/A", id:"numOrg", color:"#1F3E5D"},
-{ index:32, name:"ORG_DBS", id:"orgDbs", color:"#204060"},
-{ index:33, name:"slctOrg", id:"slctOrg", color:"#214263"},
-{ index:34, name:"ENTREZ_QUERY", id:"ENTREZ_QUERY", color:"#224466"},
-{ index:35, name:"MAX_TARGET_SIZE", id:"MAX_TARGET_SIZE", color:"#234669"},
-{ index:36, name:"ALLOW_TRANSCRIPT_VARIANTS", id:"ALLOW_TRANSCRIPT_VARIANTS", color:"#24486C"},
-{ index:37, name:"N/A", id:"N/A", color:"#254A6F"},
-{ index:38, name:"NEWWIN", id:"nw1", color:"#264C72"},
-{ index:39, name:"SHOW_SVIEWER", id:"show_sviewer1", color:"#274E75"},
-{ index:40, name:"UNGAPPED_BLAST", id:"UNGAPPED_BLAST", color:"#285078"},
-{ index:41, name:"NUM_TARGETS", id:"NUM_TARGETS", color:"#29527B"},
-{ index:42, name:"NUM_TARGETS_WITH_PRIMERS", id:"NUM_TARGETS_WITH_PRIMERS", color:"#2A547E"},
-{ index:43, name:"MAX_TARGET_PER_TEMPLATE", id:"MAX_TARGET_PER_TEMPLATE", color:"#2B5681"},
-{ index:44, name:"PRODUCT_MIN_TM", id:"PRODUCT_MIN_TM", color:"#2C5884"},
-{ index:45, name:"PRODUCT_OPT_TM", id:"PRODUCT_OPT_TM", color:"#2D5A87"},
-{ index:46, name:"PRODUCT_MAX_TM", id:"PRODUCT_MAX_TM", color:"#2E5C8A"},
-{ index:47, name:"PRIMER_MIN_SIZE", id:"PRIMER_MIN_SIZE", color:"#2F5E8D"},
-{ index:48, name:"PRIMER_OPT_SIZE", id:"PRIMER_OPT_SIZE", color:"#306090"},
-{ index:49, name:"PRIMER_MAX_SIZE", id:"PRIMER_MAX_SIZE", color:"#316293"},
-{ index:50, name:"PRIMER_MIN_GC", id:"PRIMER_MIN_GC", color:"#326496"},
-{ index:51, name:"PRIMER_MAX_GC", id:"PRIMER_MAX_GC", color:"#336699"},
-{ index:52, name:"GC_CLAMP", id:"GC_CLAMP", color:"#34689C"},
-{ index:53, name:"POLYX", id:"POLYX", color:"#356A9F"},
-{ index:54, name:"PRIMER_MAX_END_STABILITY", id:"PRIMER_MAX_END_STABILITY", color:"#366CA2"},
-{ index:55, name:"PRIMER_MAX_END_GC", id:"PRIMER_MAX_END_GC", color:"#376EA5"},
-{ index:56, name:"TH_OLOGO_ALIGNMENT", id:"TH_OLOGO_ALIGNMENT", color:"#3870A8"},
-{ index:57, name:"TH_TEMPLATE_ALIGNMENT", id:"TH_TEMPLATE_ALIGNMENT", color:"#3972AB"},
-{ index:58, name:"PRIMER_MAX_TEMPLATE_MISPRIMING_TH", id:"PRIMER_MAX_TEMPLATE_MISPRIMING_TH", color:"#3A74AE"},
-{ index:59, name:"PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING_TH", id:"PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING_TH", color:"#3B76B1"},
-{ index:60, name:"PRIMER_MAX_SELF_ANY_TH", id:"PRIMER_MAX_SELF_ANY_TH", color:"#3C78B4"},
-{ index:61, name:"PRIMER_MAX_SELF_END_TH", id:"PRIMER_MAX_SELF_END_TH", color:"#3D7AB7"},
-{ index:62, name:"PRIMER_PAIR_MAX_COMPL_ANY_TH", id:"PRIMER_PAIR_MAX_COMPL_ANY_TH", color:"#3E7CBA"},
-{ index:63, name:"PRIMER_PAIR_MAX_COMPL_END_TH", id:"PRIMER_PAIR_MAX_COMPL_END_TH", color:"#3F7EBD"},
-{ index:64, name:"PRIMER_MAX_HAIRPIN_TH", id:"PRIMER_MAX_HAIRPIN_TH", color:"#4080C0"},
-{ index:65, name:"PRIMER_MAX_TEMPLATE_MISPRIMING", id:"PRIMER_MAX_TEMPLATE_MISPRIMING", color:"#4182C3"},
-{ index:66, name:"PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING", id:"PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING", color:"#4284C6"},
-{ index:67, name:"SELF_ANY", id:"SELF_ANY", color:"#4386C9"},
-{ index:68, name:"SELF_END", id:"SELF_END", color:"#4488CC"},
-{ index:69, name:"PRIMER_PAIR_MAX_COMPL_ANY", id:"PRIMER_PAIR_MAX_COMPL_ANY", color:"#458ACF"},
-{ index:70, name:"PRIMER_PAIR_MAX_COMPL_END", id:"PRIMER_PAIR_MAX_COMPL_END", color:"#468CD2"},
-{ index:71, name:"EXCLUDED_REGIONS", id:"EXCLUDED_REGIONS", color:"#478ED5"},
-{ index:72, name:"OVERLAP", id:"OVERLAP", color:"#4890D8"},
-{ index:73, name:"OVERLAP_5END", id:"OVERLAP_5END", color:"#4992DB"},
-{ index:74, name:"OVERLAP_3END", id:"OVERLAP_3END", color:"#4A94DE"},
-{ index:75, name:"MONO_CATIONS", id:"MONO_CATIONS", color:"#4B96E1"},
-{ index:76, name:"DIVA_CATIONS", id:"DIVA_CATIONS", color:"#4C98E4"},
-{ index:77, name:"CON_DNTPS", id:"CON_DNTPS", color:"#4D9AE7"},
-{ index:78, name:"CON_ANEAL_OLIGO", id:"CON_ANEAL_OLIGO", color:"#4E9CEA"},
-{ index:79, name:"NO_SNP", id:"NO_SNP", color:"#4F9EED"},
-{ index:80, name:"LOW_COMPLEXITY_FILTER", id:"LOW_COMPLEXITY_FILTER", color:"#50A0F0"},
-{ index:81, name:"PICK_HYB_PROBE", id:"PICK_HYB_PROBE", color:"#51A2F3"},
-{ index:82, name:"PRIMER_INTERNAL_OLIGO_MIN_SIZE", id:"PRIMER_INTERNAL_OLIGO_MIN_SIZE", color:"#52A4F6"},
-{ index:83, name:"PRIMER_INTERNAL_OLIGO_OPT_SIZE", id:"PRIMER_INTERNAL_OLIGO_OPT_SIZE", color:"#53A6F9"},
-{ index:84, name:"PRIMER_INTERNAL_OLIGO_MAX_SIZE", id:"PRIMER_INTERNAL_OLIGO_MAX_SIZE", color:"#54A8FC"},
-{ index:85, name:"PRIMER_INTERNAL_OLIGO_MIN_TM", id:"PRIMER_INTERNAL_OLIGO_MIN_TM", color:"#55AAFF"},
-{ index:86, name:"PRIMER_INTERNAL_OLIGO_OPT_TM", id:"PRIMER_INTERNAL_OLIGO_OPT_TM", color:"#56AC02"},
-{ index:87, name:"PRIMER_INTERNAL_OLIGO_MAX_TM", id:"PRIMER_INTERNAL_OLIGO_MAX_TM", color:"#57AE05"},
-{ index:88, name:"PRIMER_INTERNAL_OLIGO_MIN_GC", id:"PRIMER_INTERNAL_OLIGO_MIN_GC", color:"#58B008"},
-{ index:89, name:"PRIMER_INTERNAL_OLIGO_OPT_GC_PERCENT", id:"PRIMER_INTERNAL_OLIGO_OPT_GC_PERCENT", color:"#59B20B"},
-{ index:90, name:"PRIMER_INTERNAL_OLIGO_MAX_GC", id:"PRIMER_INTERNAL_OLIGO_MAX_GC", color:"#5AB40E"},
-{ index:91, name:"N/A", id:"N/A", color:"#5BB611"},
-{ index:92, name:"NEWWIN", id:"nw2", color:"#5CB814"},
-{ index:93, name:"SHOW_SVIEWER", id:"show_sviewer2", color:"#5DBA17"},
-{ index:94, name:"LINK_LOC", id:"LINK_LOC", color:"#5EBC1A"},
-{ index:95, name:"N/A", id:"show_sviewer_input", color:"#5FBE1D"},
-{ index:96, name:"SVIEWER_DATA_KEY", id:"SVIEWER_DATA_KEY", color:"#60C020"},
-{ index:97, name:"CMD", id:"cmd", color:"#61C223"},
-{ index:98, name:"NUM_DIFFS", id:"NUM_DIFFS", color:"#62C426"},
-{ index:99, name:"NUM_OPTS_DIFFS", id:"NUM_OPTS_DIFFS", color:"#63C629"},
-{ index:100, name:"N/A", id:"primerBlastSpec", color:"#64C82C"},
-]
+  { index: 1, name: "N/A", id: "OneTargTab", color: "#FF0000" }, // Red
+  { index: 2, name: "N/A", id: "GroupTagrTab", color: "#00FF00" }, // Green
+  { index: 3, name: "SEQFILE", id: "upl", color: "#0000FF" }, // Blue
+  { index: 4, name: "PRIMER5_START", id: "PRIMER5_START", color: "#FFFF00" }, // Yellow
+  { index: 5, name: "PRIMER5_END", id: "PRIMER5_END", color: "#FF00FF" }, // Magenta
+  { index: 6, name: "PRIMER3_START", id: "PRIMER3_START", color: "#00FFFF" }, // Cyan
+  { index: 7, name: "PRIMER3_END", id: "PRIMER3_END", color: "#C0C0C0" }, // Silver
+  { index: 8, name: "PRIMER_LEFT_INPUT", id: "PRIMER_LEFT_INPUT", color: "#808080" }, // Gray
+  { index: 9, name: "PRIMER_RIGHT_INPUT", id: "PRIMER_RIGHT_INPUT", color: "#800000" }, // Maroon
+  { index: 10, name: "PRIMER_PRODUCT_MIN", id: "PRIMER_PRODUCT_MIN", color: "#008000" }, // Dark Green
+  { index: 11, name: "PRIMER_PRODUCT_MAX", id: "PRIMER_PRODUCT_MAX", color: "#000080" }, // Navy
+  { index: 12, name: "PRIMER_NUM_RETURN", id: "PRIMER_NUM_RETURN", color: "#808000" }, // Olive
+  { index: 13, name: "PRIMER_MIN_TM", id: "PRIMER_MIN_TM", color: "#800080" }, // Purple
+  { index: 14, name: "PRIMER_OPT_TM", id: "PRIMER_OPT_TM", color: "#008080" }, // Teal
+  { index: 15, name: "PRIMER_MAX_TM", id: "PRIMER_MAX_TM", color: "#FF6347" }, // Tomato
+  { index: 16, name: "PRIMER_MAX_DIFF_TM", id: "PRIMER_MAX_DIFF_TM", color: "#40E0D0" }, // Turquoise
+  { index: 17, name: "SPLICE_SITE_OVERLAP_5END", id: "SPLICE_SITE_OVERLAP_5END", color: "#F0E68C" }, // Khaki
+  { index: 18, name: "SPLICE_SITE_OVERLAP_3END", id: "SPLICE_SITE_OVERLAP_3END", color: "#E6E6FA" }, // Lavender
+  { index: 19, name: "SPLICE_SITE_OVERLAP_3END_MAX", id: "SPLICE_SITE_OVERLAP_3END_MAX", color: "#FFFACD" }, // Lemon Chiffon
+  { index: 20, name: "SPAN_INTRON", id: "SPAN_INTRON", color: "#D3D3D3" }, // Light Gray
+  { index: 21, name: "MIN_INTRON_SIZE", id: "MIN_INTRON_SIZE", color: "#C71585" }, // Medium Violet Red
+  { index: 22, name: "MAX_INTRON_SIZE", id: "MAX_INTRON_SIZE", color: "#DC143C" }, // Crimson
+  { index: 23, name: "SEARCH_SPECIFIC_PRIMER", id: "SEARCH_SPECIFIC_PRIMER", color: "#FF1493" }, // Deep Pink
+  { index: 24, name: "CUSTOMSEQFILE", id: "N/A", color: "#FF4500" }, // Orange Red
+  { index: 25, name: "N/A", id: "primerSpecDBID", color: "#FFD700" }, // Gold
+  { index: 26, name: "EXCLUDE_XM", id: "EXCLUDE_XM", color: "#ADFF2F" }, // Green Yellow
+  { index: 27, name: "EXCLUDE_ENV", id: "EXCLUDE_ENV", color: "#F5F5DC" }, // Beige
+  { index: 28, name: "ORGANISM", id: "ORGANISM", color: "#DCDCDC" }, // Gainsboro
+  { index: 29, name: "N/A", id: "AddOrg", color: "#F0F8FF" }, // Alice Blue
+  { index: 30, name: "ALLOW_NO_ORGANISM", id: "ALLOW_NO_ORGANISM", color: "#FAEBD7" }, // Antique White
+  { index: 31, name: "N/A", id: "numOrg", color: "#D3D3D3" }, // Light Gray
+  { index: 32, name: "ORG_DBS", id: "orgDbs", color: "#D8BFD8" }, // Thistle
+  { index: 33, name: "slctOrg", id: "slctOrg", color: "#FFE4C4" }, // Bisque
+  { index: 34, name: "ENTREZ_QUERY", id: "ENTREZ_QUERY", color: "#B0E0E6" }, // Powder Blue
+  { index: 35, name: "MAX_TARGET_SIZE", id: "MAX_TARGET_SIZE", color: "#C6E2FF" }, // Light Sky Blue
+  { index: 36, name: "ALLOW_TRANSCRIPT_VARIANTS", id: "ALLOW_TRANSCRIPT_VARIANTS", color: "#E0FFFF" }, // Light Cyan
+  { index: 37, name: "N/A", id: "N/A", color: "#F5FFFA" }, // Mint Cream
+  { index: 38, name: "NEWWIN", id: "nw1", color: "#F0FFFF" }, // Azure
+  { index: 39, name: "SHOW_SVIEWER", id: "show_sviewer1", color: "#F0F8FF" }, // Alice Blue
+  { index: 40, name: "UNGAPPED_BLAST", id: "UNGAPPED_BLAST", color: "#F5F5F5" }, // White Smoke
+  { index: 41, name: "NUM_TARGETS", id: "NUM_TARGETS", color: "#FFE4E1" }, // Misty Rose
+  { index: 42, name: "NUM_TARGETS_WITH_PRIMERS", id: "NUM_TARGETS_WITH_PRIMERS", color: "#F4A460" }, // Sandy Brown
+  { index: 43, name: "MAX_TARGET_PER_TEMPLATE", id: "MAX_TARGET_PER_TEMPLATE", color: "#FAF0E6" }, // Linen
+  { index: 44, name: "PRODUCT_MIN_TM", id: "PRODUCT_MIN_TM", color: "#F5DEB3" }, // Wheat
+  { index: 45, name: "PRODUCT_OPT_TM", id: "PRODUCT_OPT_TM", color: "#FDF5E6" }, // Old Lace
+  { index: 46, name: "PRODUCT_MAX_TM", id: "PRODUCT_MAX_TM", color: "#FFEBCD" }, // Blanched Almond
+  { index: 47, name: "PRIMER_MIN_SIZE", id: "PRIMER_MIN_SIZE", color: "#FFF5EE" }, // Seashell
+  { index: 48, name: "PRIMER_OPT_SIZE", id: "PRIMER_OPT_SIZE", color: "#F0E68C" }, // Khaki
+  { index: 49, name: "PRIMER_MAX_SIZE", id: "PRIMER_MAX_SIZE", color: "#D3D3D3" }, // Light Gray
+  { index: 50, name: "PRIMER_MIN_GC", id: "PRIMER_MIN_GC", color: "#F0F8FF" }, // Alice Blue
+  { index: 51, name: "PRIMER_MAX_GC", id: "PRIMER_MAX_GC", color: "#D8BFD8" }, // Thistle
+  { index: 52, name: "GC_CLAMP", id: "GC_CLAMP", color: "#D3D3D3" }, // Light Gray
+  { index: 53, name: "POLYX", id: "POLYX", color: "#F0F8FF" }, // Alice Blue
+  { index: 54, name: "PRIMER_MAX_END_STABILITY", id: "PRIMER_MAX_END_STABILITY", color: "#F5F5F5" }, // White Smoke
+  { index: 55, name: "PRIMER_MAX_END_GC", id: "PRIMER_MAX_END_GC", color: "#F5FFFA" }, // Mint Cream
+  { index: 56, name: "TH_OLOGO_ALIGNMENT", id: "TH_OLOGO_ALIGNMENT", color: "#F0FFFF" }, // Azure
+  { index: 57, name: "TH_TEMPLATE_ALIGNMENT", id: "TH_TEMPLATE_ALIGNMENT", color: "#F0F8FF" }, // Alice Blue
+  { index: 58, name: "PRIMER_MAX_TEMPLATE_MISPRIMING_TH", id: "PRIMER_MAX_TEMPLATE_MISPRIMING_TH", color: "#F5F5F5" }, // White Smoke
+  { index: 59, name: "PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING_TH", id: "PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING_TH", color: "#F5F5F5" }, // White Smoke
+  { index: 60, name: "PRIMER_MAX_SELF_ANY_TH", id: "PRIMER_MAX_SELF_ANY_TH", color: "#F5F5F5" }, // White Smoke
+  { index: 61, name: "PRIMER_MAX_SELF_END_TH", id: "PRIMER_MAX_SELF_END_TH", color: "#F5F5F5" }, // White Smoke
+  { index: 62, name: "PRIMER_PAIR_MAX_COMPL_ANY_TH", id: "PRIMER_PAIR_MAX_COMPL_ANY_TH", color: "#F5F5F5" }, // White Smoke
+  { index: 63, name: "PRIMER_PAIR_MAX_COMPL_END_TH", id: "PRIMER_PAIR_MAX_COMPL_END_TH", color: "#F5F5F5" }, // White Smoke
+  { index: 64, name: "PRIMER_MAX_HAIRPIN_TH", id: "PRIMER_MAX_HAIRPIN_TH", color: "#F5F5F5" }, // White Smoke
+  { index: 65, name: "PRIMER_MAX_TEMPLATE_MISPRIMING", id: "PRIMER_MAX_TEMPLATE_MISPRIMING", color: "#F5F5F5" }, // White Smoke
+  { index: 66, name: "PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING", id: "PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING", color: "#F5F5F5" }, // White Smoke
+  { index: 67, name: "SELF_ANY", id: "SELF_ANY", color: "#F5F5F5" }, // White Smoke
+  { index: 68, name: "SELF_END", id: "SELF_END", color: "#F5F5F5" }, // White Smoke
+  { index: 69, name: "PRIMER_PAIR_MAX_COMPL_ANY", id: "PRIMER_PAIR_MAX_COMPL_ANY", color: "#F5F5F5" }, // White Smoke
+  { index: 70, name: "PRIMER_PAIR_MAX_COMPL_END", id: "PRIMER_PAIR_MAX_COMPL_END", color: "#F5F5F5" }, // White Smoke
+  { index: 71, name: "EXCLUDED_REGIONS", id: "EXCLUDED_REGIONS", color: "#F5F5F5" }, // White Smoke
+  { index: 72, name: "OVERLAP", id: "OVERLAP", color: "#F5F5F5" }, // White Smoke
+  { index: 73, name: "OVERLAP_5END", id: "OVERLAP_5END", color: "#F5F5F5" }, // White Smoke
+  { index: 74, name: "OVERLAP_3END", id: "OVERLAP_3END", color: "#F5F5F5" }, // White Smoke
+  { index: 75, name: "MONO_CATIONS", id: "MONO_CATIONS", color: "#F5F5F5" }, // White Smoke
+  { index: 76, name: "DIVA_CATIONS", id: "DIVA_CATIONS", color: "#F5F5F5" }, // White Smoke
+  { index: 77, name: "CON_DNTPS", id: "CON_DNTPS", color: "#F5F5F5" }, // White Smoke
+  { index: 78, name: "CON_ANEAL_OLIGO", id: "CON_ANEAL_OLIGO", color: "#F5F5F5" }, // White Smoke
+  { index: 79, name: "NO_SNP", id: "NO_SNP", color: "#F5F5F5" }, // White Smoke
+  { index: 80, name: "LOW_COMPLEXITY_FILTER", id: "LOW_COMPLEXITY_FILTER", color: "#F5F5F5" }, // White Smoke
+  { index: 81, name: "PICK_HYB_PROBE", id: "PICK_HYB_PROBE", color: "#F5F5F5" }, // White Smoke
+  { index: 82, name: "PRIMER_INTERNAL_OLIGO_MIN_SIZE", id: "PRIMER_INTERNAL_OLIGO_MIN_SIZE", color: "#F5F5F5" }, // White Smoke
+  { index: 83, name: "PRIMER_INTERNAL_OLIGO_OPT_SIZE", id: "PRIMER_INTERNAL_OLIGO_OPT_SIZE", color: "#F5F5F5" }, // White Smoke
+  { index: 84, name: "PRIMER_INTERNAL_OLIGO_MAX_SIZE", id: "PRIMER_INTERNAL_OLIGO_MAX_SIZE", color: "#F5F5F5" }, // White Smoke
+  { index: 85, name: "PRIMER_INTERNAL_OLIGO_MIN_TM", id: "PRIMER_INTERNAL_OLIGO_MIN_TM", color: "#F5F5F5" }, // White Smoke
+  { index: 86, name: "PRIMER_INTERNAL_OLIGO_OPT_TM", id: "PRIMER_INTERNAL_OLIGO_OPT_TM", color: "#F5F5F5" }, // White Smoke
+  { index: 87, name: "PRIMER_INTERNAL_OLIGO_MAX_TM", id: "PRIMER_INTERNAL_OLIGO_MAX_TM", color: "#F5F5F5" }, // White Smoke
+  { index: 88, name: "PRIMER_INTERNAL_OLIGO_MIN_GC", id: "PRIMER_INTERNAL_OLIGO_MIN_GC", color: "#F5F5F5" }, // White Smoke
+  { index: 89, name: "PRIMER_INTERNAL_OLIGO_OPT_GC_PERCENT", id: "PRIMER_INTERNAL_OLIGO_OPT_GC_PERCENT", color: "#F5F5F5" }, // White Smoke
+  { index: 90, name: "PRIMER_INTERNAL_OLIGO_MAX_GC", id: "PRIMER_INTERNAL_OLIGO_MAX_GC", color: "#F5F5F5" }, // White Smoke
+  { index: 91, name: "N/A", id: "N/A", color: "#F5F5F5" }, // White Smoke
+  { index: 92, name: "NEWWIN", id: "nw2", color: "#F5F5F5" }, // White Smoke
+  { index: 93, name: "SHOW_SVIEWER", id: "show_sviewer2", color: "#F5F5F5" }, // White Smoke
+  { index: 94, name: "LINK_LOC", id: "LINK_LOC", color: "#F5F5F5" }, // White Smoke
+  { index: 95, name: "N/A", id: "show_sviewer_input", color: "#F5F5F5" }, // White Smoke
+  { index: 96, name: "SVIEWER_DATA_KEY", id: "SVIEWER_DATA_KEY", color: "#F5F5F5" }, // White Smoke
+  { index: 97, name: "CMD", id: "cmd", color: "#F5F5F5" }, // White Smoke
+  { index: 98, name: "NUM_DIFFS", id: "NUM_DIFFS", color: "#F5F5F5" }, // White Smoke
+  { index: 99, name: "NUM_OPTS_DIFFS", id: "NUM_OPTS_DIFFS", color: "#F5F5F5" }, // White Smoke
+  { index: 100, name: "N/A", id: "primerBlastSpec", color: "#F5F5F5" }, // White Smoke
+];
+
 
 function findIndicesByIdSubstring(inputString) {
   const indices = [];
