@@ -65,6 +65,26 @@ export async function onPCR_Designer_Declare() {
       submitButton.click();
   } 
  } 
+ export async function onResearch_Repoter(query) {
+
+  const userConfig = await getConfig();
+  let results = await processQuery_medline(query, userConfig);
+  let compiledPrompt = await pubMedCompilePrompt(results, query, userConfig.education, userConfig.language);
+  var query = (await compilePrompt_primer_designer_education()).toString();
+  textArea = getTextArea();
+  submitButton = getSubmitButton();
+  
+  await handleSubmit(query)
+
+  if (textArea && submitButton) {
+      textArea.value = query;
+      textArea.style.backgroundColor="light blue"
+      const inputEvent = new Event("input", { bubbles: true });
+      textArea.dispatchEvent(inputEvent);
+      submitButton.disabled = false;
+      submitButton.click();
+  } 
+ } 
 //  export async function onPCR_Designer_Declare_EducationUCSD() {
 
 //   const userConfig = await getConfig();
@@ -254,7 +274,7 @@ async function upDateInterface() {
     submitButton?.addEventListener("click", onSubmit, { capture: true });
 
     textArea?.addEventListener("keydown", onSubmit, { capture: true });
-  
+    textArea.style.backgroundColor="light blue";
     updatingInterface = false
     
 //elijia note
@@ -291,6 +311,7 @@ function observeMutations(targetNode: HTMLElement)
 {
  
    textArea = getTextArea()
+   
   //textArea.style.background = "#FF5733"
     return new Promise<void>((resolve) => {
 
@@ -410,7 +431,7 @@ function observeMutations(targetNode: HTMLElement)
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ 
   window.onload = function () {
 
-  upDateInterface();
+    setTimeout(upDateInterface, 2000);
 
   //Eli  noted
   if (window.location.href.startsWith("https://chatgpt.com/"))
@@ -439,11 +460,12 @@ function observeMutations(targetNode: HTMLElement)
 
 async function handleSubmit(query) {
   if (!textArea) return;
-
+  alert("handleSubmit")
   const userConfig = await getConfig();
-  //alert(userConfig.webAccess + " handleSubmit " + userConfig.education_mode);
+  alert(userConfig.webAccess + " handleSubmit " + userConfig.education_mode);
 
-  if (userConfig.webAccess == 2 && !userConfig.education_mode) {
+  if (userConfig.webAccess == 1 && !userConfig.education_mode) {
+
       textArea.value = query;
       pressEnter();
   } else {
@@ -454,7 +476,7 @@ async function handleSubmit(query) {
           if (userConfig.webAccess == 3 && !userConfig.education_mode) {
               results = await processQuery_litvar(query, userConfig);
               compiledPrompt = await varCompilePrompt(results, query, userConfig.education, userConfig.language);
-          } else if (userConfig.webAccess == 1 && !userConfig.education_mode) {
+          } else if (userConfig.webAccess == 2 && !userConfig.education_mode) {
               results = await processQuery_medline(query, userConfig);
               compiledPrompt = await pubMedCompilePrompt(results, query, userConfig.education, userConfig.language);
           }
@@ -495,15 +517,10 @@ async function handleSubmit(query) {
 
         console.log(`Event detected: !isProcessing ${!isProcessing},type=${event.type}, key=${isKeyEvent ? event.key : 'N/A'}, shiftKey=${isKeyEvent ? event.shiftKey : 'N/A'}, isComposing=${isKeyEvent ? event.isComposing : 'N/A'}`);
 
-
         const query = textArea?.value.trim();
-        console.log(query);
-        event.preventDefault();
-        event.stopPropagation();
-
-
+        //console.log(query);
         if (!query) return
-
+        
         isProcessing = true
         textArea.readOnly=true
         const userConfig = await getConfig()

@@ -321,14 +321,14 @@ export function htmlTo_Single_PubMedLiterature_SearchResults(html: string, userC
 }
 //SEND to BACK GROUND 
 export async function educationDemo() {
-    const response: SearchResponse = await Browser.runtime.sendMessage({
+    const response: SearchResponse = await chrome.runtime.sendMessage({
         type: "educationDemo"
     })
 }
 
 // check bg.ts =>a function which carries out websearch for ncbi nncore and process the html files into data structures defined on line 25
 export async function accessionSearch(search: SearchRequest, userConfig: Config ): Promise<AccessionSearchResult[]> {
-    const response: SearchResponse = await Browser.runtime.sendMessage({
+    const response: SearchResponse = await chrome.runtime.sendMessage({
         type: "getHtmlAccessionNumberSearch",
         search
     })
@@ -370,14 +370,15 @@ export async function accessionSearch(search: SearchRequest, userConfig: Config 
 
 // check bg.ts =>a function which carries out websearch for ncbi nncore and process the html files into data structures defined on line 25
 export async function pubmedSearch(search: SearchRequest , userConfig: Config): Promise<PubMedSearchResult[]> {
-    const response: SearchResponse = await Browser.runtime.sendMessage({
+   
+    const response: SearchResponse = await chrome.runtime.sendMessage({
         type: "getHtmlPubMedSearch",
         search
     })
 
     let results: PubMedSearchResult[] = [];
 
-    console.log("in pubmedSearch response URL is "+ response.url.toString())
+    console.log("in pubmedSearch response URL is "+ response.url)
     if (response.url.startsWith(PubMed_URL)) 
     {
         console.log("in pubmedSearch, number of result found: ");
@@ -401,7 +402,7 @@ export async function pubmedSearch(search: SearchRequest , userConfig: Config): 
 // FOR EACH PAGE PUBMED
 // check bg.ts =>a function which carries out websearch for ncbi nncore and process the html files into data structures defined on line 25
 export async function pubmedVarSearch(search: SearchRequest , userConfig: Config): Promise<PubMedSearchResult> {
-    const response: SearchResponse = await Browser.runtime.sendMessage({
+    const response: SearchResponse = await chrome.runtime.sendMessage({
         type: "getHtmlPubMedVarSearch",
         search
     })
@@ -429,7 +430,7 @@ export async function pubmedVarSearch(search: SearchRequest , userConfig: Config
 }
 
 export async function LitVarSearch(search: SearchRequest, userConfig: Config): Promise<string> {
-    const response: SearchResponse = await Browser.runtime.sendMessage({
+    const response: SearchResponse = await chrome.runtime.sendMessage({
         type: "getHtmlVariantSearch",
         search
     });
@@ -471,7 +472,7 @@ export async function LitVarSearch(search: SearchRequest, userConfig: Config): P
 export async function LitPMCSearch(search: SearchRequest, userConfig: Config): Promise<string[] > {
 
     console.log("LitPMCSearch");
-    const response: SearchResponse = await Browser.runtime.sendMessage({
+    const response: SearchResponse = await chrome.runtime.sendMessage({
         type: "getHtmlPMCSearch",
         search
     });

@@ -13,7 +13,9 @@
     "storage",
     "https://chatgpt.com/*",
     "https://www.ncbi.nlm.nih.gov/tools/primer-blast/*",
-    "https://eutils.ncbi.nlm.nih.gov/*"
+    "https://eutils.ncbi.nlm.nih.gov/*",
+    "activeTab",
+    "https://pubmed.ncbi.nlm.nih.gov/"
   ],
   "background": {
     "scripts": [

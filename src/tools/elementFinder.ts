@@ -14,7 +14,7 @@ export function getFooter(): HTMLDivElement {
 }
 
 export function getRootElement(): HTMLDivElement {
-    return document.querySelector('div[id="__next"]')
+    return document.querySelector('main')
 }
 
 export function getChatbioControlbar(): HTMLElement {
