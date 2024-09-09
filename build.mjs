@@ -75,6 +75,11 @@ async function runEsbuild() {
         target: buildDir,
         copyWithFolder: true,
       }),
+      copyStaticFilesPlugin({
+        source: ["src/tailwind.min.css"],
+        target: buildDir,
+        copyWithFolder: true,
+      }),
     ],
   })
 }

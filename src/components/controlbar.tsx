@@ -7,7 +7,6 @@ import Browser from 'webextension-polyfill'
 import Dropdown from './dropdown'
 import { getTranslation,  setLocaleLanguage } from '../tools/regionspecific'
 import Footer from './footer'
-//import {onPCR_Designer_Declare,onPCR_Designer_Declare_Education,onPCR_Designer_Declare_EducationUCSD  } from '../content-scripts/mainUI'
 import {onPCR_Designer_Declare  } from '../content-scripts/mainUI'
 import React from 'react';
 
@@ -81,7 +80,7 @@ const Controlbar = ({ textarea }: ControlProps) => {
     useEffect(() => {
         getConfig().then((userConfig) => {
             setisSearchmode(false)
-            setWebAccess(1)//userConfig.webAccess
+            setWebAccess(1)//userConfig.webAccess)
             setNumResults(userConfig.numWebResults)
             setTimePeriod(userConfig.timePeriod)
             setRegion(userConfig.region)
@@ -93,7 +92,6 @@ const Controlbar = ({ textarea }: ControlProps) => {
         })
 
     }, [])
-
 
 
 
@@ -231,7 +229,6 @@ const webAccessMenu =
 
 return (
     <div>
-      <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"></link>
       <div class="max-w-screen-lg w-full px-4  ">
         <div >
             <div class="flex justify-between items-center">
@@ -262,6 +259,7 @@ return (
 
                     <label className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center cba-font-bold cba-text-dark-brown text-sm mr-2">Role</label>
                     <Dropdown
+                        id="ai_role"
                         value={webAccess}
                         onChange={handleWebAccessChange}
                         options={functionalOptions}

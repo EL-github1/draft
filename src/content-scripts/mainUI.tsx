@@ -1,6 +1,7 @@
 // importing the elements and styles for the web document
 //npm run build-prod
 import '../style/base.css'
+import '../tailwind.min.css'
 import { h, render } from 'preact'
 import {  getForm, getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo } from '../tools/elementFinder'
 import Controlbar from '../components/controlbar'
@@ -9,6 +10,7 @@ import { getConfig, Config } from '../tools/configManager'
 import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getAccessionNumbersByOrganismAndGene, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
 import createInsertionRoot from '../tools/createInsertionRoot'
 import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer , compilePrompt_primer_designer_education, } from '../tools/promptOrganizer'
+import { Config, getConfig, updateConfig,getSavedConfigs, getDefaultConfigs } from '../tools/configManager'
 let isProcessing = false
 let updatingInterface = false
 let chatGptFooter: HTMLDivElement | null
@@ -164,10 +166,10 @@ async function renderControlbar() {
      
       textArea = getTextArea()
       const textareaParentParent = textArea?.parentElement?.parentElement?.parentElement
-      const { insertionRootDiv, insertionRoot } = await createInsertionRoot('content-scripts/mainUI.css')
+      const { insertionRootDiv, insertionRoot } = await createInsertionRoot('tailwind.min.css')//await createInsertionRoot('content-scripts/mainUI.css')
       insertionRootDiv.classList.add('cb-toolbar')
       textareaParentParent?.appendChild(insertionRootDiv)
-
+      
       render(<Controlbar textarea={textArea} />, insertionRoot)
       //render(<MyComponent />,  insertionRootDiv)
       console.log("renderControlbar() is just triggered")
@@ -268,7 +270,21 @@ async function upDateInterface() {
     {
       await renderControlbar();
       injectProcessingMessage();
-
+    //select first element  
+    // const userConfig = await getConfig();
+    // updateConfig({ webAccess: 1 })
+    // const dropdown = document.getElementById('ai_role');
+    //  if (dropdown) {
+    //      // Set the selected index to 0 (first option)
+    //      dropdown.selectedIndex = 3;
+         
+    //      // Trigger change event if needed
+    //      const event = new Event('change', { bubbles: true });
+    //      dropdown.dispatchEvent(event);
+    //  } else {
+    //      console.error('Dropdown with ID "ai_role" not found.');
+    //  }
+    //select first element
     }
 
     submitButton?.addEventListener("click", onSubmit, { capture: true });
@@ -385,11 +401,16 @@ function observeMutations(targetNode: HTMLElement)
                 targetElement.textContent="";
                 var link = document.createElement('a');
 
-                if (primer_design_link !== undefined) {
+                if (primer_design_link !== undefined && primer_design_link !== "Zero_accessionSearch") {
                       link.href=primer_design_link;
                       link.textContent = `This organism: ${parsedOrg} and gene: ${parsedGene} are used in the primer design.; The NCBI accession number : ${accession_number} is used for the target sequence. `+compiledPrompt;
                       targetElement.appendChild(link);
-                } else {
+                }
+                else if (primer_design_link =="Zero_accessionSearch")
+                {
+                  targetElement.textContent=`This organism: ${parsedOrg} and gene: ${parsedGene} are used in the primer design. However, within the default search scope, there is no suitable sequence available. Please try again.`
+                }  
+                else {
                    // Handle the case where primer_design_link is undefined
                    targetElement.textContent="Sorry, I could not find any qualified PCR primers design with the criteria that you provided at this time";
                     console.error("The primer_design_link is undefined.");
@@ -460,11 +481,11 @@ function observeMutations(targetNode: HTMLElement)
 
 async function handleSubmit(query) {
   if (!textArea) return;
-  alert("handleSubmit")
+  //alert("handleSubmit")
   const userConfig = await getConfig();
   alert(userConfig.webAccess + " handleSubmit " + userConfig.education_mode);
 
-  if (userConfig.webAccess == 1 && !userConfig.education_mode) {
+  if (userConfig.webAccess == 2 && !userConfig.education_mode) {
 
       textArea.value = query;
       pressEnter();
@@ -476,7 +497,7 @@ async function handleSubmit(query) {
           if (userConfig.webAccess == 3 && !userConfig.education_mode) {
               results = await processQuery_litvar(query, userConfig);
               compiledPrompt = await varCompilePrompt(results, query, userConfig.education, userConfig.language);
-          } else if (userConfig.webAccess == 2 && !userConfig.education_mode) {
+          } else if (userConfig.webAccess == 1 && !userConfig.education_mode) {
               results = await processQuery_medline(query, userConfig);
               compiledPrompt = await pubMedCompilePrompt(results, query, userConfig.education, userConfig.language);
           }
@@ -569,7 +590,7 @@ async function handleSubmit(query) {
       return;
   }
   if (!submitButton.disabled) {
-      console.log("Submit Button is disabled.");
+      console.log("Submit Button is enabled.");
   }
   console.log(textArea.value);
     // Simulate a click event on the submit button
