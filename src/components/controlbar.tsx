@@ -7,7 +7,7 @@ import Browser from 'webextension-polyfill'
 import Dropdown from './dropdown'
 import { getTranslation,  setLocaleLanguage } from '../tools/regionspecific'
 import Footer from './footer'
-import {onPCR_Designer_Declare  } from '../content-scripts/mainUI'
+import {onClean_Declare, onPCR_Designer_Declare, onTransfer  } from '../content-scripts/mainUI'
 import React from 'react';
 
 type DropdownItem = {
@@ -93,10 +93,12 @@ const Controlbar = ({ textarea }: ControlProps) => {
 
     }, [])
 
-
-
+    const handleTransfer = async () => {
+        await onTransfer(); // Call the async function
+    };
+    
     const handleWebAccessChange = (e: DropdownItem) => {
-
+        onClean_Declare();
         const value = parseInt(e.target.value, 4) // then value needs to be larger than the length of list
         setWebAccess(value)
         updateConfig({ webAccess: value })
@@ -141,10 +143,11 @@ const Controlbar = ({ textarea }: ControlProps) => {
         if(!isSearchmode)
         {
             updateConfig({ education_mode: true })
-
+            alert("searching now")
         }
         else{
             updateConfig({ education_mode: false })
+            alert("sleeping now")
         }
     };
     const SleepLabel=(<label>Sleep Mode</label>)
@@ -228,7 +231,14 @@ const webAccessMenu =
 //<button id="education_demo" onClick={handleEducationButtonClick}>Education Model</button>
 
 return (
-    <div>
+    
+    <div class="flex w-full flex-col gap-1.5 rounded-[26px] p-1.5 transition-colors bg-[#f4f4f4] dark:bg-token-main-surface-secondary">
+       <div class="flex items-end gap-1.5 md:gap-2">
+
+        <textarea id="textarea-hit" class="flex-1 p-2 resize-none"></textarea>
+        <button id="hit" onClick={handleTransfer} class="mb-1 me-1 flex h-8 w-8 items-center justify-center rounded-full bg-black text-white transition-colors hover:opacity-70 focus-visible:outline-none focus-visible:outline-black disabled:text-[#f4f4f4] disabled:hover:opacity-100 dark:bg-white dark:text-black dark:focus-visible:outline-white disabled:dark:bg-token-text-quaternary dark:disabled:text-token-main-surface-secondary disabled:bg-[#D7D7D7]">Hit</button>
+ 
+       </div>   
       <div class="max-w-screen-lg w-full px-4  ">
         <div >
             <div class="flex justify-between items-center">
@@ -297,7 +307,9 @@ return (
 
         </div>
         <label class="text-sm mt-2">AIChatBio By EL</label>
+
     </div>
+    
 
   );
 }

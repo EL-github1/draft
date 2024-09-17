@@ -28,7 +28,7 @@ export interface Config {
     text: string,
     language: string,
     // mode
-    education_mode: boolean,
+    search_mode: boolean,
     //accession
     numberGene: number,
     sequenceLengthUp: number,
@@ -69,7 +69,7 @@ export const getDefaultConfig = () => {
         numWebResults: 3,
         webAccess: 1,
         language: getSystemLanguage(),
-        education_mode: false,
+        search_mode: true,
         region: 'wt-wt',
         education: 'high school',
         timePeriod: '',
@@ -113,7 +113,7 @@ export const getDefaultConfigs = () => {
         numWebResults: 3,
         webAccess: 1,
         language: getSystemLanguage(),
-        education_mode: false,
+        search_mode: false,
         region: 'wt-wt',
         education: 'high school',
         timePeriod: '',

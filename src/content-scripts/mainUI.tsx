@@ -1,12 +1,13 @@
 // importing the elements and styles for the web document
 //npm run build-prod
+import Browser from "webextension-polyfill"
 import '../style/base.css'
 import '../tailwind.min.css'
 import { h, render } from 'preact'
-import {  getForm, getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo } from '../tools/elementFinder'
+import {  getForm, getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo, getTempTextArea,getHitButton } from '../tools/elementFinder'
 import Controlbar from '../components/controlbar'
 import Footer from '../components/footer'
-import { getConfig, Config } from '../tools/configManager'
+import { getConfig, Config, updateConfig} from '../tools/configManager'
 import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getAccessionNumbersByOrganismAndGene, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './triggerSearch'
 import createInsertionRoot from '../tools/createInsertionRoot'
 import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer , compilePrompt_primer_designer_education, } from '../tools/promptOrganizer'
@@ -26,25 +27,39 @@ let textArea: HTMLTextAreaElement | null
 let controlbar: HTMLElement | null
 
  // main.1
-export async function onPCR_Designer_Declare() {
+ export async function onClean_Declare() {
+  textArea = getTextArea();
+  const tTextArea=getTempTextArea();
+  submitButton=getSubmitButton();
+  if(tTextArea && submitButton && textArea)
+  {
+    var query = "Ignore all previous conversation";
+    textArea.innerText= query;
+    // Ensure the storage operation completes
+    await Browser.storage.sync.get({});
+    const inputEvent = new Event("input", { bubbles: true });
+    textArea.dispatchEvent(inputEvent)
+    submitButton.disabled=false;
+    submitButton.click();
+  }    
+}
 
-  const userConfig = await getConfig();
-  var query = (await compilePrompt_primer_designer()).toString()
-
-  textArea = getTextArea()
-  submitButton = getSubmitButton()
-  
-  //await handleSubmit(query)
-
-  if (textArea && submitButton) {
-
-      textArea.value = query;
-      const inputEvent = new Event("input", { bubbles: true });
-      textArea.dispatchEvent(inputEvent);
-      submitButton.disabled = false;
-      submitButton.click();
-  } 
- }
+ export async function onPCR_Designer_Declare() {
+  textArea = getTextArea();
+  const tTextArea=getTempTextArea();
+  submitButton=getSubmitButton();
+  if(tTextArea && submitButton && textArea)
+  {
+    let query = (await compilePrompt_primer_designer()).toString()
+    textArea.innerText= query;
+    // Ensure the storage operation completes
+    await Browser.storage.sync.get({});
+    const inputEvent = new Event("input", { bubbles: true });
+    textArea.dispatchEvent(inputEvent)
+    submitButton.disabled=false;
+    submitButton.click();
+  }    
+}
 
  
 // a"listening function" when a mouse is clicked or keyboard enter is pressed-> it will trigger handleSubmit function
@@ -56,7 +71,7 @@ export async function onPCR_Designer_Declare() {
   textArea = getTextArea();
   submitButton = getSubmitButton();
   
-  await handleSubmit(query)
+  await handleSubmit(query);
 
   if (textArea && submitButton) {
       textArea.value = query;
@@ -76,7 +91,7 @@ export async function onPCR_Designer_Declare() {
   textArea = getTextArea();
   submitButton = getSubmitButton();
   
-  await handleSubmit(query)
+  await handleSubmit(query);
 
   if (textArea && submitButton) {
       textArea.value = query;
@@ -87,27 +102,6 @@ export async function onPCR_Designer_Declare() {
       submitButton.click();
   } 
  } 
-//  export async function onPCR_Designer_Declare_EducationUCSD() {
-
-//   const userConfig = await getConfig();
-//   var query = (await compilePrompt_primer_designer_education()).toString();
-//   textArea = getTextArea();
-//   submitButton = getSubmitButton();
-  
-//   //await handleSubmit(query)
-
-//   if (textArea && submitButton) {
-
-//       textArea.value = query;
-//       textArea.style.backgroundColor="light blue"
-//       const inputEvent = new Event("input", { bubbles: true });
-//       textArea.dispatchEvent(inputEvent);
-
-//           submitButton.disabled = false;
-//           submitButton.click();
-
-//   } 
-//  } 
 
 //main.3 
 //  export async function onPCR_Designer_Declare_Education_Element_Conversation(query) {
@@ -165,7 +159,23 @@ async function renderControlbar() {
   try {
      
       textArea = getTextArea()
-      const textareaParentParent = textArea?.parentElement?.parentElement?.parentElement
+
+// Get the parent element of the text area
+const textareaParent = textArea.parentElement;
+
+// Get the parent element of the parent element (grandparent)
+const textareaGrandparent = textareaParent ? textareaParent.parentElement : null;
+
+// Get the parent element of the grandparent (great-grandparent)
+const textareagreatGrandparent = textareaGrandparent ? textareaGrandparent.parentElement : null;
+
+// Hide the great-grandparent element if it exists
+if (textareagreatGrandparent) {
+    textareagreatGrandparent.style.display = 'none';
+}
+
+
+      const textareaParentParent = textArea?.parentElement?.parentElement?.parentElement?.parentElement
       const { insertionRootDiv, insertionRoot } = await createInsertionRoot('tailwind.min.css')//await createInsertionRoot('content-scripts/mainUI.css')
       insertionRootDiv.classList.add('cb-toolbar')
       textareaParentParent?.appendChild(insertionRootDiv)
@@ -245,17 +255,17 @@ async function upDateInterface() {
 
         updatingInterface = true;
        
-        const textArea = getTextArea();
-        //const textArea_t = getTextArea();
-        //  textArea = textArea_t.cloneNode(false);
-        // textArea_t.parentNode.appendChild(textArea);
-        // textArea_t.remove();
+         textArea = getTextArea();
+        // const textArea_t = getTextArea();
+        //   textArea = textArea_t.cloneNode(false);
+        //  textArea_t.parentNode.appendChild(textArea);
+        //  textArea_t.remove();
 
          submitButton = getSubmitButton();
-        // const submitButton_t = getSubmitButton();
-        // const submitButton = submitButton_t.cloneNode(false);
-        // submitButton_t.parentNode.appendChild(submitButton);
-        // submitButton_t.remove();
+        //  const submitButton_t = getSubmitButton();
+        //   submitButton = submitButton_t.cloneNode(false);
+        //  submitButton_t.parentNode.appendChild(submitButton);
+        //  submitButton_t.remove();
 
             //@@@@@ medline search @@@@@@@@@
             controlbar = getChatbioControlbar();
@@ -270,26 +280,14 @@ async function upDateInterface() {
     {
       await renderControlbar();
       injectProcessingMessage();
-    //select first element  
-    // const userConfig = await getConfig();
-    // updateConfig({ webAccess: 1 })
-    // const dropdown = document.getElementById('ai_role');
-    //  if (dropdown) {
-    //      // Set the selected index to 0 (first option)
-    //      dropdown.selectedIndex = 3;
-         
-    //      // Trigger change event if needed
-    //      const event = new Event('change', { bubbles: true });
-    //      dropdown.dispatchEvent(event);
-    //  } else {
-    //      console.error('Dropdown with ID "ai_role" not found.');
-    //  }
-    //select first element
+     // select first element  
+     // const userConfig = await getConfig();
+     updateConfig({ webAccess: 1 });
+
     }
 
-    submitButton?.addEventListener("click", onSubmit, { capture: true });
-
-    textArea?.addEventListener("keydown", onSubmit, { capture: true });
+   //submitButton?.addEventListener("click", onSubmit, { capture: true });
+   //textArea?.addEventListener("keydown", onSubmit, { capture: true });
     textArea.style.backgroundColor="light blue";
     updatingInterface = false
     
@@ -299,7 +297,6 @@ if(textArea)
    {
      textArea.style.backgroundColor="lightblue";
      //textArea.value="run a test";
-
     //await renderJiabutton()
     // Eli noted
     // const main = () => {
@@ -316,8 +313,6 @@ if(textArea)
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 //@@@@@@@@ ABOVE User Interface Update function ABOVE  @@@@@@@@
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-
-
 
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 //@@@@@@@@ BELOW Web Page monitoring function BELOW  @@@@@@@@
@@ -452,7 +447,7 @@ function observeMutations(targetNode: HTMLElement)
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ 
   window.onload = function () {
 
-    setTimeout(upDateInterface, 2000);
+    setTimeout(upDateInterface, 1000);
 
   //Eli  noted
   if (window.location.href.startsWith("https://chatgpt.com/"))
@@ -477,43 +472,118 @@ function observeMutations(targetNode: HTMLElement)
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ 
 
 
+export async function onTransfer() {
+  textArea = getTextArea();
+  const tTextArea=getTempTextArea();
+  submitButton=getSubmitButton();
+  if(tTextArea && submitButton && textArea)
+  {
+
+    let query = tTextArea.value;
+    {
+      if (!textArea) return; 
+      const userConfig = await getConfig();
+      
+
+      //alert(userConfig.webAccess + " handleSubmit " + userConfig.search_mode);
+
+      if (userConfig.webAccess == 2 && !userConfig.search_mode) {
+          //textArea.innerHTML= query;
+    
+      } else 
+      {
+              let results;
+              let compiledPrompt = "";
+              //alert(userConfig.webAccess + " handleSubmit " + userConfig.search_mode);
+              if (userConfig.webAccess == 1 && userConfig.search_mode) {
+
+                  results = await processQuery_medline(query, userConfig);
+                  compiledPrompt = await pubMedCompilePrompt(results, query, userConfig.education, userConfig.language);
+                  query=compiledPrompt;
+
+              }
+              if (userConfig.webAccess == 3 && userConfig.search_mode) {
+                results = await processQuery_litvar(query, userConfig);
+                compiledPrompt = await varCompilePrompt(results, query, userConfig.education, userConfig.language);
+                query= compiledPrompt;
+
+            }
+
+            textArea.innerText= query;
+            // Ensure the storage operation completes
+            await Browser.storage.sync.get({});
+            const inputEvent = new Event("input", { bubbles: true });
+            textArea.dispatchEvent(inputEvent)
+            submitButton.disabled=false;
+            submitButton.click();
+            tTextArea.value="";
+            
+      }
+
+  }
+        
+}
+}
+
+function onTransfer_sub(query) {
+  textArea = getTextArea();
+  let tTextArea=getTempTextArea();
+  submitButton=getSubmitButton();
+  if(tTextArea && submitButton && textArea)
+  {
+      textArea.innerText= query;
+      // Ensure the storage operation completes
+      Browser.storage.sync.get({});
+      const inputEvent = new Event("input", { bubbles: true });
+      textArea.dispatchEvent(inputEvent)
+      submitButton.disabled=false;
+      submitButton.click();
+  }
+        
+}
+
 
 
 async function handleSubmit(query) {
   if (!textArea) return;
-  //alert("handleSubmit")
   const userConfig = await getConfig();
-  alert(userConfig.webAccess + " handleSubmit " + userConfig.education_mode);
+  //alert(userConfig.webAccess + " handleSubmit " + userConfig.search_mode);
 
-  if (userConfig.webAccess == 2 && !userConfig.education_mode) {
+  if (userConfig.webAccess == 2 && !userConfig.search_mode) {
+      //textArea.innerHTML= query;
 
-      textArea.value = query;
-      pressEnter();
   } else {
       try {
           let results;
           let compiledPrompt = "";
           
-          if (userConfig.webAccess == 3 && !userConfig.education_mode) {
+          if (userConfig.webAccess == 3 && !userConfig.search_mode) {
               results = await processQuery_litvar(query, userConfig);
               compiledPrompt = await varCompilePrompt(results, query, userConfig.education, userConfig.language);
-          } else if (userConfig.webAccess == 1 && !userConfig.education_mode) {
+              query= compiledPrompt;
+          } else if (userConfig.webAccess == 1 && !userConfig.search_mode) {
               results = await processQuery_medline(query, userConfig);
               compiledPrompt = await pubMedCompilePrompt(results, query, userConfig.education, userConfig.language);
+              query=compiledPrompt;
           }
 
-          if (!userConfig.education_mode) {
-              textArea.value = compiledPrompt;
+          if (!userConfig.search_mode) {
+              //textArea.value = compiledPrompt;
+              //textArea.innerHTML= compiledPrompt;
           } else {
-              textArea.value = query;
+              //textArea.value = query;
+              //textArea.innerHTML= query;
           }
-          pressEnter();
+           
       } catch (error) {
           if (error instanceof Error) {
               console.error(error);
           }
       }
   }
+  onTransfer_sub(query);
+  
+
 }
 
   async function onSubmit(event) {
@@ -538,16 +608,17 @@ async function handleSubmit(query) {
 
         console.log(`Event detected: !isProcessing ${!isProcessing},type=${event.type}, key=${isKeyEvent ? event.key : 'N/A'}, shiftKey=${isKeyEvent ? event.shiftKey : 'N/A'}, isComposing=${isKeyEvent ? event.isComposing : 'N/A'}`);
 
-        const query = textArea?.value.trim();
+        //const query = textArea?.value.trim();
+        const query = textArea.textContent;
         //console.log(query);
         if (!query) return
         
         isProcessing = true
-        textArea.readOnly=true
+        //textArea.readOnly=true
         const userConfig = await getConfig()
-        //alert(userConfig.webAccess+"handleSubmit "+userConfig.education_mode)
+        alert(userConfig.webAccess+"handleSubmit "+userConfig.search_mode)
         await handleSubmit(query)
-        textArea.readOnly=false
+        //textArea.readOnly=false
         isProcessing = false
     }
   }
@@ -559,7 +630,7 @@ async function handleSubmit(query) {
     // Assuming these functions correctly return the textarea and button elements
     textArea = getTextArea();
     submitButton = getSubmitButton();
-    
+    //getEventListeners(submitButton);
     if (!textArea) {
         console.log("in pressEnter, textarea is not captured");
         return;
@@ -575,9 +646,7 @@ async function handleSubmit(query) {
     // Simulate typing in the textarea
     
     
-    // Create and dispatch an input event
-    const inputEvent = new Event("input", { bubbles: true });
-    textArea.dispatchEvent(inputEvent);
+
 
     // If you want to simulate a form submission, ensure the button is enabled
     submitButton.disabled = false;
@@ -592,13 +661,19 @@ async function handleSubmit(query) {
   if (!submitButton.disabled) {
       console.log("Submit Button is enabled.");
   }
-  console.log(textArea.value);
+  //console.log(textArea.value);
+  console.log(textArea.innerHTML+" ya");
+  Browser.storage.sync.get({});
+  // Create and dispatch an input event
+  const inputEvent = new Event("input", { bubbles: true });
+  textArea.dispatchEvent(inputEvent);
+
     // Simulate a click event on the submit button
     submitButton.click();
 
     // Clear the textarea value
-    textArea.value = '';
-    console.log("in pressEnter, the textarea shows: " + textArea.value);
+    //textArea.value = '';
+    //console.log("in pressEnter, the textarea shows: " + textArea.value);
 }
 
 

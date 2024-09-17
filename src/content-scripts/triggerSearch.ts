@@ -480,21 +480,25 @@ export async function LitPMCSearch(search: SearchRequest, userConfig: Config): P
     let pmcid: string | undefined = "None";
     let VarObjs: { [key: string]: [string] } = {};// Use string | number based on your requirements
     let pmcids: string[]=[];
-    if (response.url.startsWith(LitVar_PMC_URL)) {
-        VarObjs = JSON.parse(response.html);
-        console.log(response.html);
-        const keys = Object.keys(VarObjs) as string[];
-
-        if (keys.length > 0) {
-            const pmcidKey = keys[0] as keyof typeof VarObjs; // Explicitly specify the type
-            pmcids = VarObjs[pmcidKey];
-            console.log("LitPMCSearch pmcid Key" + pmcids);
+    if(response.url!="")
+    {
+        if (response.url.startsWith(LitVar_PMC_URL)) {
+            VarObjs = JSON.parse(response.html);
+            console.log(response.html);
+            const keys = Object.keys(VarObjs) as string[];
+    
+            if (keys.length > 0) {
+                const pmcidKey = keys[0] as keyof typeof VarObjs; // Explicitly specify the type
+                pmcids = VarObjs[pmcidKey];
+                console.log("LitPMCSearch pmcid Key" + pmcids);
+            }
+            console.log("LitPMCSearch end " + VarObjs);
+        } else {
+            console.log("in LitVarSearch, number of result not found:");
+            return [];
         }
-        console.log("LitPMCSearch end " + VarObjs);
-    } else {
-        console.log("in LitVarSearch, number of result not found:");
-        return [];
     }
+
 
     return pmcids; // Ensure the return type is a string
 }

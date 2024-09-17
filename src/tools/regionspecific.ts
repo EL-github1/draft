@@ -78,7 +78,7 @@ export const regionKeys = {
         webAccess: 1,
         language: getSystemLanguage(),
         region: 'wt-wt',
-        education_mode: true,
+        search_mode: true,
         education: 'high school',
         timePeriod: '',
         promptUUID: 'uuid',
@@ -114,11 +114,11 @@ export const regionKeys = {
     },
       default_prompt: {
         en: "\n\n The PCR primer design can be obtained from this link embodied in the text. \nCurrent date: {current_date}\n\n.",
-        en1: "\n\nPubMed search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply to the given query at an elementary school language level. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject and reply in {language}.\nQuery: {query}",
+        en1: "\n\nPubMed search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply to the given query at an elementary school language level. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject and reply in {language}.",
         en0: "\n\n{web_results}\nCurrent date: {current_date}\n\n. [(URL)]\nQuery: {query}"
       },
       default_pubmed_prompt: {
-        en: "\n\nPubMed search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply to the given query at an {education} school language level. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject and reply in {language}.  \nQuery: {query}",
+        en: "\n\nPubMed search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply to the given query at an {education} school language level. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject and reply in {language}.",
         en1: "\n\nPubMed search results:\n\n{web_results}\nCurrent date: {current_date}\n\nInstructions: Using the provided web search results, write a comprehensive reply to the given query at an {education} language level. Make sure to cite results using [[number](URL)] notation after the reference. If the provided search results refer to multiple subjects with the same name, write separate answers for each subject.  \nQuery: {query}"
       },
       default_var_prompt: {

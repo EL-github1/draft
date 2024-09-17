@@ -6,9 +6,45 @@ export function getEducationDemo(): HTMLTextAreaElement {
 }
 
 export function getTextArea(): HTMLTextAreaElement {
-    return document.querySelector('textarea')
+    return document.querySelector('#prompt-textarea'); //document.querySelector('textarea')
 }
+export function getHitButton() {
+    // Locate the #prompt-textarea element
+    const textAreaElement = document.querySelector('#prompt-textarea');
+    
+    if (textAreaElement) {
+        // Navigate up the DOM tree to reach the shadow host
+        // Adjust the `.parentElement` accesses based on your DOM structure
+        const shadowHost = textAreaElement.parentElement?.parentElement?.parentElement?.parentElement?.firstChild?.nextSibling.shadowRoot;
 
+        if (shadowHost) {
+            // Query the button within the Shadow DOM
+            return shadowHost.querySelector('#hit');
+        }
+    }
+    // Return null if the button is not found
+    return null;
+}
+export function getTempTextArea(): HTMLTextAreaElement {
+      // Locate the #prompt-textarea element
+      const textAreaElement = document.querySelector('#prompt-textarea');
+    
+      if (textAreaElement) {
+          // Navigate up the DOM tree to reach the shadow host
+          // Adjust the `.parentElement` accesses based on your DOM structure
+          
+          const shadowHost = textAreaElement.parentElement?.parentElement?.parentElement?.parentElement?.firstChild?.nextSibling.shadowRoot;
+
+  
+          if (shadowHost) {
+              // Query the button within the Shadow DOM
+              return shadowHost.querySelector('#textarea-hit');
+          }
+      }
+      
+      // Return null if the button is not found
+      return null;
+}
 export function getFooter(): HTMLDivElement {
     return document.querySelector("div[class*='absolute bottom-0']")
 }
@@ -26,7 +62,7 @@ export function getSubmitButton(): HTMLButtonElement {
     if (!textarea) {
         return null
     }
-    return textarea.parentNode.parentNode.querySelector("button")
+    return textarea.parentNode.parentNode.parentNode.querySelector("button")
 }
 
 export function getForm(): HTMLFormElement {
