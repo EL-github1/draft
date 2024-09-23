@@ -24,6 +24,8 @@ async function runEsbuild() {
       "src/content-scripts/mainUI.tsx",
       "src/background/background.ts",
       "src/scripts.ts",
+      "src/popup.tsx",
+      "src/mainpanel.tsx",
    //   "src/options/options.tsx",
     ],
     outdir: buildDir,
@@ -54,6 +56,16 @@ async function runEsbuild() {
         source: ["src/options/options.html"],
         target: `${buildDir}/options`,
         copyWithFolder: false,
+      }),
+      copyStaticFilesPlugin({
+        source: ["src/popup.html"],
+        target: buildDir,
+        copyWithFolder: true,
+      }),
+      copyStaticFilesPlugin({
+        source: ["src/mainpanel.html"],
+        target: buildDir,
+        copyWithFolder: true,
       }),
       copyStaticFilesPlugin({
         source: ["src/_locales/"],

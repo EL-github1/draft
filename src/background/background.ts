@@ -198,5 +198,29 @@ function sendMessageToSidePanel(message) {
 
 
 
+///================================================================
 
+chrome.runtime.onInstalled.addListener(() => {
 
+  chrome.contextMenus.create({
+    id: "NCBI",
+    title: "NCBI",
+    contexts: ["action"]
+  });
+
+  chrome.contextMenus.create({
+    id: "AIChatBio",
+    title: "AIChatBio",
+    contexts: ["action"]
+  });
+
+});
+
+chrome.contextMenus.onClicked.addListener((info) => {
+  if (info.menuItemId === "NCBI") {
+     chrome.tabs.create({ url: 'about:blank' }); // Replace with your desired URL
+  }
+  if (info.menuItemId === "AIChatBio") {
+    chrome.tabs.create({ url: 'mainpanel.html' }); // Replace with your desired URL
+  }
+});

@@ -12,7 +12,8 @@
   "permissions": [
     "sidePanel",
     "storage",
-    "scripting"
+    "scripting",
+    "contextMenus"
   ],
   "host_permissions": [
     "https://chatgpt.com/*",
@@ -30,7 +31,10 @@
       "options/options.css"
     ]
   },
-  "action": {},
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "leave_review.png"
+  },
   "content_scripts": [
     {
       "matches": [
@@ -53,8 +57,11 @@
         "leave_review.png",
         "side_panel.css",
         "scripts.js",
+        "popup.js",
         "ncbi.css",
-        "tailwind.min.css"
+        "tailwind.min.css",
+        "mainpanel.html",
+        "mainpanel.js"
       ],
       "matches": [
         "<all_urls>"

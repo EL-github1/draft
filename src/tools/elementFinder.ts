@@ -6,44 +6,36 @@ export function getEducationDemo(): HTMLTextAreaElement {
 }
 
 export function getTextArea(): HTMLTextAreaElement {
-    return document.querySelector('#prompt-textarea'); //document.querySelector('textarea')
+    return document.querySelector('#textarea-hit'); //document.querySelector('textarea')
 }
-export function getHitButton() {
+export function getInserRoot(): HTMLTextAreaElement {
+    return document.querySelector('#insert-root'); //document.querySelector('textarea')
+}
+export function getSubmitButton(): HTMLButtonElement {
+    return document.querySelector('#hit'); //document.querySelector('textarea')
+}
+export function  getTempTextArea() : HTMLTextAreaElement {
+    // Locate the #prompt-textarea element
+    const textAreaElement = document.querySelector('#textarea-hit');
+    return textAreaElement;
+}
+
+////====================Popup================================ 
+export function getPopupTextArea() : HTMLTextAreaElement {
     // Locate the #prompt-textarea element
     const textAreaElement = document.querySelector('#prompt-textarea');
-    
-    if (textAreaElement) {
-        // Navigate up the DOM tree to reach the shadow host
-        // Adjust the `.parentElement` accesses based on your DOM structure
-        const shadowHost = textAreaElement.parentElement?.parentElement?.parentElement?.parentElement?.firstChild?.nextSibling.shadowRoot;
-
-        if (shadowHost) {
-            // Query the button within the Shadow DOM
-            return shadowHost.querySelector('#hit');
-        }
-    }
-    // Return null if the button is not found
     return null;
 }
-export function getTempTextArea(): HTMLTextAreaElement {
-      // Locate the #prompt-textarea element
-      const textAreaElement = document.querySelector('#prompt-textarea');
-    
-      if (textAreaElement) {
-          // Navigate up the DOM tree to reach the shadow host
-          // Adjust the `.parentElement` accesses based on your DOM structure
-          
-          const shadowHost = textAreaElement.parentElement?.parentElement?.parentElement?.parentElement?.firstChild?.nextSibling.shadowRoot;
-
-  
-          if (shadowHost) {
-              // Query the button within the Shadow DOM
-              return shadowHost.querySelector('#textarea-hit');
-          }
-      }
-      
-      // Return null if the button is not found
-      return null;
+////====================Main panel================================ 
+export function getMainpanelTextArea(): HTMLTextAreaElement {
+    // Locate the #prompt-textarea element
+    const textAreaElement = document.querySelector('#prompt-textarea');
+    return null;
+}
+export function getMainpanelButton(): HTMLTextAreaElement {
+    // Locate the #prompt-textarea element
+    const textAreaElement = document.querySelector('#hit');
+    return null;
 }
 export function getFooter(): HTMLDivElement {
     return document.querySelector("div[class*='absolute bottom-0']")
@@ -57,7 +49,7 @@ export function getChatbioControlbar(): HTMLElement {
     return document.querySelector("div[class*='cb-toolbar']")
 }
 
-export function getSubmitButton(): HTMLButtonElement {
+export function getSubmitButtonx(): HTMLButtonElement {
     const textarea = getTextArea()
     if (!textarea) {
         return null
