@@ -53,7 +53,7 @@ const initialMessages = [
 
 ];
 let openai = new OpenAI({
-  apiKey: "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",
+  apiKey: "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",
   dangerouslyAllowBrowser: true
 });
 
@@ -81,7 +81,7 @@ const App = () => {
       if (rootElement) {
         render(<App />, rootElement); // Render the App component
       } else {
-        alert("Root element not found!");
+        //alert("Root element not found!");
       }
   
       updateConfig({ webAccess: 1 });
@@ -131,10 +131,10 @@ document.getElementById('hit')?.addEventListener('click', async  function (event
   let results;
   let compiledPrompt = "";
 
-  alert(userConfig.webAccess);
+  //alert(userConfig.webAccess);
   if(userConfig.webAccess==1)
   {
-    alert(userConfig.webAccess);
+    //alert(userConfig.webAccess);
     results = await processQuery_medline(query, userConfig);
     compiledPrompt = await pubMedCompilePrompt(results, query, userConfig.education, userConfig.language);
     query=compiledPrompt;
@@ -162,7 +162,7 @@ export async function onSubmit() {
   let query = messageInput.value;
   let results;
   let compiledPrompt = "";
-  alert(userConfig.webAccess)
+  //alert(userConfig.webAccess)
   console.log("yes it is")
   if(userConfig.webAccess==1)
   {
@@ -175,7 +175,7 @@ export async function onSubmit() {
     results = await processQuery_litvar(query, userConfig);
     compiledPrompt = await varCompilePrompt(results, query, userConfig.education, userConfig.language);
     query= compiledPrompt;
-    alert(query)
+    //alert(query)
   } 
   else 
   {
@@ -227,7 +227,7 @@ function labelUrls(text) {
   .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') // Make **text** bold
   .replace(/(\d+)\. /g, '<strong>$1.</strong> ') // Make digit followed by space bold
   .replace(/#### (.*?)(?=\n|$)/g, '<p>$1</p>') // Start a new paragraph for #### text
-  .replace(/\n/g, '<br>'); // Convert newlines to <br> for HTML
+  .replace(/\n/g, '<br>').replace(/### /g, ''); // Convert newlines to <br> for HTML
 
   return boldedText;
 }
@@ -250,6 +250,7 @@ async function continueConversationF(userMessage, userConfig) {
   const parsedResponse = parseResponse(response);
   if (parsedResponse && userConfig.webAccess == 2) {
       // Destructure gene and organism from parsed response
+      showProcessingMessage();
       [gene, organism] = [parsedResponse.gene, parsedResponse.organism];
       console.log(gene);
       console.log(organism);
@@ -258,7 +259,16 @@ async function continueConversationF(userMessage, userConfig) {
       console.log(accession_number);
       console.log(primer_design_link);
       // Create the final response
-      response = accession_number + " || " + primer_design_link;
+      if(accession_number=="null" | primer_design_link=="Zero_accessionSearch")
+      {
+        response = "This organism: "+organism+" and gene: "+gene+" are used in the primer design.; However, within the default search scope, there is no suitable sequence available. Please try again.";
+      }
+      else
+      {
+        response = "This organism: "+organism+" and gene: "+gene+" are used in the primer design.; The NCBI accession number : "+accession_number + " is used for the target sequence. The PCR primer design can be obtained from this link "+primer_design_link;
+      }
+      hideProcessingMessage();
+     
   }
   response=labelUrls(response);
   initialMessages.push({ role: 'assistant', content: response });
@@ -292,16 +302,16 @@ function sini(initialMessages) {
     const messageDiv = document.createElement('div');
     const roleSpan = document.createElement('span');
     const contentParagraph = document.createElement('div');
-    roleSpan.textContent = `role: ${n} ${message.role}`;
+    roleSpan.textContent = ` ${n} ${message.role}`;
     contentParagraph.textContent = message.content;
     if (n % 2 === 0) {
-      roleSpan.style.backgroundColor = "#FDEDEC";
-      contentParagraph.style.backgroundColor = "#FDEDEC";
+      roleSpan.style.backgroundColor = "#dedcdc";
+      contentParagraph.style.backgroundColor = "#dedcdc";
     }
     else 
     {
-      roleSpan.style.backgroundColor = "#EAF2F8";
-      contentParagraph.style.backgroundColor = "#EAF2F8";
+      roleSpan.style.backgroundColor = "#ffffff";
+      contentParagraph.style.backgroundColor = "#ffffff";
     }
     let content = message.content;
     contentParagraph.innerHTML = content;
@@ -323,7 +333,7 @@ document.addEventListener('DOMContentLoaded', async (event) => {
     updateSidePanel(initialResponse);
   }
   else {
-    alert("Please ensure your API key is working");
+    //alert("Please ensure your API key is working");
   }
   //logEverySecond();
 })
@@ -364,7 +374,7 @@ function updateSidePanel(message: string) {
 }
 
  export async function onPCR_Designer_Declare() {
-    alert("onPCR_Designer_Declare")
+    //"onPCR_Designer_Declare")
     const messageInput = getTextArea()
     let query = (await compilePrompt_primer_designer()).toString()
     messageInput.value= query;
@@ -374,7 +384,7 @@ function updateSidePanel(message: string) {
 // a"listening function" when a mouse is clicked or keyboard enter is pressed-> it will trigger handleSubmit function
  // main.2 
  export async function onResearch_Repoter(query) {
-  alert("onResearch_Repoter")
+  //alert("onResearch_Repoter")
   const messageInput = getTextArea()
   const userConfig = await getConfig();
   let results = await processQuery_medline(query, userConfig);
@@ -417,7 +427,7 @@ async function processQuery_primer(query: string | undefined , userConfig: Confi
     }
     else
     {
-      alert("Zero accession number");
+      alert("No accession number found");
       primer_design_link="Zero_accessionSearch";
       console.log("accessionSearch returns no result as indicated on carring out processQuery_primer function");
       return ["Null", "Zero_accessionSearch"]

@@ -10,7 +10,8 @@ Browser.runtime.onInstalled.addListener(async () => launchChatGPTWebpage())
 
 function launchChatGPTWebpage() {
     Browser.tabs.create({
-        url: "https://chatgpt.com/?oai-dm=1",
+        //url: "https://chatgpt.com/?oai-dm=1",
+        url: "https://www.ncbi.nlm.nih.gov",
     })
 }
 
@@ -202,11 +203,6 @@ function sendMessageToSidePanel(message) {
 
 chrome.runtime.onInstalled.addListener(() => {
 
-  chrome.contextMenus.create({
-    id: "NCBI",
-    title: "NCBI",
-    contexts: ["action"]
-  });
 
   chrome.contextMenus.create({
     id: "AIChatBio",
@@ -217,9 +213,7 @@ chrome.runtime.onInstalled.addListener(() => {
 });
 
 chrome.contextMenus.onClicked.addListener((info) => {
-  if (info.menuItemId === "NCBI") {
-     chrome.tabs.create({ url: 'about:blank' }); // Replace with your desired URL
-  }
+
   if (info.menuItemId === "AIChatBio") {
     chrome.tabs.create({ url: 'mainpanel.html' }); // Replace with your desired URL
   }

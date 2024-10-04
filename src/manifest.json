@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_appName__",
   "description": "__MSG_appDesc__",
-  "version": "0.1.2x",
+  "version": "100.1.2",
   "default_locale": "en",
   "icons": {
     "16": "icons/icon16.png",
@@ -32,7 +32,7 @@
     ]
   },
   "action": {
-    "default_icon": "leave_review.png"
+    "default_icon": "icons/icon128.png"
   },
   "content_scripts": [
     {
@@ -53,7 +53,7 @@
       "resources": [
         "content-scripts/mainUI.css",
         "icons/icon48.png",
-        "leave_review.png",
+        "icons/icon128.png",
         "side_panel.css",
         "scripts.js",
         "ncbi.css",
