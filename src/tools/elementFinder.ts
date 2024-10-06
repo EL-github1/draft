@@ -8,6 +8,9 @@ export function getEducationDemo(): HTMLTextAreaElement {
 export function getTextArea(): HTMLTextAreaElement {
     return document.querySelector('#textarea-hit'); //document.querySelector('textarea')
 }
+export function getPlaceHolder(): HTMLTextAreaElement {
+    return document.querySelector('#placeholderText'); //document.querySelector('textarea')
+}
 export function getInserRoot(): HTMLTextAreaElement {
     return document.querySelector('#insert-root'); //document.querySelector('textarea')
 }

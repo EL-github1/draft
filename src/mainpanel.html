@@ -5,7 +5,7 @@
   <style>
     body {
       width: 100%; /* Full width */
-      height: 100vh; /* Full height of the viewport */
+      height: 100%; /* Full height of the viewport */
       display: flex;
       flex-direction: column;
       justify-content: center; /* Center items vertically */
@@ -35,6 +35,13 @@
       border: 2px solid black; /* Black border */
       border-radius: 5px; /* Optional: add rounded corners */
     }
+    .placeholder {
+            position: absolute;
+            color: #999;
+            font-size: 18px;
+            pointer-events: none; /* Prevent clicks on the placeholder */
+            margin-top: 10px; /* Adjust based on your styling */
+        }
     button:hover {
       background-color: #45a049;
     }
@@ -62,15 +69,19 @@
   <script src="mainpanel.js"></script>
 </head>
 <body>
-    <div id="processingMessage">Processing, please wait...</div>
+    <div id="processingMessage">Processing, it could take a few minutes, please wait...</div>
 <div id="textarea-style">
+  <div>
+    <button id="EnterAPI" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded">API</button>
+    <input type="text" id="apikey" name="APIKEY" placeholder="Enter your API">
+    </div>
     <div id="messageLog" class="container">
-        <p>Welcome to AI ChatBio! Please fill out the request below.</p>
+        <h6>Welcome to AI ChatBio! Please fill out the request below. Please note, for Research Reporter and Genome Curator, enter concept keyword as inquery instead of conversations</h6>
     </div>
    <div>
     <div id="insert-root"></div>
       <div id="content">
-        <h1>Submit Your Request</h1>
+        
       </div> 
     </div>
 </body>

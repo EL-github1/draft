@@ -31,9 +31,6 @@
       "options/options.css"
     ]
   },
-  "action": {
-    "default_icon": "icons/icon128.png"
-  },
   "content_scripts": [
     {
       "matches": [

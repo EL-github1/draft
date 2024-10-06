@@ -7,7 +7,7 @@ import Browser from 'webextension-polyfill'
 import Dropdown from './dropdown'
 import { getTranslation,  setLocaleLanguage } from '../tools/regionspecific'
 import Footer from './footer'
-import {onClean_Declare, onPCR_Designer_Declare, onSubmit  } from '../mainpanel'
+import {onClean_Declare,onClean_Declare2, onPCR_Designer_Declare, onSubmit } from '../mainpanel'
 import React from 'react';
 
 type DropdownItem = {
@@ -99,14 +99,18 @@ export const ControlbarPopup = () => {
     };
     
     const handleWebAccessChange = (e: DropdownItem) => {
-        onClean_Declare();
+        //updateConfig({ webAccess: 2 });
+        
         const value = parseInt(e.target.value, 4) // then value needs to be larger than the length of list
-        setWebAccess(value)
-        updateConfig({ webAccess: value })
+        onClean_Declare2(value);
+        setWebAccess(value);
+        updateConfig({ webAccess: value });
+        //onClean_Declare2(value);
         if(value ==2)
         {
             onPCR_Designer_Declare();  
         }
+
         
     }
 
@@ -155,8 +159,8 @@ export const ControlbarPopup = () => {
         }
     };
     const SleepLabel=(<label>Sleep Mode</label>)
-    const SearchLabel=(<label>Search Mode</label>)
-    const NavigatorLabel=(<label>Primer-BLAST Navigator</label>)
+    const SearchLabel=(<label class="text-sm mt-2">AIChatBio By EL</label>)
+    const NavigatorLabel=(<label class="text-sm mt-2">Primer-BLAST Navigator</label>)
     const Education_Icon = (
         <svg height="40px" width="40px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17.211 17.211" xml:space="preserve" fill="#000000" stroke="#000000" stroke-width="0.00017211"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path style="fill:#fcfcfc;" d="M14.148,7.781l-5.579,3.327L3.097,7.781l-0.455,2.841c0.002-0.004,0.006-0.007,0.011-0.013 c-0.065,0.109-0.102,0.222-0.102,0.337c0,1.003,4.418,4.094,5.821,4.094c1.404,0,6.323-3.091,6.323-4.094 c0-0.109-0.036-0.214-0.092-0.532L14.148,7.781z"></path> <path style="fill:#fcfcfc;" d="M17.211,4.873L8.635,2.17l-7.66,2.443C0.867,4.63,0.765,4.658,0.684,4.706l0,0l0,0 c-0.098,0.058-0.165,0.142-0.17,0.266C0.473,5.468,0,11.17,0,11.17l0.514,1.708l0.477-1.708L0.789,5.294l7.823,4.813L17.211,4.873 z M8.015,5.118H0.783l0.756-0.413h6.385C8.007,4.56,8.203,4.458,8.431,4.458c0.304,0,0.55,0.181,0.55,0.403 c0,0.223-0.246,0.404-0.55,0.404C8.261,5.267,8.115,5.207,8.015,5.118z"></path> </g> </g> </g></svg>
 
@@ -240,6 +244,7 @@ return (
        <div class="flex items-end gap-1.5 md:gap-2">
 
            <textarea id="textarea-hit" class="flex-1 p-2 resize-none"></textarea>
+           <div class="placeholder" id="placeholderText">Please Enter Keywords Instead of Conversations Here...</div>
            <button id="hit" onClick={handleTransfer} class="mb-1 me-1 flex h-8 w-8 items-center justify-center rounded-full bg-black text-white transition-colors hover:opacity-70 focus-visible:outline-none focus-visible:outline-black disabled:text-[#f4f4f4] disabled:hover:opacity-100 dark:bg-white dark:text-black dark:focus-visible:outline-white disabled:dark:bg-token-text-quaternary dark:disabled:text-token-main-surface-secondary disabled:bg-[#D7D7D7]">Hit</button>
 
        </div>   
@@ -263,9 +268,7 @@ return (
                                 checked={isSearchmode}
                                 onChange={handleToggle}
                             />
-                            <div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-8 w-8 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-1 p-0.5 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
-                                {isSearchmode ? SleepIcon : SearchIcon}
-                            </div>
+
                         </label>
                     </div>
 
@@ -310,7 +313,7 @@ return (
             </div>
 
         </div>
-        <label class="text-sm mt-2">AIChatBio By EL</label>
+        
 
     </div>
     
@@ -319,3 +322,7 @@ return (
 }
 
 export default ControlbarPopup;
+
+//<div className="cba-relative cba-inline-flex cba-cursor-pointer cba-items-center peer h-8 w-8 rounded-full transition duration-500 transform bg-yellow-500 -translate-x-1 p-0.5 text-white peer-checked:bg-gray-700 peer-checked:translate-x-full">
+//{isSearchmode ? SleepIcon : SearchIcon}
+//</div>

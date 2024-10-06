@@ -15,15 +15,7 @@ function launchChatGPTWebpage() {
     })
 }
 
-//
-// chrome.runtime.onInstalled.addListener(() => {
-//   chrome.contextMenus.create({
-//     id: 'openSidePanel',
-//     title: 'Open side panel',
-//     contexts: ['all'],
-//     documentUrlPatterns: ["https://www.ncbi.nlm.nih.gov/tools/primer-blast/"]
-//   });
-// });
+
 
 
 
@@ -72,43 +64,15 @@ async function openTabWithSidePanel(url) {
     })
   }
 
-  // chrome.tabs.onActivated.addListener(async ({ tabId }) => {
-    
-  //   if (tabId == ncbitabId) {
-  //     await chrome.sidePanel.setOptions({
-  //       tabId: tabId,//ncbitabId,
-  //       path: 'sidepanel-tab.html',
-  //       enabled: true
-  //     });
-  //   }
-  // });
 
-  // chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
-  //   if (!tab.url) return;
-  //   const url = new URL(tab.url);
-  //   // Enables the side panel on google.com
-  //   if (url.origin === "https://www.ncbi.nlm.nih.gov/tools/primer-blast/") {
-  //     await chrome.sidePanel.setOptions({
-  //       tabId,
-  //       path: 'sidepanel-tab.html',
-  //       enabled: true
-  //     });
-  //   } else {
-  //     // Disables the side panel on all other sites
-  //     await chrome.sidePanel.setOptions({
-  //       tabId,
-  //       enabled: false
-  //     });
-  //   }
-  // });
   
 // step 2. above 
 
-if (manifest_version == 2) {
-    Browser.browserAction.onClicked.addListener(launchChatGPTWebpage)
-} else {
-    Browser.action.onClicked.addListener(launchChatGPTWebpage)
-}
+// if (manifest_version == 2) {
+//     Browser.browserAction.onClicked.addListener(launchChatGPTWebpage)
+// } else {
+//     Browser.action.onClicked.addListener(launchChatGPTWebpage)
+// }
 
 
 Browser.runtime.onMessage.addListener((message) => {
@@ -207,7 +171,7 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: "AIChatBio",
     title: "AIChatBio",
-    contexts: ["action"]
+    contexts: ["action"],
   });
 
 });

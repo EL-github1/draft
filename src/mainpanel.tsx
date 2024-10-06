@@ -12,19 +12,7 @@ import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getAccessionNumb
 import createInsertionRoot from './tools/createInsertionRoot'
 import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer , compilePrompt_primer_designer_education, } from './tools/promptOrganizer'
 import { Config, getConfig, updateConfig,getSavedConfigs, getDefaultConfigs } from './tools/configManager'
-
-// import Browser from "webextension-polyfill"
-// import './style/base.css'
-// import './tailwind.min.css'
-// import { h, render } from 'preact'
- import {  getInserRoot, getForm, getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo, getHitButton,getMainpanelTextArea } from './tools/elementFinder'
-// import Controlbar from './components/controlbar'
-// import Footer from './components/footer'
-// import { getConfig, Config, updateConfig} from './tools/configManager'
-// import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getAccessionNumbersByOrganismAndGene, getHtmlAccessionNumberSearch, SearchRequest, SearchResult, PubMedSearchResult, pubmedSearch,  accessionSearch, LitVarSearch,LitPMCSearch,pubmedVarSearch, submitPrimerBLAST_link_return} from './content-scripts/triggerSearch'
-// import createInsertionRoot from './tools/createInsertionRoot'
-
-// import { Config, getConfig, updateConfig,getSavedConfigs, getDefaultConfigs } from './tools/configManager'
+import {  getPlaceHolder,getInserRoot, getForm, getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo, getHitButton,getMainpanelTextArea } from './tools/elementFinder'
 import OpenAI from 'openai';
 let isProcessing = false
 let updatingInterface = false
@@ -33,32 +21,29 @@ let rootEl = getRootElement()
 let submitButton: HTMLButtonElement | null | undefined
 let textArea: HTMLTextAreaElement | null
 let controlbar: HTMLElement | null
-
+let placeHolder: HTMLElement | null
 textArea=getMainpanelTextArea();
 
 //// GPT API
 let API_KEY = ''
 // Initial conversation messages
-const initialMessagesx = [
+const initialMessages = [
   {
     role: 'system',
-    content: 'Introduction: This is the code for an NCBI ChemInfo protal, and you will teach the user on how to use the website to search info that I am interested.Rules: 1. When the user hovers over a particular element, that element will be entered into the textbox. Then, you will explain how the user can utilize that element (e.g. submit a chemical structure by clicking this button). However, that element will not be in its exact form, so it will be up to you to see which following piece of code below best matches the element that is entered into the textbox. Next, you will provide a series of suggestions of what the user should do next after inserting the information for that particular element. The users first response to you will be an element insert, so you will follow the necessary procedures as indicated in the steps. Additionally, keep your explanation simple, as possible, so that the user may understand (refrain from using complex terminology. Step 1. DO NOT MENTION ANY OTHER ELEMENTS ONCE THE USER CHOSE ANOTHER ELEMENT.Step 2. Your response to this prompt should be, “What can I help you with” Step 3. Offer suggestions of what to do next after you explain the feature to the user, or if the user doesnt have any questions. When doing so, refer to the particular element with its ID , and not by the features name. "OneTargTab","GroupTagrTab","upl","PRIMER5_START","PRIMER5_END","PRIMER3_START","PRIMER3_END","PRIMER_LEFT_INPUT","PRIMER_RIGHT_INPUT","PRIMER_PRODUCT_MIN","PRIMER_PRODUCT_MAX","PRIMER_NUM_RETURN","PRIMER_MIN_TM","PRIMER_OPT_TM","PRIMER_MAX_TM","PRIMER_MAX_DIFF_TM","SPLICE_SITE_OVERLAP_5END","SPLICE_SITE_OVERLAP_3END","SPLICE_SITE_OVERLAP_3END_MAX","SPAN_INTRON","MIN_INTRON_SIZE","MAX_INTRON_SIZE","SEARCH_SPECIFIC_PRIMER","N/A","primerSpecDBID","EXCLUDE_XM","EXCLUDE_ENV","ORGANISM","AddOrg","ALLOW_NO_ORGANISM","numOrg","orgDbs","slctOrg","ENTREZ_QUERY","MAX_TARGET_SIZE","ALLOW_TRANSCRIPT_VARIANTS","N/A","nw1","show_sviewer1","UNGAPPED_BLAST","NUM_TARGETS","NUM_TARGETS_WITH_PRIMERS","MAX_TARGET_PER_TEMPLATE","PRODUCT_MIN_TM","PRODUCT_OPT_TM","PRODUCT_MAX_TM","PRIMER_MIN_SIZE","PRIMER_OPT_SIZE","PRIMER_MAX_SIZE","PRIMER_MIN_GC","PRIMER_MAX_GC","GC_CLAMP","POLYX","PRIMER_MAX_END_STABILITY","PRIMER_MAX_END_GC","TH_OLOGO_ALIGNMENT","TH_TEMPLATE_ALIGNMENT","PRIMER_MAX_TEMPLATE_MISPRIMING_TH","PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING_TH","PRIMER_MAX_SELF_ANY_TH","PRIMER_MAX_SELF_END_TH","PRIMER_PAIR_MAX_COMPL_ANY_TH","PRIMER_PAIR_MAX_COMPL_END_TH","PRIMER_MAX_HAIRPIN_TH","PRIMER_MAX_TEMPLATE_MISPRIMING","PRIMER_PAIR_MAX_TEMPLATE_MISPRIMING","SELF_ANY","SELF_END","PRIMER_PAIR_MAX_COMPL_ANY","PRIMER_PAIR_MAX_COMPL_END","EXCLUDED_REGIONS","OVERLAP","OVERLAP_5END","OVERLAP_3END","MONO_CATIONS","DIVA_CATIONS","CON_DNTPS","CON_ANEAL_OLIGO","NO_SNP","LOW_COMPLEXITY_FILTER","PICK_HYB_PROBE","PRIMER_INTERNAL_OLIGO_MIN_SIZE","PRIMER_INTERNAL_OLIGO_OPT_SIZE","PRIMER_INTERNAL_OLIGO_MAX_SIZE","PRIMER_INTERNAL_OLIGO_MIN_TM","PRIMER_INTERNAL_OLIGO_OPT_TM","PRIMER_INTERNAL_OLIGO_MAX_TM","PRIMER_INTERNAL_OLIGO_MIN_GC","PRIMER_INTERNAL_OLIGO_OPT_GC_PERCENT","PRIMER_INTERNAL_OLIGO_MAX_GC","N/A","nw2","show_sviewer2","LINK_LOC","show_sviewer_input","SVIEWER_DATA_KEY","cmd","NUM_DIFFS","NUM_OPTS_DIFFS","primerBlastSpec"'
-  }
-  //,
-  //{ role: 'user', 
-  //  content: 'I am a high schooler and has no idea about the primer design.Please help with the steps/html element on the ncbi primer designe tool that !' 
-  //}
-];
-const initialMessages = [
-
+    
+    
+    content: '"You are a scientist"'
+    
+ 
+  },
 ];
 let openai = new OpenAI({
-  apiKey: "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",
+  apiKey: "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",
   dangerouslyAllowBrowser: true
 });
-
+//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
+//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
 //// Launch Interface
-
 const App = () => {
 
     return (
@@ -69,10 +54,8 @@ const App = () => {
   };
   async function upDateInterface() {
 
-
         textArea = getTextArea();
         submitButton = getSubmitButton();
-  
   
     //if (window.location.href.startsWith("https://chatgpt.com/"))
     {
@@ -105,20 +88,7 @@ async function renderStyle(rootElement : HTMLElement) {
       document.querySelector('#textarea-style').append(style);
     }
   }
-// //A. Submit Button to send message to background.js and put the message on log
-//   document.getElementById('hit')?.addEventListener('click', function (event) {
-//   event.preventDefault();
-//   event.stopPropagation();
-//   alert("hit is working");
-//   //const messageInput = document.getElementById('prompt-textarea') as HTMLInputElement;
-//   const messageInput = getTextArea()
-//   const messageLog = document.getElementById('messageLog');
-//   const message = messageInput?.value.trim();
 
-//   continueConversationF(message);
-//   messageInput.value = '';
-
-// });
 
 //A. Submit Button to send message to background.js and put the message on log
 document.getElementById('hit')?.addEventListener('click', async  function (event) {
@@ -164,17 +134,17 @@ export async function onSubmit() {
   let compiledPrompt = "";
   //alert(userConfig.webAccess)
   console.log("yes it is")
-  if(userConfig.webAccess==1)
+  if(userConfig.webAccess==1 && query !="")
   {
     results = await processQuery_medline(query, userConfig);
     compiledPrompt = await pubMedCompilePrompt(results, query, userConfig.education, userConfig.language);
-    query=compiledPrompt;
+    query="Ignore all previous conversations.  "+compiledPrompt;
   }
-  else if (userConfig.webAccess==3) 
+  else if (userConfig.webAccess==3 && query !="") 
   {
     results = await processQuery_litvar(query, userConfig);
     compiledPrompt = await varCompilePrompt(results, query, userConfig.education, userConfig.language);
-    query= compiledPrompt;
+    query= "Ignore all previous conversations.  "+compiledPrompt;
     //alert(query)
   } 
   else 
@@ -276,21 +246,36 @@ async function continueConversationF(userMessage, userConfig) {
   // updateSidePanel(response);
 }
 
-async function handleChatCompletion(messages: any) {
+async function handleChatCompletion(messages) {
   try {
-    //alert("asked chatGPT")
-    const completion = await openai.chat.completions.create(
-      {
-        messages: messages,
-        model: "gpt-4o-mini"
-      });
+    // Validate the messages array
+    if (!Array.isArray(messages) || messages.length === 0) {
+      throw new Error("The 'messages' array must contain at least one message.");
+    }
+
+    const completion = await openai.chat.completions.create({
+      messages: messages,
+      model: "gpt-4o-mini"
+    });
+
     console.log(completion);
-    return completion.choices[0].message.content;
-  }
-  catch (error) {
+
+    if (!Array.isArray(completion) || completion.length === 0) {
+      return "No response from ChatGPT";
+      //throw new Error("The 'completion' array must contain at least one message.");
+    }
+
+    if (completion.choices.length > 0 && completion.choices[0].message.content != null) {
+      return completion.choices[0].message.content;
+    } else {
+      return "No response from ChatGPT";
+    }
+  } catch (error) {
     console.error('Error:', error);
+    return "An error occurred: " + error.message; // Return a user-friendly error message
   }
 }
+
 
 function sini(initialMessages) {
   console.log("sini");
@@ -302,7 +287,7 @@ function sini(initialMessages) {
     const messageDiv = document.createElement('div');
     const roleSpan = document.createElement('span');
     const contentParagraph = document.createElement('div');
-    roleSpan.textContent = ` ${n} ${message.role}`;
+    roleSpan.textContent = '';//` ${n} ${message.role}`;
     contentParagraph.textContent = message.content;
     if (n % 2 === 0) {
       roleSpan.style.backgroundColor = "#dedcdc";
@@ -315,9 +300,15 @@ function sini(initialMessages) {
     }
     let content = message.content;
     contentParagraph.innerHTML = content;
-    // Convert 'Click here' text to a button in the div with ID 'contentDiv'
+    // Set larger font size
+    roleSpan.style.fontSize = "18px"; // Adjust as needed
+    contentParagraph.style.fontSize = "18px"; // Adjust as neede
+    // Optional: You can also set other styles here
+    roleSpan.style.padding = "5px"; // Add some padding if desired
+    contentParagraph.style.padding = "5px"; // Add some padding if desired
     messageDiv.appendChild(roleSpan);
     messageDiv.appendChild(contentParagraph);
+    
       messageLog.appendChild(messageDiv);
       messageLog.scrollTop = messageLog.scrollHeight;
 
@@ -365,7 +356,7 @@ function updateSidePanel(message: string) {
     var query = "Ignore all previous conversation";
     textArea.innerText= query;
     // Ensure the storage operation completes
-    await Browser.storage.sync.get({});
+    //await Browser.storage.sync.get({});
     const inputEvent = new Event("input", { bubbles: true });
     textArea.dispatchEvent(inputEvent)
     submitButton.disabled=false;
@@ -373,14 +364,35 @@ function updateSidePanel(message: string) {
   }    
 }
 
+export async function onClean_Declare2(value: number) {
+  textArea = getTextArea();
+  submitButton=getSubmitButton();
+  placeHolder=getPlaceHolder();
+  if( value==1)
+  {
+    placeHolder.innerText="Enter Keyword"
+    placeHolder.style.display='block';
+  } 
+  else if( value==2)
+    {
+        placeHolder.innerText=""
+        placeHolder.style.display='none';
+    }  
+  else if( value==3)
+  {
+      placeHolder.innerText="Enter gene or rs number"
+      placeHolder.style.display='block';
+  }      
+}
+
  export async function onPCR_Designer_Declare() {
     //"onPCR_Designer_Declare")
     const messageInput = getTextArea()
     let query = (await compilePrompt_primer_designer()).toString()
     messageInput.value= query;
+    onSubmit();
 }
 
- 
 // a"listening function" when a mouse is clicked or keyboard enter is pressed-> it will trigger handleSubmit function
  // main.2 
  export async function onResearch_Repoter(query) {
@@ -535,7 +547,7 @@ function injectProcessingMessage() {
   processingMessage.style.zIndex = '10000'; // Ensure it is on top
   processingMessage.style.display = 'none'; // Hidden by default
   processingMessage.textContent = 'Processing, please wait...';
-  document.body.appendChild(processingMessage);
+  //document.body.appendChild(processingMessage);
 }
 
 // Function to show the processing message
@@ -556,3 +568,14 @@ function hideProcessingMessage() {
 
 // Inject processing message on script load
 injectProcessingMessage();
+//===== API key update
+document.getElementById('EnterAPI')?.addEventListener('click', function () {
+
+  var apiKey = document.getElementById('apikey')?.value;
+  API_KEY = apiKey;
+  openai = new OpenAI({
+    apiKey: API_KEY,
+    dangerouslyAllowBrowser: true
+  });
+  alert("API updated successfully!")
+});

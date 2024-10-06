@@ -232,7 +232,8 @@ function convertTextToButton(div) {
       const buttonId = `helpButton_${colorInfo.index}_${++occurrenceCount}`;
 
       // Create the button HTML with the unique ID
-      return `<button id="${buttonId}" type="button"  class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded">${colorInfo.name}</button>`;
+      //return `<button id="${buttonId}" type="button"  class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded">${colorInfo.name}</button>`;
+      return `<button id="${buttonId}" type="button" style="background-color: ${colorInfo.color};" class="hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded">${colorInfo.name}</button>`;
     });
   });
 
