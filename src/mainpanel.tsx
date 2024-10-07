@@ -91,7 +91,7 @@ async function renderStyle(rootElement : HTMLElement) {
 
 
 //A. Submit Button to send message to background.js and put the message on log
-document.getElementById('hit')?.addEventListener('click', async  function (event) {
+document.getElementById('hitx')?.addEventListener('click', async  function (event) {
   event.preventDefault();
   //event.stopPropagation();
   const messageInput = getTextArea();
@@ -258,12 +258,10 @@ async function handleChatCompletion(messages) {
       model: "gpt-4o-mini"
     });
 
-    console.log(completion);
+    console.log(completion.choices[0].message.content);
+    console.log(completion.choices.length);
 
-    if (!Array.isArray(completion) || completion.length === 0) {
-      return "No response from ChatGPT";
-      //throw new Error("The 'completion' array must contain at least one message.");
-    }
+
 
     if (completion.choices.length > 0 && completion.choices[0].message.content != null) {
       return completion.choices[0].message.content;
@@ -309,8 +307,8 @@ function sini(initialMessages) {
     messageDiv.appendChild(roleSpan);
     messageDiv.appendChild(contentParagraph);
     
-      messageLog.appendChild(messageDiv);
-      messageLog.scrollTop = messageLog.scrollHeight;
+    messageLog.appendChild(messageDiv);
+    messageLog.scrollTop = messageLog.scrollHeight;
 
 
     n++;
