@@ -12,33 +12,31 @@ import {getHtmlPMCSearch, htmlTo_AccessionNumber_SearchResults, getAccessionNumb
 import createInsertionRoot from './tools/createInsertionRoot'
 import {varCompilePrompt,pubMedCompilePrompt, compilePrompt_primer_design_link, compilePrompt_primer_designer , compilePrompt_primer_designer_education, } from './tools/promptOrganizer'
 import { Config, getConfig, updateConfig,getSavedConfigs, getDefaultConfigs } from './tools/configManager'
-import {  getPlaceHolder,getInserRoot, getForm, getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo, getHitButton,getMainpanelTextArea } from './tools/elementFinder'
+import {  getapiKey, getPlaceHolder,getInserRoot, getForm, getBody,getTextArea, getRootElement, getSubmitButton, getChatbioControlbar, getEducationDemo, getHitButton,getMainpanelTextArea,getEnterAPI } from './tools/elementFinder'
 import OpenAI from 'openai';
 let isProcessing = false
 let updatingInterface = false
 let chatGptFooter: HTMLDivElement | null
 let rootEl = getRootElement()
 let submitButton: HTMLButtonElement | null | undefined
+let enterAPI: HTMLButtonElement | null | undefined
+let apiinput: HTMLTextAreaElement | null
 let textArea: HTMLTextAreaElement | null
 let controlbar: HTMLElement | null
 let placeHolder: HTMLElement | null
 textArea=getMainpanelTextArea();
 
 //// GPT API
-let API_KEY = ''
+let API_KEY = "kx"//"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"
 // Initial conversation messages
 const initialMessages = [
   {
     role: 'system',
-    
-    
     content: '"You are a scientist"'
-    
- 
   },
 ];
 let openai = new OpenAI({
-  apiKey: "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",
+  apiKey: API_KEY,
   dangerouslyAllowBrowser: true
 });
 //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
@@ -56,7 +54,7 @@ const App = () => {
 
         textArea = getTextArea();
         submitButton = getSubmitButton();
-  
+        enterAPI=getEnterAPI();
     //if (window.location.href.startsWith("https://chatgpt.com/"))
     {
       const rootElement = getInserRoot();
@@ -287,11 +285,11 @@ function sini(initialMessages) {
     const contentParagraph = document.createElement('div');
     roleSpan.textContent = '';//` ${n} ${message.role}`;
     contentParagraph.textContent = message.content;
-    if (n % 2 === 0) {
+    if (n % 2 === 0 && n!=0) {
       roleSpan.style.backgroundColor = "#dedcdc";
       contentParagraph.style.backgroundColor = "#dedcdc";
     }
-    else 
+    else if (n % 2 === 1 && n!=1)
     {
       roleSpan.style.backgroundColor = "#ffffff";
       contentParagraph.style.backgroundColor = "#ffffff";
@@ -325,6 +323,20 @@ document.addEventListener('DOMContentLoaded', async (event) => {
     //alert("Please ensure your API key is working");
   }
   //logEverySecond();
+  getEnterAPI().addEventListener('click', function () {
+    var apiKey =getapiKey().value;
+
+    if (apiKey) {
+       API_KEY = apiKey;
+        openai = new OpenAI({
+        apiKey: API_KEY,
+        dangerouslyAllowBrowser: true
+      });
+      alert("API updated successfully!");
+    } else {
+      alert("Please enter a valid API key.");
+    }
+  });
 })
 
 //B.  Function to update the side panel==============
@@ -366,10 +378,13 @@ export async function onClean_Declare2(value: number) {
   textArea = getTextArea();
   submitButton=getSubmitButton();
   placeHolder=getPlaceHolder();
+  
   if( value==1)
   {
-    placeHolder.innerText="Enter Keyword"
-    placeHolder.style.display='block';
+    alert("ya1")
+    textArea.innerText="@Instructions: Enter ONLY Keywords or Concepts (e.g Click chemistry), as what you typed in will be included in the PubMed search box";
+    //placeHolder.innerText="Instructions: Enter ONLY Keywords or Concepts (e.g Click chemistry), as what you typed in will be included in the PubMed search box"
+    //placeHolder.style.display='block';
   } 
   else if( value==2)
     {
@@ -378,8 +393,11 @@ export async function onClean_Declare2(value: number) {
     }  
   else if( value==3)
   {
-      placeHolder.innerText="Enter gene or rs number"
-      placeHolder.style.display='block';
+    alert("ya3")
+      textArea.innerText="@Instructions: Only enter the gene or rs number, with nothing else, or the typed words will be included in the search results of Lit var 2, interfering with the search results "
+      textArea.textContent="@not chnage ?";
+      //placeHolder.innerText="Instructions: Only enter the gene or rs number, with nothing else, or the typed words will be included in the search results of Lit var 2, interfering with the search results "
+      //placeHolder.style.display='block';
   }      
 }
 
@@ -567,13 +585,4 @@ function hideProcessingMessage() {
 // Inject processing message on script load
 injectProcessingMessage();
 //===== API key update
-document.getElementById('EnterAPI')?.addEventListener('click', function () {
 
-  var apiKey = document.getElementById('apikey')?.value;
-  API_KEY = apiKey;
-  openai = new OpenAI({
-    apiKey: API_KEY,
-    dangerouslyAllowBrowser: true
-  });
-  alert("API updated successfully!")
-});

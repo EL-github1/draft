@@ -11,6 +11,12 @@ export function getTextArea(): HTMLTextAreaElement {
 export function getPlaceHolder(): HTMLTextAreaElement {
     return document.querySelector('#placeholderText'); //document.querySelector('textarea')
 }
+export function getEnterAPI(): HTMLButtonElement {
+    return document.querySelector('#EnterAPI'); //document.querySelector('textarea')
+}
+export function getapiKey(): HTMLTextAreaElement {
+    return document.querySelector('#apikey'); //document.querySelector('textarea')
+}
 export function getInserRoot(): HTMLTextAreaElement {
     return document.querySelector('#insert-root'); //document.querySelector('textarea')
 }

@@ -97,7 +97,7 @@ export const ControlbarPopup = () => {
     const handleTransfer = async () => {
         await onSubmit(); // Call the async function
     };
-    
+
     const handleWebAccessChange = (e: DropdownItem) => {
         //updateConfig({ webAccess: 2 });
         
@@ -125,7 +125,7 @@ export const ControlbarPopup = () => {
         updateConfig({ region: e.target.value })
     }
     const handleLanguageChange = (e: DropdownItem) => {
-        alert("ya");
+        alert("yax");
         setLanguage(e.target.value)
         updateConfig({ language: e.target.value })
     }
@@ -141,7 +141,15 @@ export const ControlbarPopup = () => {
         Browser.runtime.sendMessage("education_demo");
         chrome.runtime.sendMessage({ type: 'open_side_panel' });
     };
+    const handleTextAreaClick= () => {
 
+        const textarea = document.getElementById('textarea-hit');
+        alert("clean textarea")
+        // Check if the textarea content starts with ">Instructions:"
+        if (textarea?.innerText.startsWith("@Instructions:")) {
+            textarea.innerText = ""; // Clear the content
+        }
+    }
     const handleToggle = () => {
 
         setisSearchmode(!isSearchmode);
@@ -243,8 +251,8 @@ return (
     <div class="flex w-full flex-col gap-1.5 rounded-[26px] p-1.5 transition-colors bg-[#f4f4f4] dark:bg-token-main-surface-secondary">
        <div class="flex items-end gap-1.5 md:gap-2">
 
-           <textarea id="textarea-hit" class="flex-1 p-2 resize-none"></textarea>
-           <div class="placeholder" id="placeholderText">Please Enter Keywords Instead of Conversations Here...</div>
+           <textarea id="textarea-hit" onClick={handleTextAreaClick} class="flex-1 p-2 resize-none">@Instructions: Enter ONLY Keywords or Concepts (e.g Click chemistry), as what you typed in will be included in the PubMed search box</textarea>
+           <div class="placeholder" id="placeholderText"></div>
            <button id="hit" onClick={handleTransfer} class="mb-1 me-1 flex h-8 w-8 items-center justify-center rounded-full bg-black text-white transition-colors hover:opacity-70 focus-visible:outline-none focus-visible:outline-black disabled:text-[#f4f4f4] disabled:hover:opacity-100 dark:bg-white dark:text-black dark:focus-visible:outline-white disabled:dark:bg-token-text-quaternary dark:disabled:text-token-main-surface-secondary disabled:bg-[#D7D7D7]">Hit</button>
 
        </div>   
