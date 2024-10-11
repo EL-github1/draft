@@ -224,7 +224,7 @@ async function continueConversationF(userMessage, userConfig) {
       console.log(organism);
       // Process query with gene and organism
       [accession_number, primer_design_link] = await processQuery_primer(gene + "[Gene] AND " + organism + "[Organism]", userConfig);
-      console.log(accession_number);
+      console.log(accession_number[0].body);
       console.log(primer_design_link);
       // Create the final response
       if(accession_number=="null" | primer_design_link=="Zero_accessionSearch")
@@ -233,7 +233,7 @@ async function continueConversationF(userMessage, userConfig) {
       }
       else
       {
-        response = "This organism: "+organism+" and gene: "+gene+" are used in the primer design.; The NCBI accession number : "+accession_number + " is used for the target sequence. The PCR primer design can be obtained from this link "+primer_design_link;
+        response = "This organism: "+organism+" and gene: "+gene+" are used in the primer design.; The NCBI accession number : "+accession_number[0].body + " is used for the target sequence. The details of this sequence is available via the link:  "+accession_number[0].url +"  The PCR primer design can be obtained from this link "+primer_design_link;
       }
       hideProcessingMessage();
      
@@ -382,7 +382,7 @@ export async function onClean_Declare2(value: number) {
   if( value==1)
   {
     alert("ya1")
-    textArea.innerText="@Instructions: Enter ONLY Keywords or Concepts (e.g Click chemistry), as what you typed in will be included in the PubMed search box";
+    textArea.value="@Instructions: Enter ONLY Keywords or Concepts (e.g Click chemistry), as what you typed in will be included in the PubMed search box";
     //placeHolder.innerText="Instructions: Enter ONLY Keywords or Concepts (e.g Click chemistry), as what you typed in will be included in the PubMed search box"
     //placeHolder.style.display='block';
   } 
@@ -394,7 +394,7 @@ export async function onClean_Declare2(value: number) {
   else if( value==3)
   {
     alert("ya3")
-      textArea.innerText="@Instructions: Only enter the gene or rs number, with nothing else, or the typed words will be included in the search results of Lit var 2, interfering with the search results "
+      textArea.value="@Instructions: Only enter the gene or rs number, with nothing else, or the typed words will be included in the search results of Lit var 2, interfering with the search results "
       textArea.textContent="@not chnage ?";
       //placeHolder.innerText="Instructions: Only enter the gene or rs number, with nothing else, or the typed words will be included in the search results of Lit var 2, interfering with the search results "
       //placeHolder.style.display='block';
@@ -451,7 +451,8 @@ async function processQuery_primer(query: string | undefined , userConfig: Confi
             {
               alert("primer design link is null")
             }
-            return [accession_search_results[0].body, primer_design_link]
+           //9:22pm 10/10  //return [accession_search_results[0].body, primer_design_link]
+           return [accession_search_results, primer_design_link]
     }
     else
     {

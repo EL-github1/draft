@@ -9,7 +9,7 @@ import { getTranslation,  setLocaleLanguage } from '../tools/regionspecific'
 import Footer from './footer'
 import {onClean_Declare,onClean_Declare2, onPCR_Designer_Declare, onSubmit } from '../mainpanel'
 import React from 'react';
-
+import {getTextArea } from '../tools/elementFinder'
 type DropdownItem = {
     target: {
         value: string
@@ -143,11 +143,12 @@ export const ControlbarPopup = () => {
     };
     const handleTextAreaClick= () => {
 
-        const textarea = document.getElementById('textarea-hit');
-        alert("clean textarea")
+        //const textarea = document.getElementById('textarea-hit');
+        let textArea = getTextArea();
+        //alert("clean textarea")
         // Check if the textarea content starts with ">Instructions:"
-        if (textarea?.innerText.startsWith("@Instructions:")) {
-            textarea.innerText = ""; // Clear the content
+        if (textArea?.value.startsWith("@Instructions:")) {
+            textArea.value = ""; // Clear the content
         }
     }
     const handleToggle = () => {
