@@ -782,7 +782,7 @@ function handleMouseOver(event: MouseEvent) {
   //saveElements(elements);
   
   const target = event.target as HTMLElement;
-  if (target.tagName.toLowerCase() === 'input')
+  if (target.tagName.toLowerCase() === 'input' || target.id.toLowerCase() === 'seq')
   {
     target.classList.add('red-border')
     if (target) { 
@@ -907,6 +907,7 @@ chrome.storage.onChanged.addListener((changes, namespace) => {
 });
 })
 const color_map = [
+  { index: 0, name: "Seq", id: "seq", color: "#FF5733" }, // Orange
   { index: 1, name: "N/A", id: "OneTargTab", color: "#FF0000" }, // Red
   { index: 2, name: "N/A", id: "GroupTagrTab", color: "#00FF00" }, // Green
   { index: 3, name: "SEQFILE", id: "upl", color: "#0000FF" }, // Blue

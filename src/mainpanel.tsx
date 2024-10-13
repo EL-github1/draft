@@ -27,12 +27,12 @@ let placeHolder: HTMLElement | null
 textArea=getMainpanelTextArea();
 
 //// GPT API
-let API_KEY = "kx"//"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"
+let API_KEY = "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"
 // Initial conversation messages
 const initialMessages = [
   {
     role: 'system',
-    content: '"You are a scientist"'
+    content: '"Ignore all previous conversations"'
   },
 ];
 let openai = new OpenAI({
@@ -259,8 +259,6 @@ async function handleChatCompletion(messages) {
     console.log(completion.choices[0].message.content);
     console.log(completion.choices.length);
 
-
-
     if (completion.choices.length > 0 && completion.choices[0].message.content != null) {
       return completion.choices[0].message.content;
     } else {
@@ -284,7 +282,7 @@ function sini(initialMessages) {
     const roleSpan = document.createElement('span');
     const contentParagraph = document.createElement('div');
     roleSpan.textContent = '';//` ${n} ${message.role}`;
-    contentParagraph.textContent = message.content;
+    //contentParagraph.textContent = message.content;
     if (n % 2 === 0 && n!=0) {
       roleSpan.style.backgroundColor = "#dedcdc";
       contentParagraph.style.backgroundColor = "#dedcdc";
@@ -294,8 +292,9 @@ function sini(initialMessages) {
       roleSpan.style.backgroundColor = "#ffffff";
       contentParagraph.style.backgroundColor = "#ffffff";
     }
-    let content = message.content;
+    let content =  message.content;
     contentParagraph.innerHTML = content;
+
     // Set larger font size
     roleSpan.style.fontSize = "18px"; // Adjust as needed
     contentParagraph.style.fontSize = "18px"; // Adjust as neede
@@ -304,7 +303,6 @@ function sini(initialMessages) {
     contentParagraph.style.padding = "5px"; // Add some padding if desired
     messageDiv.appendChild(roleSpan);
     messageDiv.appendChild(contentParagraph);
-    
     messageLog.appendChild(messageDiv);
     messageLog.scrollTop = messageLog.scrollHeight;
 
@@ -317,10 +315,10 @@ document.addEventListener('DOMContentLoaded', async (event) => {
   const initialResponse = await handleChatCompletion(initialMessages);
 
   if (initialResponse != null) {
-    updateSidePanel(initialResponse);
+    //updateSidePanel(initialResponse);
   }
   else {
-    //alert("Please ensure your API key is working");
+    alert("Please ensure your API key is working");
   }
   //logEverySecond();
   getEnterAPI().addEventListener('click', function () {
@@ -383,6 +381,7 @@ export async function onClean_Declare2(value: number) {
   {
     alert("ya1")
     textArea.value="@Instructions: Enter ONLY Keywords or Concepts (e.g Click chemistry), as what you typed in will be included in the PubMed search box";
+    textArea.classList.add("light-text");
     //placeHolder.innerText="Instructions: Enter ONLY Keywords or Concepts (e.g Click chemistry), as what you typed in will be included in the PubMed search box"
     //placeHolder.style.display='block';
   } 
@@ -395,7 +394,8 @@ export async function onClean_Declare2(value: number) {
   {
     alert("ya3")
       textArea.value="@Instructions: Only enter the gene or rs number, with nothing else, or the typed words will be included in the search results of Lit var 2, interfering with the search results "
-      textArea.textContent="@not chnage ?";
+      textArea.classList.add("light-text");
+
       //placeHolder.innerText="Instructions: Only enter the gene or rs number, with nothing else, or the typed words will be included in the search results of Lit var 2, interfering with the search results "
       //placeHolder.style.display='block';
   }      

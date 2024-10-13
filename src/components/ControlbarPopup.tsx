@@ -250,9 +250,9 @@ const webAccessMenu =
 return (
     
     <div class="flex w-full flex-col gap-1.5 rounded-[26px] p-1.5 transition-colors bg-[#f4f4f4] dark:bg-token-main-surface-secondary">
-       <div class="flex items-end gap-1.5 md:gap-2">
+       <div class="flex items-end gap-1.5 md:gap-2 w-full">
 
-           <textarea id="textarea-hit" onClick={handleTextAreaClick} class="flex-1 p-2 resize-none">@Instructions: Enter ONLY Keywords or Concepts (e.g Click chemistry), as what you typed in will be included in the PubMed search box</textarea>
+           <textarea id="textarea-hit" onClick={handleTextAreaClick} class="w-full flex-1 p-2 text-lg resize-none">@Instructions: Enter ONLY Keywords or Concepts (e.g Click chemistry), as what you typed in will be included in the PubMed search box</textarea>
            <div class="placeholder" id="placeholderText"></div>
            <button id="hit" onClick={handleTransfer} class="mb-1 me-1 flex h-8 w-8 items-center justify-center rounded-full bg-black text-white transition-colors hover:opacity-70 focus-visible:outline-none focus-visible:outline-black disabled:text-[#f4f4f4] disabled:hover:opacity-100 dark:bg-white dark:text-black dark:focus-visible:outline-white disabled:dark:bg-token-text-quaternary dark:disabled:text-token-main-surface-secondary disabled:bg-[#D7D7D7]">Hit</button>
 

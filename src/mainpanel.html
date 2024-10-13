@@ -12,18 +12,15 @@
       align-items: center; /* Center items horizontally */
       margin: 0;
       padding: 20px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     }
-    #content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%; /* Ensures it takes the full width */
+    #textarea-style {
+      width: 100%; /* Allow this div to take full width */
     }
     button {
       padding: 10px 15px;
       background-color: #4CAF50;
       color: white;
+      font-size: 18px;
       border: none;
       border-radius: 5px;
       cursor: pointer;
@@ -32,56 +29,48 @@
     textarea {
       width: 100%;
       height: 100px;
+      font-size: 18px;
       border: 2px solid black; /* Black border */
       border-radius: 5px; /* Optional: add rounded corners */
+      box-sizing: border-box; /* Include padding and border in width calculation */
     }
-    .placeholder {
-            position: absolute;
-            color: #999;
-            font-size: 18px;
-            pointer-events: none; /* Prevent clicks on the placeholder */
-            margin-top: 10px; /* Adjust based on your styling */
-        }
-    button:hover {
-      background-color: #45a049;
+    #info {
+      font-size: 18px;
+      font-weight: bold; 
     }
     .container {
-            background-color: white;
-            padding: 20px;
-            max-width: 800px;
-            margin: auto;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            border-radius: 8px;
-        }
+      background-color: white;
+      padding: 20px;
+      width: 90%; 
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column; /* Ensure contents stack vertically */
+    }
     #processingMessage {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background-color: rgba(0, 0, 0, 0.8);
-        color: white;
-        padding: 10px;
-        border-radius: 5px;
-        z-index: 10000; /* Ensure it is on top */
-        display: none; /* Hidden by default */
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: rgba(0, 0, 0, 0.8);
+      color: white;
+      font-size: 32px;
+      padding: 10px;
+      border-radius: 5px;
+      z-index: 10000; /* Ensure it is on top */
+      display: none; /* Hidden by default */
     }
   </style>
   <script src="mainpanel.js"></script>
 </head>
 <body>
-<div id="processingMessage">Processing, it could take a few minutes, please wait...</div>
-    <div id="textarea-style">
-        <div>
-            <button id="EnterAPI" onclick="onUpdateAPIKey" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded">Enter Your ChatGPT API Key</button>
-            <input type="text" id="apikey" name="APIKEY" placeholder="Enter Your ChatGPT API Key">
-        </div>
+  <div id="processingMessage" class="flex items-end gap-1.5 md:gap-2 w-full">Processing, it could take a few minutes, please wait...</div>
+  <div id="textarea-style">
+    <button id="EnterAPI" onclick="onUpdateAPIKey" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded" >Enter Your ChatGPT API Key</button>
+    <input type="text" id="apikey" name="APIKEY" placeholder="Enter Your ChatGPT API Key" style="width: 100%; margin-bottom: 10px; padding: 10px; font-size: 18px; border: 2px solid black; border-radius: 5px; box-sizing: border-box;">
     <div id="messageLog" class="container">
-            <div id=""info">Welcome to AI ChatBio! Please fill out the request below. Please note, for Research Reporter and Genome Curator, enter concept keyword as inquery instead of conversations</div>
+      <div id="info">Welcome to AI ChatBio! Please fill out the request below. Please note, for Research Reporter and Genome Curator, enter concept keyword as inquiry instead of conversations</div>
     </div>
-<div>
-    <div id="insert-root"></div>
- 
+    <div id="insert-root"  ></div>
+  </div>
 </body>
 </html>
-
-
